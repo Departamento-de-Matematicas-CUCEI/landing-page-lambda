@@ -1,0 +1,10 @@
+{
+  "description": "Showcases LAMBDA's interdisciplinary research, team, and mission with a responsive, accessible platform fostering academic collaboration and scientific communication.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
