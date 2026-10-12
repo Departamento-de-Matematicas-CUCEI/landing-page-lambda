@@ -1,4 +1,4 @@
-import { type ChangeEvent, type FormEvent, useEffect, useRef, useState } from "react"
+import { type ChangeEvent, type FormEvent, type ReactNode, useEffect, useRef, useState } from "react"
 import MaskLines from "./MaskLines"
 import { CONTACT_REASONS } from "@/data/content"
 import {
@@ -7,9 +7,13 @@ import {
   type FieldErrors,
   LIMITS,
   MIN_FILL_MS,
+  REASON_EVENT,
+  REASON_PARAM,
   sendContact,
   validate,
 } from "@/lib/contact"
+
+const reasonLabel = (key: string | null) => CONTACT_REASONS.find((r) => r.key === key)?.label
 
 type Status = "idle" | "invalid" | "sending" | "success" | "error" | "unconfigured"
 
@@ -67,6 +71,18 @@ function ContactForm() {
     if (status === "success") resultRef.current?.focus()
     if (status === "error") errorRef.current?.focus()
   }, [status])
+
+  // Preselect the reason from ?motivo=… (direct links) or from in-page links such as Publicaciones.
+  useEffect(() => {
+    const apply = (key: string | null) => {
+      const label = reasonLabel(key)
+      if (label) setFields((f) => ({ ...f, reason: label }))
+    }
+    apply(new URLSearchParams(window.location.search).get(REASON_PARAM))
+    const onReason = (e: Event) => apply((e as CustomEvent<string>).detail)
+    window.addEventListener(REASON_EVENT, onReason)
+    return () => window.removeEventListener(REASON_EVENT, onReason)
+  }, [])
 
   const update = (key: keyof ContactFields) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const value = e.target.value
@@ -138,7 +154,7 @@ function ContactForm() {
       {!configured && (
         <p className="form-banner" role="note">
           <span className="label">Formulario en configuración</span>
-          Por ahora este formulario no puede enviar mensajes. Estamos terminando de habilitar el canal institucional.
+          Por ahora no puede enviar mensajes; estamos habilitando el canal institucional.
         </p>
       )}
 
@@ -151,24 +167,28 @@ function ContactForm() {
           <input id="email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={LIMITS.email} required aria-required="true"
             aria-invalid={errors.email ? true : undefined} aria-describedby={describedBy("email")} value={fields.email} onChange={update("email")} />
         </Field>
-        <Field id="institution" label="Institución" required={false}>
-          <input id="institution" name="institution" type="text" autoComplete="organization" maxLength={LIMITS.institution}
-            value={fields.institution} onChange={update("institution")} />
-        </Field>
-        <Field id="reason" label="Motivo" required error={errors.reason}>
-          <select id="reason" name="reason" required aria-required="true" aria-invalid={errors.reason ? true : undefined}
-            aria-describedby={describedBy("reason")} value={fields.reason} onChange={update("reason")}>
-            <option value="">Selecciona una opción</option>
-            {CONTACT_REASONS.map((r) => (
-              <option key={r} value={r}>
-                {r}
-              </option>
-            ))}
-          </select>
-        </Field>
         <div className="contact-form__wide">
-          <Field id="message" label="Mensaje" required error={errors.message} hint="Mínimo 20 caracteres. No incluyas datos clínicos ni de pacientes.">
-            <textarea id="message" name="message" rows={6} maxLength={LIMITS.message} required aria-required="true"
+          <Field id="institution" label="Institución u hospital" required={false}>
+            <input id="institution" name="institution" type="text" autoComplete="organization" maxLength={LIMITS.institution}
+              value={fields.institution} onChange={update("institution")} />
+          </Field>
+        </div>
+        <div className="contact-form__wide">
+          <Field id="reason" label="Motivo" required error={errors.reason}>
+            <select id="reason" name="reason" required aria-required="true" aria-invalid={errors.reason ? true : undefined}
+              aria-describedby={describedBy("reason")} value={fields.reason} onChange={update("reason")}>
+              <option value="">Selecciona una opción</option>
+              {CONTACT_REASONS.map((r) => (
+                <option key={r.key} value={r.label}>
+                  {r.label}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
+        <div className="contact-form__wide">
+          <Field id="message" label="Mensaje" required error={errors.message} hint="Mínimo 20 caracteres, sin datos que identifiquen a pacientes.">
+            <textarea id="message" name="message" rows={4} maxLength={LIMITS.message} required aria-required="true"
               aria-invalid={errors.message ? true : undefined} aria-describedby={describedBy("message", true)} value={fields.message} onChange={update("message")} />
           </Field>
         </div>
@@ -213,25 +233,34 @@ function ContactForm() {
   )
 }
 
-export default function Contact() {
+export default function Contact({ media }: { media?: ReactNode }) {
   return (
     <section id="contacto" className="tone-block view contact" data-tone="dark" data-bg="900" data-prev="100" data-next="950" aria-labelledby="contact-title">
-      <div className="contact__glow" aria-hidden="true" />
+      {media && (
+        <div className="contact__media" aria-hidden="true">
+          {media}
+        </div>
+      )}
       <div className="shell grid-12">
         <div className="contact__intro">
-          <MaskLines id="contact-title" className="display contact__title" segments={["Iniciemos una", { em: "conversación." }]} />
+          <MaskLines
+            id="contact-title"
+            className="display contact__title"
+            segments={["¿Tienes un caso o una pregunta", { em: "para el laboratorio?" }]}
+          />
           <p className="prose contact__lead" data-reveal="block">
-            Cuéntanos quién eres, tu institución y la pregunta que te gustaría explorar. Recibir un mensaje no implica la
-            apertura de una colaboración.
+            El laboratorio analiza problemas clínicos y biomédicos con modelos matemáticos y análisis de datos, en
+            colaboración con profesionales de la salud. También puedes solicitar publicaciones o información sobre su
+            trabajo.
           </p>
-          <div id="form-notice" className="contact__notice" data-reveal="block">
-            <p className="contact__warning">
-              <strong>No envíes datos clínicos ni información de pacientes</strong> por este medio.
-            </p>
-            <p className="contact__privacy">
-              Privacidad: los datos de este formulario se usan únicamente para responder tu mensaje.
-            </p>
-          </div>
+          <ul id="form-notice" className="contact__notice" data-reveal="block">
+            <li>El laboratorio no brinda atención médica. Si eres paciente, acude a tu servicio de salud.</li>
+            <li>
+              No incluyas nombres, expedientes ni datos que identifiquen a pacientes. Todo trabajo con datos clínicos
+              requiere aprobación previa de un comité de bioética.
+            </li>
+            <li className="contact__privacy">Los datos de este formulario se usan únicamente para responder tu mensaje.</li>
+          </ul>
         </div>
         <div className="contact__form" data-reveal="block" style={{ "--delay": "120ms" } as React.CSSProperties}>
           <ContactForm />

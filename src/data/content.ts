@@ -47,8 +47,7 @@ export const RESEARCH_LINES: { title: string; description: string; art: ArtKind;
 ]
 
 export const CONTACT_REASONS = [
-  "Colaboración de investigación",
-  "Estudiantes / tesis",
-  "Vinculación clínica",
-  "Otro",
+  { key: "caso", label: "Planteo un caso o problema clínico" },
+  { key: "articulo", label: "Solicito un artículo o información sobre el laboratorio" },
+  { key: "otro", label: "Otro" },
 ] as const

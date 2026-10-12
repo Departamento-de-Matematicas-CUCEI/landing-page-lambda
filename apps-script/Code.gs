@@ -11,7 +11,12 @@
  * Responses are always JSON: { ok: boolean, error?: string }.
  */
 
-var REASONS = ['Colaboración de investigación', 'Estudiantes / tesis', 'Vinculación clínica', 'Otro'];
+// Must match CONTACT_REASONS labels in src/data/content.ts.
+var REASONS = [
+  'Planteo un caso o problema clínico',
+  'Solicito un artículo o información sobre el laboratorio',
+  'Otro',
+];
 var LIMITS = { name: 120, email: 200, institution: 200, message: 4000 };
 var MIN_FILL_MS = 3000;
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
