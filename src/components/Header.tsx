@@ -35,17 +35,28 @@ function useHeaderTone(headerH: number) {
 function useActiveSection() {
   const [active, setActive] = useState<string>(NAV[0].href)
   useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(`#${entry.target.id}`)
-      },
-      { rootMargin: "-40% 0px -55% 0px" },
-    )
-    NAV.forEach(({ href }) => {
-      const el = document.querySelector(href)
-      if (el) io.observe(el)
-    })
-    return () => io.disconnect()
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const line = window.innerHeight * 0.45
+      let current: string = NAV[0].href
+      for (const { href } of NAV) {
+        const el = document.querySelector(href)
+        if (el && el.getBoundingClientRect().top <= line) current = href
+      }
+      setActive(current)
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
   }, [])
   return active
 }
