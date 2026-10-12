@@ -120,7 +120,7 @@ function ContactForm() {
         <p className="prose">Recibimos tu mensaje. Te responderemos al correo que indicaste.</p>
         <button
           type="button"
-          className="link-u"
+          className="btn btn--ghost"
           onClick={() => {
             setFields(EMPTY)
             setStatus("idle")
@@ -204,7 +204,7 @@ function ContactForm() {
       {status === "error" && (
         <div ref={errorRef} tabIndex={-1} className="form-error" role="alert">
           <p>No pudimos enviar tu mensaje. Revisa tu conexión; tus datos siguen en el formulario.</p>
-          <button type="submit" className="link-u">
+          <button type="submit" className="btn btn--ghost">
             Reintentar
           </button>
         </div>

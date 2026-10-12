@@ -11,6 +11,10 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
+  --radius-pill: 9999px;
+  --radius-field: 12px;
+  --radius-media: 20px;
+
   --gutter: clamp(16px, 4.2vw, 64px);
   --col-gap: clamp(12px, 2vw, 32px);
   --shell: 1440px;
@@ -114,7 +118,6 @@ section, [id] { scroll-margin-top: calc(var(--header-h) - 1px); }
   outline: 2px solid var(--focus, var(--accent-from));
   outline-offset: 3px;
   box-shadow: 0 0 0 1px var(--accent);
-  border-radius: 1px;
 }
 
 main:focus { outline: none; box-shadow: none; }
@@ -128,7 +131,8 @@ main:focus { outline: none; box-shadow: none; }
 
 .skip-link {
   position: fixed; z-index: 100; top: 12px; left: 12px;
-  padding: 12px 18px; min-height: 44px;
+  padding: 12px 20px; min-height: 44px;
+  border-radius: var(--radius-pill);
   background: var(--color-navy-100); color: var(--color-navy-950);
   font-size: var(--fs-small); font-weight: 600; text-decoration: none;
   transform: translateY(-200%);
@@ -229,8 +233,9 @@ main:focus { outline: none; box-shadow: none; }
   align-items: center;
   gap: 1.1rem;
   min-height: 52px;
-  padding: 0.85rem 1.4rem;
+  padding: 0.85rem 1.6rem;
   border: 1px solid var(--btn-bg);
+  border-radius: var(--radius-pill);
   background: var(--btn-bg);
   color: var(--btn-text);
   font-size: var(--fs-small);
@@ -238,10 +243,14 @@ main:focus { outline: none; box-shadow: none; }
   letter-spacing: 0.01em;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out);
+  transition: background-color var(--dur-1) var(--ease-out), color var(--dur-1) var(--ease-out), border-color var(--dur-1) var(--ease-out), transform var(--dur-1) var(--ease-out);
 }
 .btn:hover { background: transparent; color: var(--text); }
-.btn:disabled { cursor: progress; opacity: 0.7; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { cursor: progress; opacity: 0.7; transform: none; }
+.btn:disabled:hover { background: var(--btn-bg); color: var(--btn-text); }
+.btn--ghost { background: transparent; color: var(--text); border-color: var(--line-strong); }
+.btn--ghost:hover { background: var(--btn-bg); color: var(--btn-text); border-color: var(--btn-bg); }
 .btn__arrow {
   display: inline-block;
   transition: transform var(--dur-2) var(--ease-out);
