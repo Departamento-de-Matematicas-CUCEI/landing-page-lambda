@@ -19,7 +19,7 @@ export default function Collaboration() {
   })
 
   return (
-    <section id="colaboracion" className="tone-block collab pad-y" data-tone="dark" data-bg="800" aria-labelledby="collab-title">
+    <section id="colaboracion" className="tone-block view collab" data-tone="dark" data-bg="800" data-prev="900" data-next="900" aria-labelledby="collab-title">
       <div className="shell">
         <header className="grid-12 section-head">
           <div className="section-head__main">

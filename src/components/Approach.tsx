@@ -17,7 +17,7 @@ function Domain({ title, items, className }: { title: string; items: readonly st
 
 export default function Approach() {
   return (
-    <section className="tone-block approach pad-y" data-tone="mid" data-bg="300" aria-labelledby="approach-title" data-shot="enfoque">
+    <section className="tone-block view approach" data-tone="mid" data-bg="300" data-prev="100" data-next="100" aria-labelledby="approach-title" data-shot="enfoque">
       <div className="shell">
         <header className="grid-12 section-head">
           <div className="section-head__main">

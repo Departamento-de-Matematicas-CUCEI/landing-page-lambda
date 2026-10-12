@@ -19,8 +19,9 @@
   --col-gap: clamp(12px, 2vw, 32px);
   --shell: 1440px;
   --header-h: 76px;
+  --header-compact: 60px;
+  --edge: clamp(32px, 6svh, 72px);
   --section-pad: clamp(96px, 12vw, 192px);
-  --breath: clamp(160px, 26svh, 300px);
 
   --fs-hero: clamp(2.75rem, 1.4rem + 4.4vw, 7.5rem);
   --fs-display: clamp(2.25rem, 1.35rem + 3.4vw, 4.75rem);
@@ -112,7 +113,7 @@ p { margin: 0; }
 h1, h2, h3, h4 { margin: 0; font-weight: 400; }
 ul, ol, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-section, [id] { scroll-margin-top: calc(var(--header-h) - 1px); }
+section, [id] { scroll-margin-top: var(--header-compact); }
 
 :focus-visible {
   outline: 2px solid var(--focus, var(--accent-from));
@@ -162,7 +163,51 @@ main:focus { outline: none; box-shadow: none; }
 }
 .tone-block[data-tone="dark"] { background-image: var(--grain); }
 
-.pad-y { padding-block: var(--section-pad); }
+/* ---------- One section = one view ---------- */
+
+.view {
+  padding-block: calc(var(--edge) + 1rem);
+}
+.view::before,
+.view::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  height: var(--edge);
+  pointer-events: none;
+}
+.view::before { top: 0; background: linear-gradient(var(--edge-top, transparent), transparent); }
+.view::after { bottom: 0; background: linear-gradient(transparent, var(--edge-bottom, transparent)); }
+.view > .shell { position: relative; z-index: 2; width: 100%; }
+
+[data-prev="950"] { --edge-top: color-mix(in srgb, var(--color-navy-950) 50%, var(--bg)); }
+[data-prev="900"] { --edge-top: color-mix(in srgb, var(--color-navy-900) 50%, var(--bg)); }
+[data-prev="800"] { --edge-top: color-mix(in srgb, var(--color-navy-800) 50%, var(--bg)); }
+[data-prev="300"] { --edge-top: color-mix(in srgb, var(--color-navy-300) 50%, var(--bg)); }
+[data-prev="200"] { --edge-top: color-mix(in srgb, var(--color-navy-200) 50%, var(--bg)); }
+[data-prev="100"] { --edge-top: color-mix(in srgb, var(--color-navy-100) 50%, var(--bg)); }
+[data-next="950"] { --edge-bottom: color-mix(in srgb, var(--color-navy-950) 50%, var(--bg)); }
+[data-next="900"] { --edge-bottom: color-mix(in srgb, var(--color-navy-900) 50%, var(--bg)); }
+[data-next="800"] { --edge-bottom: color-mix(in srgb, var(--color-navy-800) 50%, var(--bg)); }
+[data-next="300"] { --edge-bottom: color-mix(in srgb, var(--color-navy-300) 50%, var(--bg)); }
+[data-next="200"] { --edge-bottom: color-mix(in srgb, var(--color-navy-200) 50%, var(--bg)); }
+[data-next="100"] { --edge-bottom: color-mix(in srgb, var(--color-navy-100) 50%, var(--bg)); }
+
+@media (min-width: 1024px) {
+  .view {
+    min-height: calc(100svh - var(--header-compact));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 700px) {
+  html.snap { scroll-snap-type: y proximity; }
+  html.snap .view, html.snap .hero { scroll-snap-align: start; }
+}
 
 /* ---------- Typography ---------- */
 
@@ -297,46 +342,6 @@ main:focus { outline: none; box-shadow: none; }
   transition: text-decoration-color var(--dur-1);
 }
 .text-link:hover { text-decoration-color: currentColor; }
-
-/* ---------- Color narrative ---------- */
-
-.tone-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-.tone-backdrop__layer {
-  position: absolute;
-  inset: 0;
-  will-change: opacity;
-}
-.tone-backdrop__layer[data-dark] { background-image: var(--grain); }
-
-main { position: relative; isolation: isolate; }
-
-.breath {
-  position: relative;
-  height: var(--breath);
-  overflow: hidden;
-  background-image: var(--grain), linear-gradient(180deg, var(--from) 0%, var(--to) 100%);
-}
-.breath--short { height: clamp(96px, 14svh, 160px); }
-
-.has-backdrop .breath {
-  background-image: var(--grain), linear-gradient(180deg, var(--from) 0%, transparent 38%, transparent 62%, var(--to) 100%);
-}
-
-.breath__curve {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: none;
-  stroke: var(--color-navy-500);
-  stroke-width: 1.4;
-}
-.breath__curve .is-accent { stroke: url(#accent-v); }
 
 /* ---------- Reveal patterns (only with .motion-ready) ---------- */
 

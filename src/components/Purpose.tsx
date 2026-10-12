@@ -1,11 +1,10 @@
-import Breath from "./Breath"
 import MaskLines from "./MaskLines"
 import { MISSION, VALUES, VISION } from "@/data/content"
 
 export default function Purpose() {
   return (
     <>
-      <section className="tone-block purpose pad-y" data-tone="light" data-bg="200" aria-labelledby="purpose-title" data-shot="mision">
+      <section className="tone-block view purpose" data-tone="light" data-bg="200" data-prev="100" data-next="900" aria-labelledby="purpose-title" data-shot="mision">
         <div className="purpose__glow" aria-hidden="true" />
         <div className="shell">
           <header className="grid-12 section-head">
@@ -25,9 +24,8 @@ export default function Purpose() {
         </div>
       </section>
 
-      <Breath from="200" to="900" accent />
 
-      <section className="tone-block values pad-y" data-tone="dark" data-bg="900" aria-labelledby="values-title" data-shot="valores">
+      <section className="tone-block view values" data-tone="dark" data-bg="900" data-prev="200" data-next="800" aria-labelledby="values-title" data-shot="valores">
         <div className="values__glow" aria-hidden="true" />
         <div className="shell grid-12">
           <div className="values__head">

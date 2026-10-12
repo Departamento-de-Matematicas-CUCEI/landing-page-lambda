@@ -52,7 +52,7 @@ export default function Team() {
   useCenteredPortraits(ref)
 
   return (
-    <section ref={ref} id="equipo" className="tone-block team pad-y" data-tone="light" data-bg="100" aria-labelledby="team-title">
+    <section ref={ref} id="equipo" className="tone-block view team" data-tone="light" data-bg="100" data-prev="300" data-next="200" aria-labelledby="team-title">
       <div className="shell">
         <header className="grid-12 section-head">
           <div className="section-head__main">

@@ -1,11 +1,10 @@
-import Breath from "./Breath"
 import MaskLines from "./MaskLines"
 import { LAB_FACTS } from "@/data/content"
 
 export default function Lab() {
   return (
     <>
-      <section id="laboratorio" className="tone-block lab-statement" data-tone="dark" data-bg="950" aria-labelledby="lab-title">
+      <section id="laboratorio" className="tone-block view lab-statement" data-tone="dark" data-bg="950" data-next="100" aria-labelledby="lab-title">
         <div className="shell grid-12">
           <MaskLines
             as="h2"
@@ -23,9 +22,8 @@ export default function Lab() {
         </div>
       </section>
 
-      <Breath from="950" to="100" />
 
-      <div className="tone-block lab-detail" data-tone="light" data-bg="100" data-shot="laboratorio-ficha">
+      <section className="tone-block view lab-detail" data-tone="light" data-bg="100" data-prev="950" data-shot="laboratorio-ficha" aria-label="Datos del laboratorio">
         <div className="shell grid-12">
           <dl className="facts" data-reveal="block">
             {LAB_FACTS.map(({ term, detail }) => (
@@ -52,7 +50,7 @@ export default function Lab() {
             </a>
           </div>
         </div>
-      </div>
+      </section>
     </>
   )
 }

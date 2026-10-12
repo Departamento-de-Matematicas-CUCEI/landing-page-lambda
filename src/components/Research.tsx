@@ -23,7 +23,7 @@ export default function Research() {
   }, [])
 
   return (
-    <section id="investigacion" className="tone-block research pad-y" data-tone="light" data-bg="100" aria-labelledby="research-title">
+    <section id="investigacion" className="tone-block view research" data-tone="light" data-bg="100" data-next="300" aria-labelledby="research-title">
       <div className="shell">
         <header className="grid-12 section-head">
           <div className="section-head__main">

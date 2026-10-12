@@ -70,3 +70,37 @@ export function useBindStyle<T, E extends HTMLElement = HTMLElement>(mv: MotionV
   }, [mv])
   return ref
 }
+
+const SNAP_QUERY = "(min-width: 1024px) and (min-height: 700px)"
+
+/** Enables proximity scroll-snap only on large viewports and only while every section fits the window. */
+export function useSnapWhenFits() {
+  useEffect(() => {
+    const root = document.documentElement
+    const mql = window.matchMedia(SNAP_QUERY)
+    let frame = 0
+    const check = () => {
+      frame = 0
+      const sections = document.querySelectorAll<HTMLElement>("main > section")
+      const fits = [...sections].every((s) => s.offsetHeight <= window.innerHeight + 1)
+      root.classList.toggle("snap", mql.matches && fits)
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check)
+    }
+    check()
+    const ro = new ResizeObserver(schedule)
+    const main = document.querySelector("main")
+    if (main) ro.observe(main)
+    window.addEventListener("resize", schedule)
+    mql.addEventListener("change", schedule)
+    document.fonts?.ready.then(schedule)
+    return () => {
+      cancelAnimationFrame(frame)
+      ro.disconnect()
+      window.removeEventListener("resize", schedule)
+      mql.removeEventListener("change", schedule)
+      root.classList.remove("snap")
+    }
+  }, [])
+}

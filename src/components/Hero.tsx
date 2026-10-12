@@ -55,7 +55,7 @@ export default function Hero() {
   const logoRef = useBindStyle<number, HTMLDivElement>(logoY, translate)
 
   return (
-    <section id="inicio" className="tone-block hero" data-tone="dark" data-bg="950" aria-labelledby="hero-title" data-reveal="hero">
+    <section id="inicio" className="tone-block hero" data-tone="dark" data-bg="950" data-next="950" aria-labelledby="hero-title" data-reveal="hero">
       <div className="hero__glow" aria-hidden="true" />
       <div ref={fieldRef} className="hero__field-wrap">
         <PhaseField />

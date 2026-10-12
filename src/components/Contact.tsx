@@ -215,7 +215,7 @@ function ContactForm() {
 
 export default function Contact() {
   return (
-    <section id="contacto" className="tone-block contact pad-y" data-tone="dark" data-bg="900" aria-labelledby="contact-title">
+    <section id="contacto" className="tone-block view contact" data-tone="dark" data-bg="900" data-prev="800" data-next="950" aria-labelledby="contact-title">
       <div className="contact__glow" aria-hidden="true" />
       <div className="shell grid-12">
         <div className="contact__intro">
