@@ -1,7 +1,10 @@
+import Approach from "./components/Approach"
 import Breath from "./components/Breath"
 import GradientDefs from "./components/GradientDefs"
 import Header from "./components/Header"
 import Hero from "./components/Hero"
+import Lab from "./components/Lab"
+import Research from "./components/Research"
 import ToneBackdrop from "./components/ToneBackdrop"
 import { useRevealObserver } from "./lib/motion"
 
@@ -27,12 +30,10 @@ export default function App() {
       <ToneBackdrop />
       <main id="contenido">
         <Hero />
-        <Placeholder id="laboratorio" tone="dark" bg="950" title="El laboratorio" />
-        <Breath from="950" to="100" />
-        <Placeholder tone="light" bg="100" title="Ficha" />
-        <Placeholder id="investigacion" tone="light" bg="100" title="Investigación" />
+        <Lab />
+        <Research />
         <Breath from="100" to="300" short />
-        <Placeholder tone="mid" bg="300" title="Enfoque" />
+        <Approach />
         <Breath from="300" to="100" short curve="arc" />
         <Placeholder id="equipo" tone="light" bg="100" title="Equipo" />
         <Breath from="100" to="200" short curve="none" />

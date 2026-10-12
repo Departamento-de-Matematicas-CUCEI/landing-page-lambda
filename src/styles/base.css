@@ -173,7 +173,8 @@ section, [id] { scroll-margin-top: calc(var(--header-h) - 1px); }
 
 .section-index {
   display: flex;
-  align-items: baseline;
+  align-items: center;
+  align-self: start;
   gap: 0.9em;
 }
 .section-index__num { color: var(--text); }
