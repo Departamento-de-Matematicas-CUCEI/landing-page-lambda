@@ -18,7 +18,7 @@
   --section-pad: clamp(96px, 12vw, 192px);
   --breath: clamp(160px, 26svh, 300px);
 
-  --fs-hero: clamp(2.75rem, 1.5rem + 5.6vw, 7.5rem);
+  --fs-hero: clamp(2.75rem, 1.4rem + 4.4vw, 7.5rem);
   --fs-display: clamp(2.25rem, 1.35rem + 3.4vw, 4.75rem);
   --fs-statement: clamp(1.75rem, 1.05rem + 2.7vw, 3.875rem);
   --fs-h3: clamp(1.5rem, 1.1rem + 1.5vw, 2.625rem);

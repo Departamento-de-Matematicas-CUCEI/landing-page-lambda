@@ -1,5 +1,7 @@
 import Breath from "./components/Breath"
 import GradientDefs from "./components/GradientDefs"
+import Header from "./components/Header"
+import Hero from "./components/Hero"
 import ToneBackdrop from "./components/ToneBackdrop"
 import { useRevealObserver } from "./lib/motion"
 
@@ -21,9 +23,10 @@ export default function App() {
       <a className="skip-link" href="#contenido">
         Saltar al contenido
       </a>
+      <Header />
       <ToneBackdrop />
       <main id="contenido">
-        <Placeholder id="inicio" tone="dark" bg="950" title="Hero" />
+        <Hero />
         <Placeholder id="laboratorio" tone="dark" bg="950" title="El laboratorio" />
         <Breath from="950" to="100" />
         <Placeholder tone="light" bg="100" title="Ficha" />

@@ -1,1 +1,134 @@
-/* hero */
+.hero {
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(48% 52% at 74% 42%, color-mix(in srgb, var(--color-navy-700) 34%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 8% 100%, color-mix(in srgb, var(--color-navy-800) 50%, transparent), transparent 70%);
+}
+
+.hero__field-wrap {
+  position: absolute;
+  inset: -4% 0 -12%;
+  pointer-events: none;
+  will-change: transform;
+}
+.hero__field { width: 100%; height: 100%; }
+.hero__field line, .hero__field path { fill: none; vector-effect: non-scaling-stroke; }
+.hero__grid line { stroke: color-mix(in srgb, var(--color-navy-400) 7%, transparent); stroke-width: 1; }
+.hero__axes line { stroke: color-mix(in srgb, var(--color-navy-400) 16%, transparent); stroke-width: 1; }
+.hero__curves path { stroke: color-mix(in srgb, var(--color-navy-500) 32%, transparent); stroke-width: 1; }
+
+.hero__inner {
+  position: relative;
+  flex: 1;
+  row-gap: 1.5rem;
+  align-content: end;
+  padding-top: calc(var(--header-h) + 2rem);
+  padding-bottom: 1.5rem;
+}
+
+.hero__logo {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: end;
+  width: min(68vw, 360px);
+  margin-right: -6vw;
+}
+.logo-reveal { width: 100%; height: auto; overflow: visible; }
+
+.hero__copy { grid-column: 1 / -1; grid-row: 2; position: relative; }
+.hero__eyebrow { max-width: 42rem; margin-bottom: clamp(1.25rem, 2.4vw, 2rem); }
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 340;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  max-width: 11.5em;
+  font-optical-sizing: auto;
+}
+
+.hero__lead { margin-top: clamp(1.5rem, 2.2vw, 2.25rem); max-width: 44ch; }
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: clamp(2rem, 2.6vw, 2.5rem);
+}
+
+.hero__foot {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: clamp(2.5rem, 6vh, 5rem);
+}
+.hero__udg { width: clamp(150px, 16vw, 220px); height: auto; opacity: 0.7; }
+
+.hero__scroll {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 44px;
+  text-decoration: none;
+}
+.hero__scroll-line {
+  width: 1px;
+  height: 56px;
+  background: linear-gradient(var(--color-navy-400), transparent);
+  transform-origin: top;
+}
+
+/* Sequence (≈2.4 s); hidden states only exist with .motion-ready */
+.motion-ready .hero__field-wrap { opacity: 0; transition: opacity 300ms var(--ease-out); }
+.motion-ready .hero.is-in .hero__field-wrap { opacity: 1; }
+
+.motion-ready .logo-reveal__stroke {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: logo-draw var(--t) var(--ease-in-out) var(--d) forwards;
+}
+@keyframes logo-draw { to { stroke-dashoffset: 0; } }
+
+.motion-ready .hero__scroll-line { transform: scaleY(0); transition: transform var(--dur-2) var(--ease-out) 2300ms; }
+.motion-ready .hero.is-in .hero__scroll-line { transform: none; }
+.motion-ready .hero__foot { opacity: 0; transition: opacity var(--dur-3) var(--ease-out) 2200ms; }
+.motion-ready .hero.is-in .hero__foot { opacity: 1; }
+
+@media (min-width: 768px) {
+  .hero__logo { width: min(56vw, 520px); margin-right: -4vw; }
+}
+
+@media (min-width: 1024px) {
+  .hero__inner { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; padding-top: var(--header-h); padding-bottom: 1.25rem; row-gap: 0; }
+  .hero__logo {
+    grid-column: 7 / -1;
+    grid-row: 1;
+    align-self: center;
+    justify-self: center;
+    width: min(52vw, calc((100svh - 230px) * 1.04), 860px);
+    margin-right: -10vw;
+    margin-top: 2vh;
+  }
+  .hero__copy { grid-column: 1 / span 8; grid-row: 1; align-self: center; z-index: 1; }
+  .hero__foot { grid-row: 2; margin-top: 0.5rem; }
+  .hero__scroll-line { height: 40px; }
+}
+
+@media (min-width: 1440px) {
+  .hero__logo { margin-right: -6vw; }
+}
