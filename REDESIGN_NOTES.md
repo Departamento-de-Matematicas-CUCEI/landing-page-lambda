@@ -1,0 +1,77 @@
+# LAMBDA — Notas del rediseño
+
+## Stack detectado
+
+- React 19 + Vite 8 + TypeScript 5.9, exportado de Figma Make (plugins propios en `vite.config.ts`, configuración de sitio en `.figma/make/site.json`).
+- Tailwind CSS v4 (`@import "tailwindcss"`, sin `tailwind.config`). Los tokens se definen con `@theme` en `src/index.css`.
+- Sin librería de animación instalada (no venía `motion`). Se añadió `motion@12` (`motion/react`). No se usa `framer-motion`.
+- Todo el sitio vivía en un único `src/App.tsx` (779 líneas) + `src/index.css` (271 líneas). No hay componentes de UI generados sin usar, ni imports `figma:asset/...`.
+- Sin linter configurado: se añadió `oxlint` y los scripts `typecheck` y `lint`.
+- El directorio no era un repositorio git. Se inicializó y se hizo un commit base con el export original antes de tocar nada.
+- Entorno: en esta máquina no hay Node instalado globalmente; se trabajó con un Node 22 portátil en un directorio temporal. Para desarrollar localmente hace falta Node 22 + pnpm 10 (ver `.mise.toml`).
+
+## Problemas detectados (top 10)
+
+1. **El formulario simula éxito** si no hay endpoint (`setTimeout(() => setStatus("success"))`). Además no tiene timeout, no lee la respuesta JSON y descarta los datos al tener éxito sin confirmar.
+2. **Fuentes desde Google Fonts** con `@import url(...)` bloqueante en CSS; no autoalojadas.
+3. **Colores sueltos fuera de paleta** por todo el CSS (`#b7c6ce`, `#375164`, `#e7edef`, `#051823`, `#26a9d1`…). El cian usado no es el de la órbita del logo.
+4. **Sin narrativa de color**: bloques aislados (papel / navy / gris) que alternan de golpe.
+5. **Animación del logo genérica**: barrido con `clip-path` y una trayectoria inventada que no sigue la órbita real.
+6. **Contenido inexacto respecto al PDF**: afiliación de Barba Franco truncada, roles "Colaborador por proyecto" inventados, visión redactada como consolidación, motivos de contacto distintos, faltan participantes en formación, protocolo de 3 fases y nota de bioética; el diagrama usa nodos que no están en el PDF.
+7. **Etiquetas ilegibles**: tamaños fijos de 8–10px en metadatos y pies.
+8. **Menú móvil incompleto**: sin Esc, sin gestión de foco; el header no se adapta al tono de la sección.
+9. **SEO/metadatos rotos**: `lang="es"`; el plugin de Figma inyecta `og:title = "Figma Make App"` (no hay `title` en `site.json`) y un segundo favicon (el genérico de Figma).
+10. **Tarjetas de equipo con `tabIndex=0`** sin acción (paradas de tabulación vacías), rejilla 4→2→1 que deja columnas enormes en móvil, y un sello "Identidad por confirmar" superpuesto en cada retrato.
+
+## Qué se conserva
+
+- Stack, `vite.config.ts` y plugins de Figma Make.
+- Patrones correctos del formulario: honeypot, `aria-invalid` + `aria-describedby`, POST con `Content-Type: text/plain`, variable `VITE_CONTACT_ENDPOINT`.
+- Enlace "Saltar al contenido".
+- Todos los assets de `public/`. El enlace a la propuesta en PDF se conserva (en la sección Laboratorio).
+- `public/images/atmosphere/microscopic-blue.jpg` queda en disco pero no se usa (no encaja con la dirección monocromática; no se borra).
+
+## Medidas extraídas del logo (script sobre píxeles del PNG)
+
+- `--accent-from: #6FD5F2` (extremo inferior izquierdo de la órbita)
+- `--accent-to: #4191D9` (extremo superior derecho)
+- `--brand-gray: #898F9C` (λ). Contraste sobre `navy-950`: 5.35:1, no se recolorea.
+- El PNG ya tiene canal alfa real (88 % de píxeles transparentes): no hizo falta quitar fondo.
+
+## Contraste verificado (WCAG, script)
+
+| Tono | Fondo | Texto | Secundario | Metadata grande |
+|---|---|---|---|---|
+| dark | 950 / 900 / 800 | 100 (16 / 13.4 / 10.6) | 300 (11.3 / 9.5 / 7.5) | 400 (8.0 / 6.7 / 5.3) |
+| light | 100 / 200 | 950 (16 / 14.1) | 700 (7.7 / 6.8) | 600 solo sobre 100 (4.55) |
+| mid | 300 | 950 (11.3) | 800 (7.5) | 700 (5.4) |
+
+El acento `#4191D9` da 3.08:1 sobre 100 y falla sobre 200/300, así que en tonos claros los anillos de foco son navy con una línea interior de acento.
+
+## Decisiones donde había ambigüedad
+
+- **Rutas**: los materiales no están donde dice el encargo. Se usan `public/documents/propuesta-lambda.pdf`, `public/images/branding/lambda-symbol.png` y `public/images/branding/udg-cucei-lockup.png` (blanco sobre transparente, válido para fondos oscuros). No se movieron.
+- **Narrativa de color y contraste**: una capa fija que cambia de color de forma uniforme en todo el viewport deja inevitablemente texto de la sección saliente sobre colores intermedios (las zonas de respiro de 20–30vh no cubren la pantalla). Por eso: cada bloque pinta su color sólido; las zonas de respiro son ventanas a la capa fija, con bordes difuminados hacia el color de cada vecino, y la capa hace crossfade de opacidad (`useScroll` + `useTransform`) mientras la zona cruza la pantalla. El texto nunca queda sobre un fondo intermedio. Sin JS o con `prefers-reduced-motion`, las zonas usan un degradado CSS estático.
+- **"El laboratorio" (oscuro → claro)** se divide en dos: la declaración en serif sobre oscuro y, tras una zona de respiro, la ficha y el contexto sobre claro.
+- **"Misión, visión y valores" (claro → Midnight)**: misión y visión sobre claro; los valores ya sobre Midnight, enlazando con Colaboración.
+- **Retratos**: no son interactivos, así que no se les da `tabIndex` (evita paradas vacías). El estilo de `:focus-visible` existe y se activa si en el futuro enlazan a un perfil.
+- **Wordmark**: no existe el archivo del wordmark "LAMBDA" con triángulos. Se usa el símbolo + texto tipografiado neutro, sin imitar los triángulos.
+
+## Plan por fases
+
+1. Auditoría + estas notas.
+2. Tokens (paleta, tonos, movimiento), tipografía autoalojada, capa de fondo con narrativa de color.
+3. Header, hero y revelado del logo por máscara.
+4. Laboratorio, líneas de investigación (sticky + ilustraciones), enfoque interdisciplinario.
+5. Equipo (`src/data/people.ts`).
+6. Misión/visión/valores, colaboración, contacto (+ `apps-script/Code.gs`), footer.
+7. QA: build, typecheck, lint, capturas Playwright, teclado, reduced motion, axe, contraste.
+
+## Pendientes / Preguntas
+
+- **[PREGUNTAR] Categoría administrativa** (Asociado A, Titular B…): no se publica. Está en el PDF; confirmar si se quiere mostrar.
+- **Identidad de los retratos sin confirmar**: los archivos se llaman `portrait-pending-01/02/03.jpg`. Se mantiene la asignación del sitio original (01 → Dra. Emilia Fregoso, 02 → Dr. Ernesto Urenda, 03 → Lic. Ricardo Águila), marcada como pendiente en `src/data/people.ts`. Confirmar antes de publicar.
+- **Retratos faltantes**: Dra. Miriam Bocardo, Dr. Marco Pérez Cisneros, Dr. José de Jesús Barba Franco, Dr. José Antonio Velarde Ruiz Velasco, Dr. José Roberto Barrientos Ávalos (se muestran monogramas).
+- **Logo**: no hay SVG oficial ni wordmark. La portada del PDF usa otra versión de color (λ azul marino con órbita teal, según el encargo; no se pudo renderizar el PDF en esta máquina para verificarlo). Se usa el PNG proporcionado.
+- **Endpoint del formulario**: falta desplegar `apps-script/Code.gs`, definir `CONTACT_TO` en Script Properties y poner la URL en `VITE_CONTACT_ENDPOINT`.
+- **Indexación**: `.figma/make/site.json` tiene `robots.index: false` (el sitio emite `noindex`). Se deja así; cambiarlo cuando se publique oficialmente.
