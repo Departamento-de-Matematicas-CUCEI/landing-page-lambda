@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react"
+import AmbientVideo from "./AmbientVideo"
 import MaskLines from "./MaskLines"
 
 export default function About() {
@@ -12,6 +13,9 @@ export default function About() {
       data-next="100"
       aria-labelledby="about-title"
     >
+      <div className="bg-media about__media" aria-hidden="true">
+        <AmbientVideo name="laboratorio-fluido" />
+      </div>
       <div className="shell grid-12 about__grid">
         <div className="about__lead">
           <h2 id="about-title" className="h3 about__title">

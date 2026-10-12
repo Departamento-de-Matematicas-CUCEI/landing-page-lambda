@@ -237,7 +237,7 @@ export default function Contact({ media }: { media?: ReactNode }) {
   return (
     <section id="contacto" className="tone-block view contact" data-tone="dark" data-bg="900" data-prev="100" data-next="950" aria-labelledby="contact-title">
       {media && (
-        <div className="contact__media" aria-hidden="true">
+        <div className="bg-media contact__media" aria-hidden="true">
           {media}
         </div>
       )}

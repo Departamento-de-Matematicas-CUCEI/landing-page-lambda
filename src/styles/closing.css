@@ -1,6 +1,10 @@
 /* ---------- 07 Contacto ---------- */
 
 .contact { overflow: hidden; }
+.contact__media {
+  --video-opacity: 0.5;
+  --overlay: linear-gradient(90deg, color-mix(in srgb, var(--color-navy-950) 90%, transparent) 0%, color-mix(in srgb, var(--color-navy-950) 78%, transparent) 45%, color-mix(in srgb, var(--color-navy-950) 60%, transparent) 100%);
+}
 .contact .shell { row-gap: 2.5rem; align-items: center; }
 .contact__intro, .contact__form { grid-column: 1 / -1; }
 .contact__title { font-size: clamp(2rem, 1.2rem + 2.6vw, 3.75rem); }

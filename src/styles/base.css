@@ -163,6 +163,30 @@ main:focus { outline: none; box-shadow: none; }
 }
 .tone-block[data-tone="dark"] { background-image: var(--grain); }
 
+/* ---------- Ambient video layers ---------- */
+
+.ambient {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: var(--color-navy-950);
+}
+.bg-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.bg-media .ambient { opacity: var(--video-opacity, 0.5); }
+.bg-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--overlay, color-mix(in srgb, var(--color-navy-950) 75%, transparent));
+}
+
 /* ---------- One section = one view ---------- */
 
 .view {

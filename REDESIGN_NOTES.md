@@ -74,6 +74,21 @@ El acento `#4191D9` da 3.08:1 sobre 100 y falla sobre 200/300, así que en tonos
 - Formulario probado contra un endpoint simulado: validación en línea con foco en el primer error, estado "en configuración" sin endpoint (nunca éxito simulado), éxito, error del servidor y timeout de 15 s, conservando los datos.
 - Lighthouse no está disponible en esta máquina; no se midió.
 
+## Ronda 2 (ajustes)
+
+- **Estructura**: Hero · ¿Qué es LAMBDA? · Investigación · Equipo · Publicaciones · Contacto · Footer. Se eliminaron Misión/visión/valores, Colaboración, el diagrama de dominios, "Participantes en formación", los eyebrows numerados y toda numeración decorativa.
+- **Una sección = una vista**: secciones de `100svh` menos el header compacto, `scroll-margin-top` y transiciones de color en los bordes. Snap `proximity` solo en ≥1024×700 y solo si todas caben (`useSnapWhenFits`). Verificación: `scripts/qa/check-one-view.mjs`.
+- **Contenido recortado para caber**: afiliaciones condensadas (Barba Franco, Velarde, Barrientos); "¿Qué es LAMBDA?" resume misión y declaración de motivos en dos párrafos; equipo sin texto introductorio; formulario con Institución y Motivo en filas completas y textarea más bajo en pantallas cortas.
+- **Desarrollo desde WSL**: `node_modules` se instala desde WSL (los atajos de `.bin` de Windows no existen). Typecheck, lint y build se ejecutaron desde WSL; no se reinstalaron dependencias.
+
+### Videos
+
+- **Originales** en `assets-src/videos/` (ignorada por git). Origen probable: **Pixabay** (formato de nombre `NNNNNN-NNNNNNNNN_medium.mp4`) — **pendiente de confirmar** la fuente y su licencia.
+- **El de Contacto (`129921-…`) es un cerebro luminoso de partículas**, algo que el encargo original prohibía. Se usa completo y teñido por decisión expresa (ronda 2).
+- **Codificación** (ffmpeg 6.1 en WSL): loop limpio con crossfade (hero, red, esfera, partículas) o ida y vuelta (fluido, cuyo primer segundo arranca en negro); sin audio; 1280 px y versión 720 px para móvil; WebM VP9 + MP4 H.264 `+faststart`; póster WebP. Los de detalle fino (red, esfera, partículas) usan bitrate objetivo a dos pasadas para quedar ≤ 2 MB.
+- **Color**: fluido y partículas se desaturan y se tiñen a los azules de la paleta al codificar (mezcla de canales); la red de líneas lleva un tinte azul muy leve; la malla y la esfera ya eran azules y no se tocaron.
+- **Comportamiento** (`AmbientVideo`): solo reproduce el video más visible; pausa fuera de pantalla; póster únicamente con `prefers-reduced-motion`, `saveData` o conexión 2G; las fuentes y pósters de las secciones no visibles se cargan al acercarse (la carga inicial solo incluye el póster del hero).
+
 ## Pendientes / Preguntas
 
 - **[PREGUNTAR] Categoría administrativa** (Asociado A, Titular B…): no se publica. Está en el PDF; confirmar si se quiere mostrar.
@@ -82,4 +97,6 @@ El acento `#4191D9` da 3.08:1 sobre 100 y falla sobre 200/300, así que en tonos
 - **Logo**: no hay SVG oficial ni wordmark. La portada del PDF usa otra versión de color (λ azul marino con órbita teal, según el encargo; no se pudo renderizar el PDF en esta máquina para verificarlo). Se usa el PNG proporcionado.
 - **Endpoint del formulario**: falta desplegar `apps-script/Code.gs`, definir `CONTACT_TO` en Script Properties y poner la URL en `VITE_CONTACT_ENDPOINT`.
 - **Open Graph**: `og:image` es relativa (`/og-image.png`) porque no hay dominio definido; algunas redes requieren URL absoluta. Actualizar `.figma/make/site.json` cuando exista el dominio.
+- **Videos**: confirmar origen y licencia (probablemente Pixabay). Si cambian los originales, regenerar `public/videos/` con ffmpeg.
+- **Publicaciones**: `src/data/publications.ts` está vacío; agregar solo trabajos publicados y verificables.
 - **Indexación**: `.figma/make/site.json` tiene `robots.index: false` (el sitio emite `noindex`). Se deja así; cambiarlo cuando se publique oficialmente.

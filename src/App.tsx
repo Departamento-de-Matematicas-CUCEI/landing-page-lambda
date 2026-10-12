@@ -1,4 +1,5 @@
 import About from "./components/About"
+import AmbientVideo from "./components/AmbientVideo"
 import Contact from "./components/Contact"
 import Footer from "./components/Footer"
 import GradientDefs from "./components/GradientDefs"
@@ -22,10 +23,10 @@ export default function App() {
       <main id="contenido" tabIndex={-1}>
         <Hero />
         <About />
-        <Research />
+        <Research media={<AmbientVideo name="investigacion-red" />} />
         <Team />
-        <Publications />
-        <Contact />
+        <Publications media={<AmbientVideo name="publicaciones-red" />} />
+        <Contact media={<AmbientVideo name="contacto-particulas" />} />
       </main>
       <Footer />
     </>
