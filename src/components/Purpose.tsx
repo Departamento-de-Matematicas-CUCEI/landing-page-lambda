@@ -1,6 +1,5 @@
 import Breath from "./Breath"
 import MaskLines from "./MaskLines"
-import SectionIndex from "./SectionIndex"
 import { MISSION, VALUES, VISION } from "@/data/content"
 
 export default function Purpose() {
@@ -10,7 +9,6 @@ export default function Purpose() {
         <div className="purpose__glow" aria-hidden="true" />
         <div className="shell">
           <header className="grid-12 section-head">
-            <SectionIndex num="05" label="Misión, visión y valores" className="section-head__index" />
             <div className="section-head__main">
               <MaskLines id="purpose-title" className="display" segments={["Lo que nos", { em: "orienta." }]} />
             </div>
@@ -40,7 +38,6 @@ export default function Purpose() {
           <ol className="values__list">
             {VALUES.map((v, i) => (
               <li key={v.name} className="values__row" data-reveal="block" style={{ "--delay": `${i * 60}ms` } as React.CSSProperties}>
-                <span className="label values__num">{String(i + 1).padStart(2, "0")}</span>
                 <h4 className="values__name">{v.name}</h4>
                 <p className="values__text">{v.text}</p>
               </li>

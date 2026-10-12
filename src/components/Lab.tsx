@@ -1,6 +1,5 @@
 import Breath from "./Breath"
-import ScrollWords from "./ScrollWords"
-import SectionIndex from "./SectionIndex"
+import MaskLines from "./MaskLines"
 import { LAB_FACTS } from "@/data/content"
 
 export default function Lab() {
@@ -8,13 +7,9 @@ export default function Lab() {
     <>
       <section id="laboratorio" className="tone-block lab-statement" data-tone="dark" data-bg="950" aria-labelledby="lab-title">
         <div className="shell grid-12">
-          <div className="lab-statement__index">
-            <SectionIndex num="01" label="El laboratorio" />
-            <h2 id="lab-title" className="sr-only">
-              El laboratorio
-            </h2>
-          </div>
-          <ScrollWords
+          <MaskLines
+            as="h2"
+            id="lab-title"
             className="statement lab-statement__text"
             segments={[
               "LAMBDA se concibe como un espacio donde las disciplinas convergen para transformar datos en",

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react"
 import MaskLines from "./MaskLines"
-import SectionIndex from "./SectionIndex"
 import ResearchArt from "./research/ResearchArt"
 import { RESEARCH_LINES } from "@/data/content"
 
@@ -27,7 +26,6 @@ export default function Research() {
     <section id="investigacion" className="tone-block research pad-y" data-tone="light" data-bg="100" aria-labelledby="research-title">
       <div className="shell">
         <header className="grid-12 section-head">
-          <SectionIndex num="02" label="Líneas de investigación" className="section-head__index" />
           <div className="section-head__main">
             <MaskLines
               id="research-title"
@@ -51,7 +49,7 @@ export default function Research() {
               <span className="research__corner research__corner--br" />
             </div>
             <p className="label research__caption">
-              Fig. {String(active + 1).padStart(2, "0")} — {FIG_LABELS[active]} · ilustrativa
+              {FIG_LABELS[active]} · ilustración
             </p>
           </div>
 
@@ -59,7 +57,6 @@ export default function Research() {
             {RESEARCH_LINES.map((line, i) => (
               <li key={line.title} className={`research__item${active === i ? " is-active" : ""}`} data-index={i} data-reveal="draw">
                 <ResearchArt kind={line.art} className="research__art-inline" />
-                <span className="label research__num">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="h3 research__title">{line.title}</h3>
                 <p className="prose research__desc">{line.description}</p>
               </li>

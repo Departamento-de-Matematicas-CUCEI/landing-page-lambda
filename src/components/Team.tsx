@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react"
 import MaskLines from "./MaskLines"
-import SectionIndex from "./SectionIndex"
 import { TRAINEE_MODALITIES } from "@/data/content"
 import { GROUPS, PEOPLE, type Person } from "@/data/people"
 
@@ -56,7 +55,6 @@ export default function Team() {
     <section ref={ref} id="equipo" className="tone-block team pad-y" data-tone="light" data-bg="100" aria-labelledby="team-title">
       <div className="shell">
         <header className="grid-12 section-head">
-          <SectionIndex num="04" label="Equipo" className="section-head__index" />
           <div className="section-head__main">
             <MaskLines id="team-title" className="display" segments={["Un núcleo académico y una", { em: "red de colaboración." }]} />
             <p className="lead section-head__lead" data-reveal="block">
@@ -67,12 +65,12 @@ export default function Team() {
           </div>
         </header>
 
-        {GROUPS.map((group, gi) => {
+        {GROUPS.map((group) => {
           const members = PEOPLE.filter((p) => p.group === group.id)
           return (
             <div key={group.id} className="team__group" data-reveal="block">
               <h3 className="team__label label">
-                <span className="team__num">4.{gi + 1}</span> {group.label}
+                {group.label}
               </h3>
               <div className="team__grid">
                 {members.map((person) => (
@@ -85,7 +83,7 @@ export default function Team() {
 
         <div className="team__group trainees" data-reveal="block">
           <h3 className="team__label label">
-            <span className="team__num">4.4</span> Participantes en formación
+            Participantes en formación
           </h3>
           <div className="trainees__body">
             <p className="prose">

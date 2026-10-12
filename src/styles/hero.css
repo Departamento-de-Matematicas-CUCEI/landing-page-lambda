@@ -81,20 +81,6 @@
 }
 .hero__udg { width: clamp(150px, 16vw, 220px); height: auto; opacity: 0.7; }
 
-.hero__scroll {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  min-width: 44px;
-  text-decoration: none;
-}
-.hero__scroll-line {
-  width: 1px;
-  height: 56px;
-  background: linear-gradient(var(--color-navy-400), transparent);
-  transform-origin: top;
-}
 
 /* Sequence (≈2.4 s); hidden states only exist with .motion-ready */
 .motion-ready .hero__field-wrap { opacity: 0; transition: opacity 300ms var(--ease-out); }
@@ -107,8 +93,6 @@
 }
 @keyframes logo-draw { to { stroke-dashoffset: 0; } }
 
-.motion-ready .hero__scroll-line { transform: scaleY(0); transition: transform var(--dur-2) var(--ease-out) 2300ms; }
-.motion-ready .hero.is-in .hero__scroll-line { transform: none; }
 .motion-ready .hero__foot { opacity: 0; transition: opacity var(--dur-3) var(--ease-out) 2200ms; }
 .motion-ready .hero.is-in .hero__foot { opacity: 1; }
 
@@ -129,7 +113,6 @@
   }
   .hero__copy { grid-column: 1 / span 8; grid-row: 1; align-self: center; z-index: 1; }
   .hero__foot { grid-row: 2; margin-top: 0.5rem; }
-  .hero__scroll-line { height: 40px; }
 }
 
 @media (min-width: 1440px) {

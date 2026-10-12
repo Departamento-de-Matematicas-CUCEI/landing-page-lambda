@@ -99,10 +99,6 @@ export default function Hero() {
             width={960}
             height={175}
           />
-          <a className="hero__scroll" href="#laboratorio" aria-label="Ir a la sección El laboratorio">
-            <span className="label" aria-hidden="true">Desplázate</span>
-            <span className="hero__scroll-line" aria-hidden="true" />
-          </a>
         </div>
       </div>
     </section>

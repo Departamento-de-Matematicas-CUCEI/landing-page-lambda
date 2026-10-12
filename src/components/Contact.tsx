@@ -1,6 +1,5 @@
 import { type ChangeEvent, type FormEvent, useEffect, useRef, useState } from "react"
 import MaskLines from "./MaskLines"
-import SectionIndex from "./SectionIndex"
 import { CONTACT_REASONS } from "@/data/content"
 import {
   CONTACT_ENDPOINT,
@@ -220,7 +219,6 @@ export default function Contact() {
       <div className="contact__glow" aria-hidden="true" />
       <div className="shell grid-12">
         <div className="contact__intro">
-          <SectionIndex num="07" label="Contacto" />
           <MaskLines id="contact-title" className="display contact__title" segments={["Iniciemos una", { em: "conversación." }]} />
           <p className="prose contact__lead" data-reveal="block">
             Cuéntanos quién eres, tu institución y la pregunta que te gustaría explorar. Recibir un mensaje no implica la

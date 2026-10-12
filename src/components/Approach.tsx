@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react"
 import MaskLines from "./MaskLines"
-import SectionIndex from "./SectionIndex"
 import { DOMAINS, TRANSFORMATIONS } from "@/data/content"
 
 function Domain({ title, items, className }: { title: string; items: readonly string[]; className: string }) {
@@ -21,7 +20,6 @@ export default function Approach() {
     <section className="tone-block approach pad-y" data-tone="mid" data-bg="300" aria-labelledby="approach-title" data-shot="enfoque">
       <div className="shell">
         <header className="grid-12 section-head">
-          <SectionIndex num="03" label="Enfoque interdisciplinario" className="section-head__index" />
           <div className="section-head__main">
             <MaskLines
               id="approach-title"
@@ -58,7 +56,6 @@ export default function Approach() {
         <ol className="transforms">
           {TRANSFORMATIONS.map(({ from, to }, i) => (
             <li key={from} className="transforms__item" data-reveal="draw" style={{ "--delay": `${i * 120}ms` } as CSSProperties}>
-              <span className="label">{String(i + 1).padStart(2, "0")}</span>
               <p className="transforms__pair">
                 <span>{from}</span>
                 <svg className="transforms__arrow" viewBox="0 0 120 12" aria-hidden="true" preserveAspectRatio="none">

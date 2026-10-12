@@ -159,10 +159,9 @@ export default function Header() {
       <div id="menu-panel" className="menu-panel" hidden={!open}>
         <nav className="shell" aria-label="Menú móvil">
           <ol>
-            {NAV.map(({ label, href }, i) => (
+            {NAV.map(({ label, href }) => (
               <li key={href}>
                 <a href={href} onClick={() => closeMenu(false)} aria-current={active === href ? "location" : undefined}>
-                  <span className="label">{String(i).padStart(2, "0")}</span>
                   <span className="menu-panel__link">{label}</span>
                 </a>
               </li>

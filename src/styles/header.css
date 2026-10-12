@@ -134,7 +134,6 @@
   letter-spacing: -0.015em;
 }
 .menu-panel a[aria-current] .menu-panel__link { font-style: italic; }
-.menu-panel a[aria-current] .label { color: var(--accent-from); }
 .menu-panel__foot { margin-top: auto; padding-top: 2.5rem; }
 
 .motion-ready .menu-panel:not([hidden]) li {

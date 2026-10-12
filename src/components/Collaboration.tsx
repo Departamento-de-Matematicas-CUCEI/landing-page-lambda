@@ -1,7 +1,6 @@
 import { useScroll, useTransform } from "motion/react"
 import { useRef } from "react"
 import MaskLines from "./MaskLines"
-import SectionIndex from "./SectionIndex"
 import { COLLAB_PROFILES, PROTOCOL } from "@/data/content"
 import { useBindStyle, useMotionEnabled } from "@/lib/motion"
 
@@ -23,7 +22,6 @@ export default function Collaboration() {
     <section id="colaboracion" className="tone-block collab pad-y" data-tone="dark" data-bg="800" aria-labelledby="collab-title">
       <div className="shell">
         <header className="grid-12 section-head">
-          <SectionIndex num="06" label="Colaboración" className="section-head__index" />
           <div className="section-head__main">
             <MaskLines id="collab-title" className="display" segments={["Un protocolo de tres fases para", { em: "nuevas colaboraciones." }]} />
             <p className="lead section-head__lead" data-reveal="block">
@@ -42,7 +40,6 @@ export default function Collaboration() {
           {PROTOCOL.map((step, i) => (
             <li key={step.title} className="timeline__step" data-reveal="block" style={{ "--delay": `${i * 140}ms` } as React.CSSProperties}>
               <span className="timeline__node" aria-hidden="true" />
-              <span className="label">Fase {String(i + 1).padStart(2, "0")}</span>
               <h3 className="timeline__title">{step.title}</h3>
               <p className="timeline__text">{step.text}</p>
             </li>
