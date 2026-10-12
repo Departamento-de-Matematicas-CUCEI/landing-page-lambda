@@ -1,5 +1,5 @@
 import { type CSSProperties, useEffect, useId, useState } from "react"
-import { useMotionEnabled } from "@/lib/motion"
+import { motionEnabled } from "@/lib/motion"
 
 const SRC = "/images/branding/lambda-symbol.png"
 
@@ -21,18 +21,19 @@ const TOTAL_MS = 1900
 const strokeStyle = (delay: number, dur: number) => ({ "--d": `${delay}ms`, "--t": `${dur}ms` }) as CSSProperties
 
 export default function LogoReveal({ className = "" }: { className?: string }) {
-  const animated = useMotionEnabled()
-  const [masked, setMasked] = useState(animated)
+  // Server and first client render share the masked markup; without .motion-ready a full
+  // white rect keeps the whole logo visible, so no-JS and reduced-motion users see it intact.
+  const [masked, setMasked] = useState(true)
   const uid = useId().replace(/:/g, "")
 
   useEffect(() => {
-    if (!animated) {
+    if (!motionEnabled()) {
       setMasked(false)
       return
     }
     const t = window.setTimeout(() => setMasked(false), TOTAL_MS + 150)
     return () => window.clearTimeout(t)
-  }, [animated])
+  }, [])
 
   return (
     <svg className={`logo-reveal ${className}`} viewBox="160 120 960 920" role="img" aria-label="Símbolo de LAMBDA">
@@ -47,6 +48,7 @@ export default function LogoReveal({ className = "" }: { className?: string }) {
                 ))}
               </g>
               <path d={ORBIT.d} fill="none" stroke="black" strokeWidth={ORBIT.w} strokeLinecap="round" />
+              <rect className="logo-reveal__full" width="1254" height="1254" fill="white" />
             </mask>
             <mask id={`${uid}-o`} maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
               <rect width="1254" height="1254" fill="black" />
@@ -63,7 +65,7 @@ export default function LogoReveal({ className = "" }: { className?: string }) {
             </mask>
           </defs>
           <image href={SRC} width="1254" height="1254" mask={`url(#${uid}-l)`} />
-          <image href={SRC} width="1254" height="1254" mask={`url(#${uid}-o)`} />
+          <image className="logo-reveal__orbit" href={SRC} width="1254" height="1254" mask={`url(#${uid}-o)`} />
         </>
       ) : (
         <image href={SRC} width="1254" height="1254" />

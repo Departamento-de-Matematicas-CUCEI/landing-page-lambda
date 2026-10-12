@@ -26,10 +26,10 @@ export default function Footer() {
         <div className="footer__bottom">
           <img
             className="footer__udg"
-            src="/images/branding/udg-cucei-lockup.png"
+            src="/images/branding/udg-cucei-lockup-960.png"
             alt="Universidad de Guadalajara · CUCEI"
-            width={5500}
-            height={1000}
+            width={960}
+            height={175}
             loading="lazy"
           />
           <p className="label">© 2026 LAMBDA</p>

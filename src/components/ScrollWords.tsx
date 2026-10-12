@@ -1,11 +1,14 @@
-import { type MotionValue, motion, useScroll, useTransform } from "motion/react"
+import { type MotionValue, useScroll, useTransform } from "motion/react"
 import { Fragment, useRef } from "react"
 import type { Segment } from "./MaskLines"
-import { useMotionEnabled } from "@/lib/motion"
+import { useBindStyle, useMotionEnabled } from "@/lib/motion"
 
 function Word({ progress, range, children }: { progress: MotionValue<number>; range: [number, number]; children: React.ReactNode }) {
   const opacity = useTransform(progress, range, [0.35, 1])
-  return <motion.span style={{ opacity }}>{children}</motion.span>
+  const ref = useBindStyle<number, HTMLSpanElement>(opacity, (el, v) => {
+    el.style.opacity = String(v)
+  })
+  return <span ref={ref}>{children}</span>
 }
 
 /** Paragraph whose words brighten from 0.35 to 1 as it scrolls through the viewport. */

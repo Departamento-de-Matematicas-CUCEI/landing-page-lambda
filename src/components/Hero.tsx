@@ -1,8 +1,8 @@
-import { motion, useScroll, useTransform } from "motion/react"
-import type { CSSProperties } from "react"
+import { useScroll, useTransform } from "motion/react"
+import { type CSSProperties, useRef } from "react"
 import LogoReveal from "./LogoReveal"
 import MaskLines from "./MaskLines"
-import { useMediaQuery, useMotionEnabled } from "@/lib/motion"
+import { useBindStyle, useMediaQuery, useMotionEnabled } from "@/lib/motion"
 
 const GRID_X = Array.from({ length: 19 }, (_, i) => i * 80)
 const GRID_Y = Array.from({ length: 12 }, (_, i) => i * 80)
@@ -37,21 +37,34 @@ function PhaseField() {
 export default function Hero() {
   const animated = useMotionEnabled()
   const small = useMediaQuery("(max-width: 767px)")
+  const flags = useRef({ animated, small })
+  flags.current = { animated, small }
   const { scrollY } = useScroll()
-  const fieldY = useTransform(scrollY, [0, 900], [0, animated ? (small ? 40 : 120) : 0])
-  const logoY = useTransform(scrollY, [0, 900], [0, animated && !small ? -60 : 0])
+  const fieldY = useTransform(scrollY, (v) => {
+    const { animated: on, small: sm } = flags.current
+    return on ? (Math.min(v, 900) / 900) * (sm ? 40 : 120) : 0
+  })
+  const logoY = useTransform(scrollY, (v) => {
+    const { animated: on, small: sm } = flags.current
+    return on && !sm ? (Math.min(v, 900) / 900) * -60 : 0
+  })
+  const translate = (el: HTMLElement, y: number) => {
+    el.style.transform = y ? `translate3d(0, ${y.toFixed(1)}px, 0)` : ""
+  }
+  const fieldRef = useBindStyle<number, HTMLDivElement>(fieldY, translate)
+  const logoRef = useBindStyle<number, HTMLDivElement>(logoY, translate)
 
   return (
     <section id="inicio" className="tone-block hero" data-tone="dark" data-bg="950" aria-labelledby="hero-title" data-reveal="hero">
       <div className="hero__glow" aria-hidden="true" />
-      <motion.div className="hero__field-wrap" style={{ y: fieldY }}>
+      <div ref={fieldRef} className="hero__field-wrap">
         <PhaseField />
-      </motion.div>
+      </div>
 
       <div className="shell hero__inner grid-12">
-        <motion.div className="hero__logo" style={{ y: logoY }}>
+        <div ref={logoRef} className="hero__logo">
           <LogoReveal />
-        </motion.div>
+        </div>
 
         <div className="hero__copy">
           <p className="label hero__eyebrow" data-reveal="block" style={{ "--delay": "1350ms" } as CSSProperties}>
@@ -81,10 +94,10 @@ export default function Hero() {
         <div className="hero__foot">
           <img
             className="hero__udg"
-            src="/images/branding/udg-cucei-lockup.png"
+            src="/images/branding/udg-cucei-lockup-960.png"
             alt="Universidad de Guadalajara · CUCEI"
-            width={5500}
-            height={1000}
+            width={960}
+            height={175}
           />
           <a className="hero__scroll" href="#laboratorio" aria-label="Ir a la sección El laboratorio">
             <span className="label" aria-hidden="true">Desplázate</span>

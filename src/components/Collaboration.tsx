@@ -1,15 +1,23 @@
-import { motion, useScroll, useTransform } from "motion/react"
+import { useScroll, useTransform } from "motion/react"
 import { useRef } from "react"
 import MaskLines from "./MaskLines"
 import SectionIndex from "./SectionIndex"
 import { COLLAB_PROFILES, PROTOCOL } from "@/data/content"
-import { useMotionEnabled } from "@/lib/motion"
+import { useBindStyle, useMotionEnabled } from "@/lib/motion"
 
 export default function Collaboration() {
   const timeline = useRef<HTMLDivElement>(null)
   const animated = useMotionEnabled()
   const { scrollYProgress } = useScroll({ target: timeline, offset: ["start 85%", "end 60%"] })
-  const progress = useTransform(scrollYProgress, [0, 1], animated ? [0, 1] : [1, 1])
+  const on = useRef(animated)
+  on.current = animated
+  const progress = useTransform(scrollYProgress, (v) => (on.current ? v : 1))
+  const fillX = useBindStyle<number, HTMLSpanElement>(progress, (el, v) => {
+    el.style.transform = `scaleX(${v})`
+  })
+  const fillY = useBindStyle<number, HTMLSpanElement>(progress, (el, v) => {
+    el.style.transform = `scaleY(${v})`
+  })
 
   return (
     <section id="colaboracion" className="tone-block collab pad-y" data-tone="dark" data-bg="800" aria-labelledby="collab-title">
@@ -27,8 +35,8 @@ export default function Collaboration() {
 
         <div ref={timeline} className="timeline">
           <span className="timeline__track" aria-hidden="true">
-            <motion.span className="timeline__fill timeline__fill--x" style={{ scaleX: progress }} />
-            <motion.span className="timeline__fill timeline__fill--y" style={{ scaleY: progress }} />
+            <span ref={fillX} className="timeline__fill timeline__fill--x" />
+            <span ref={fillY} className="timeline__fill timeline__fill--y" />
           </span>
           <ol className="timeline__list">
           {PROTOCOL.map((step, i) => (

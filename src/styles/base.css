@@ -91,7 +91,6 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  background: var(--color-navy-950);
   color: var(--color-navy-100);
   font-family: var(--font-sans);
   font-size: var(--fs-body);
@@ -117,6 +116,8 @@ section, [id] { scroll-margin-top: calc(var(--header-h) - 1px); }
   box-shadow: 0 0 0 1px var(--accent);
   border-radius: 1px;
 }
+
+main:focus { outline: none; box-shadow: none; }
 
 ::selection { background: var(--color-navy-300); color: var(--color-navy-950); }
 
@@ -329,7 +330,7 @@ main { position: relative; isolation: isolate; }
 .breath--short { height: clamp(96px, 14svh, 160px); }
 
 .has-backdrop .breath {
-  background-image: linear-gradient(180deg, var(--from) 0%, transparent 38%, transparent 62%, var(--to) 100%);
+  background-image: var(--grain), linear-gradient(180deg, var(--from) 0%, transparent 38%, transparent 62%, var(--to) 100%);
 }
 
 .breath__curve {

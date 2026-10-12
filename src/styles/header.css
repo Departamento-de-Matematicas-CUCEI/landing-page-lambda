@@ -148,6 +148,7 @@
 @keyframes menu-in { from { opacity: 0; transform: translateY(12px); } }
 
 .menu-open, .menu-open body { overflow: hidden; }
+html:not(.js) .menu-toggle { display: none; }
 
 @media (min-width: 1024px) {
   .site-nav { display: block; }

@@ -1,10 +1,18 @@
 {
-  "description": "Showcases LAMBDA's interdisciplinary research, team, and mission with a responsive, accessible platform fostering academic collaboration and scientific communication.",
+  "description": "Laboratorio del Departamento de Matemáticas del CUCEI, Universidad de Guadalajara, que integra matemáticas aplicadas, biocomputación y modelado numérico en la intersección de las ciencias exactas y de la salud.",
   "robots": {
     "index": false
   },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
+  },
+  "title": "LAMBDA · Laboratorio de Matemática Aplicada, Biomedicina, Dinámica y Analítica · CUCEI",
+  "language": "es-MX",
+  "icons": {
+    "icon": "/favicon-32.png"
+  },
+  "openGraph": {
+    "image": "/og-image.png"
   }
 }

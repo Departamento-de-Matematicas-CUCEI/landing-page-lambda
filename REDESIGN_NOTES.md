@@ -56,16 +56,23 @@ El acento `#4191D9` da 3.08:1 sobre 100 y falla sobre 200/300, así que en tonos
 - **"Misión, visión y valores" (claro → Midnight)**: misión y visión sobre claro; los valores ya sobre Midnight, enlazando con Colaboración.
 - **Retratos**: no son interactivos, así que no se les da `tabIndex` (evita paradas vacías). El estilo de `:focus-visible` existe y se activa si en el futuro enlazan a un perfil.
 - **Wordmark**: no existe el archivo del wordmark "LAMBDA" con triángulos. Se usa el símbolo + texto tipografiado neutro, sin imitar los triángulos.
+- **Contenido visible sin JS**: el build (`pnpm run build`, que es lo que ejecuta el deploy de Figma Make) prerenderiza la página con `react-dom/server` (`src/entry-server.tsx` + `scripts/prerender.mjs`) y el cliente hidrata. Los estados ocultos de las animaciones solo existen con `.motion-ready`, que añade un script en `<head>` y que se retira solo si el bundle no arranca en 4 s.
+- **H1 del hero**: `clamp(2.75rem, …, 7.5rem)` en lugar de partir de 3.5rem; con 3.5rem "conocimiento" desborda a 320px.
+- **Movimiento sin el bundle de componentes de motion**: se usan solo `useScroll`/`useTransform` y los valores se escriben directamente en `style` (`useBindStyle`). JS: 117 KB → 83 KB gzip.
+- **Logo UdeG | CUCEI**: el PNG original (5500 px, 370 KB) se conserva; el sitio usa una copia reescalada `udg-cucei-lockup-960.png` (82 KB), sin otro cambio.
+- **Favicon / Open Graph**: `favicon-32.png`, `apple-touch-icon.png` y `og-image.png` se generaron a partir del PNG oficial (sin redibujar). `public/favicon.svg` (icono genérico de Figma) ya no se referencia.
+- **Imagen atmosférica** (`microscopic-blue.jpg`) y la dependencia `react-router` no se usan; se dejan sin borrar.
 
-## Plan por fases
+## Verificación (fase 7)
 
-1. Auditoría + estas notas.
-2. Tokens (paleta, tonos, movimiento), tipografía autoalojada, capa de fondo con narrativa de color.
-3. Header, hero y revelado del logo por máscara.
-4. Laboratorio, líneas de investigación (sticky + ilustraciones), enfoque interdisciplinario.
-5. Equipo (`src/data/people.ts`).
-6. Misión/visión/valores, colaboración, contacto (+ `apps-script/Code.gs`), footer.
-7. QA: build, typecheck, lint, capturas Playwright, teclado, reduced motion, axe, contraste.
+- `pnpm typecheck`, `pnpm lint` (oxlint) y `pnpm build` sin errores ni avisos.
+- Capturas Playwright (frames reales de viewport) en 320, 375, 768, 1024, 1440 y 1920: sin overflow horizontal (`scrollWidth === clientWidth`), sin errores de consola ni de hidratación.
+- Teclado: orden lógico (skip link → header → hero → … → formulario → footer), foco visible en todos los elementos; menú móvil con `aria-expanded`, foco atrapado, Esc cierra y devuelve el foco al botón.
+- `prefers-reduced-motion`: todo visible, logo completo, zonas de respiro con degradado estático, sin parallax ni dibujo.
+- Sin JS: 9 secciones, 8 personas y todo el texto presentes; solo el panel del menú móvil (cerrado) queda oculto y el botón "Menú" no se muestra.
+- axe-core 4.10 (WCAG 2.1 A/AA + best practices) en 1440, 375 y 1440 con reduced motion: 0 violaciones. Los "incompletos" de contraste son texto sobre la textura de grano, que axe no puede medir; esos pares están cubiertos por la tabla de contraste.
+- Formulario probado contra un endpoint simulado: validación en línea con foco en el primer error, estado "en configuración" sin endpoint (nunca éxito simulado), éxito, error del servidor y timeout de 15 s, conservando los datos.
+- Lighthouse no está disponible en esta máquina; no se midió.
 
 ## Pendientes / Preguntas
 
@@ -74,4 +81,5 @@ El acento `#4191D9` da 3.08:1 sobre 100 y falla sobre 200/300, así que en tonos
 - **Retratos faltantes**: Dra. Miriam Bocardo, Dr. Marco Pérez Cisneros, Dr. José de Jesús Barba Franco, Dr. José Antonio Velarde Ruiz Velasco, Dr. José Roberto Barrientos Ávalos (se muestran monogramas).
 - **Logo**: no hay SVG oficial ni wordmark. La portada del PDF usa otra versión de color (λ azul marino con órbita teal, según el encargo; no se pudo renderizar el PDF en esta máquina para verificarlo). Se usa el PNG proporcionado.
 - **Endpoint del formulario**: falta desplegar `apps-script/Code.gs`, definir `CONTACT_TO` en Script Properties y poner la URL en `VITE_CONTACT_ENDPOINT`.
+- **Open Graph**: `og:image` es relativa (`/og-image.png`) porque no hay dominio definido; algunas redes requieren URL absoluta. Actualizar `.figma/make/site.json` cuando exista el dominio.
 - **Indexación**: `.figma/make/site.json` tiene `robots.index: false` (el sitio emite `noindex`). Se deja así; cambiarlo cuando se publique oficialmente.

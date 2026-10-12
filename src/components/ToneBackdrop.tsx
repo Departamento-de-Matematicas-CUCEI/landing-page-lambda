@@ -1,6 +1,6 @@
-import { motion, useScroll, useTransform } from "motion/react"
+import { useScroll, useTransform } from "motion/react"
 import { useEffect, useRef, useState } from "react"
-import { useMotionEnabled } from "@/lib/motion"
+import { useBindStyle, useMotionEnabled } from "@/lib/motion"
 
 type Zone = { el: HTMLElement; to: string; toDark: boolean }
 type Chain = { first: string; firstDark: boolean; zones: Zone[] }
@@ -12,11 +12,15 @@ function Layer({ zone }: { zone: Zone }) {
   const target = useRef(zone.el)
   const { scrollYProgress } = useScroll({ target, offset: ["start end", "end start"] })
   const opacity = useTransform(scrollYProgress, [0.08, 0.92], [0, 1])
+  const ref = useBindStyle<number, HTMLDivElement>(opacity, (el, v) => {
+    el.style.opacity = String(v)
+  })
   return (
-    <motion.div
+    <div
+      ref={ref}
       className="tone-backdrop__layer"
       data-dark={zone.toDark ? "" : undefined}
-      style={{ backgroundColor: color(zone.to), opacity }}
+      style={{ backgroundColor: color(zone.to), opacity: 0 }}
     />
   )
 }

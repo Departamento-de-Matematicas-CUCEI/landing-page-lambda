@@ -43,6 +43,9 @@
   margin-right: -6vw;
 }
 .logo-reveal { width: 100%; height: auto; overflow: visible; }
+.logo-reveal__orbit { display: none; }
+.motion-ready .logo-reveal__orbit { display: inline; }
+.motion-ready .logo-reveal__full { display: none; }
 
 .hero__copy { grid-column: 1 / -1; grid-row: 2; position: relative; }
 .hero__eyebrow { max-width: 42rem; margin-bottom: clamp(1.25rem, 2.4vw, 2rem); }
@@ -110,7 +113,7 @@
 .motion-ready .hero.is-in .hero__foot { opacity: 1; }
 
 @media (min-width: 768px) {
-  .hero__logo { width: min(56vw, 520px); margin-right: -4vw; }
+  .hero__logo { width: min(48vw, 420px); margin-right: -4vw; }
 }
 
 @media (min-width: 1024px) {

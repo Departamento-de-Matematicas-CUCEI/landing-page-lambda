@@ -1,8 +1,5 @@
-import { useEffect, useState } from "react"
-
-export const EASE_OUT = [0.22, 1, 0.36, 1] as const
-export const EASE_IN_OUT = [0.65, 0, 0.35, 1] as const
-export const DUR = { s: 0.2, m: 0.4, l: 0.7, xl: 1.2 } as const
+import { type MotionValue, useMotionValueEvent } from "motion/react"
+import { useEffect, useRef, useState } from "react"
 
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)"
 
@@ -14,8 +11,9 @@ export function motionEnabled() {
   return typeof document !== "undefined" && document.documentElement.classList.contains("motion-ready")
 }
 
+/** Hydration-safe: false on the server and on the first client render, then the real value. */
 export function useMediaQuery(query: string) {
-  const [matches, setMatches] = useState(() => typeof window !== "undefined" && window.matchMedia(query).matches)
+  const [matches, setMatches] = useState(false)
   useEffect(() => {
     const mql = window.matchMedia(query)
     const onChange = () => setMatches(mql.matches)
@@ -26,9 +24,12 @@ export function useMediaQuery(query: string) {
   return matches
 }
 
+/** Hydration-safe flag for scroll-linked and drawn motion; false until mounted. */
 export function useMotionEnabled() {
   const reduced = useMediaQuery(REDUCED_QUERY)
-  return !reduced && motionEnabled()
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  return mounted && !reduced && motionEnabled()
 }
 
 /** Adds `.is-in` once to every `[data-reveal]` element when it enters the viewport. */
@@ -39,6 +40,8 @@ export function useRevealObserver() {
       targets.forEach((el) => el.classList.add("is-in"))
       return
     }
+    // The hero runs its own timed sequence on load, independent of scroll position.
+    document.querySelectorAll<HTMLElement>('[data-reveal="hero"], [data-reveal="hero"] [data-reveal]').forEach((el) => el.classList.add("is-in"))
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -52,4 +55,18 @@ export function useRevealObserver() {
     targets.forEach((el) => io.observe(el))
     return () => io.disconnect()
   }, [])
+}
+
+/** Writes a MotionValue straight to an element's style, avoiding motion's component bundle. */
+export function useBindStyle<T, E extends HTMLElement = HTMLElement>(mv: MotionValue<T>, apply: (el: E, v: T) => void) {
+  const ref = useRef<E>(null)
+  const applyRef = useRef(apply)
+  applyRef.current = apply
+  useMotionValueEvent(mv, "change", (v) => {
+    if (ref.current) applyRef.current(ref.current, v)
+  })
+  useEffect(() => {
+    if (ref.current) applyRef.current(ref.current, mv.get())
+  }, [mv])
+  return ref
 }
