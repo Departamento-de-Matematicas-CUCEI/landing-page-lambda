@@ -5,6 +5,7 @@ import Header from "./components/Header"
 import Hero from "./components/Hero"
 import Lab from "./components/Lab"
 import Research from "./components/Research"
+import Team from "./components/Team"
 import ToneBackdrop from "./components/ToneBackdrop"
 import { useRevealObserver } from "./lib/motion"
 
@@ -35,7 +36,7 @@ export default function App() {
         <Breath from="100" to="300" short />
         <Approach />
         <Breath from="300" to="100" short curve="arc" />
-        <Placeholder id="equipo" tone="light" bg="100" title="Equipo" />
+        <Team />
         <Breath from="100" to="200" short curve="none" />
         <Placeholder tone="light" bg="200" title="Misión y visión" />
         <Breath from="200" to="900" accent />
