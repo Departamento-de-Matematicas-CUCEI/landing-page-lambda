@@ -1,0 +1,12 @@
+# Install native optional dependencies (oxlint, rolldown, lightningcss…) for both
+# Windows and Linux so the same node_modules works from Windows and from WSL.
+supportedArchitectures:
+  os:
+    - current
+    - win32
+    - linux
+  cpu:
+    - x64
+  libc:
+    - current
+    - glibc

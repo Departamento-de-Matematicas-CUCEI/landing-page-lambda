@@ -35,6 +35,9 @@ react(),
       port: parseInt(process.env.PORT || '8443'),
       strictPort: true,
       watch: {
+        // Files edited from Windows on /mnt/c emit no inotify events inside WSL.
+        usePolling: !!process.env.WSL_DISTRO_NAME,
+        interval: 300,
         ignored: [
           '**/.figma/**',
 ],
