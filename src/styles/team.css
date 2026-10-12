@@ -1,19 +1,15 @@
-.team__group { margin-top: clamp(3.5rem, 6vw, 5.5rem); }
-.team__group:first-of-type { margin-top: 0; }
+.team__row + .team__row { margin-top: clamp(1rem, 3svh, 2.25rem); }
 
 .team__label {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-  padding-top: 1rem;
-  margin-bottom: 2rem;
+  padding-top: 0.75rem;
+  margin-bottom: clamp(0.75rem, 2svh, 1.25rem);
   border-top: 1px solid var(--line-strong);
 }
 
 .team__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2.5rem var(--col-gap);
+  gap: 2rem var(--col-gap);
 }
 
 .person { margin: 0; min-width: 0; }
@@ -22,7 +18,7 @@
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
-  background: var(--color-navy-200);
+  background: var(--color-navy-300);
 }
 .person__frame img {
   width: 100%;
@@ -50,43 +46,22 @@
 }
 .person__monogram span {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
   font-weight: 340;
   letter-spacing: 0.04em;
 }
 
-.person__caption {
-  display: grid;
-  gap: 0.3rem;
-  padding-top: 0.9rem;
-  margin-top: 0.9rem;
-  border-top: 1px solid var(--line);
-}
-.person__name { font-weight: 560; color: var(--text); line-height: 1.3; }
-.person__role { font-size: var(--fs-small); color: var(--text-muted); line-height: 1.4; }
-.person__aff { font-size: 0.875rem; color: var(--text-muted); line-height: 1.45; }
-
-.trainees__body { display: grid; gap: 2rem; }
-.trainees__list { border-top: 1px solid var(--line); }
-.trainees__list li {
-  padding-block: 0.85rem;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--font-display);
-  font-size: var(--fs-h4);
-  line-height: 1.25;
-}
+.person__caption { display: grid; gap: 0.2rem; padding-top: 0.75rem; }
+.person__name { font-weight: 560; color: var(--text); line-height: 1.3; font-size: 0.9375rem; }
+.person__role { font-size: 0.875rem; color: var(--text-muted); line-height: 1.35; }
+.person__aff { font-size: 0.8125rem; color: var(--text-muted); line-height: 1.4; }
 
 @media (min-width: 768px) {
-  .team__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .team__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (min-width: 1024px) {
-  .team__group { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
-  .team__label { grid-column: 1 / -1; }
-  .team__grid { grid-column: 1 / -1; }
-  .trainees__body { grid-column: 4 / span 9; grid-template-columns: 1fr 1fr; gap: var(--col-gap); }
-}
-
-@media (min-width: 1280px) {
-  .team__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .team__grid { gap: 1.5rem var(--col-gap); }
+  .person__frame { width: clamp(88px, 15svh, 148px); }
+  .person__caption { padding-top: 0.6rem; }
 }

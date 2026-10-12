@@ -33,13 +33,13 @@ function useHeaderTone(headerH: number) {
 }
 
 function useActiveSection() {
-  const [active, setActive] = useState<string>(NAV[0].href)
+  const [active, setActive] = useState<string | null>(null)
   useEffect(() => {
     let frame = 0
     const update = () => {
       frame = 0
       const line = window.innerHeight * 0.45
-      let current: string = NAV[0].href
+      let current: string | null = null
       for (const { href } of NAV) {
         const el = document.querySelector(href)
         if (el && el.getBoundingClientRect().top <= line) current = href

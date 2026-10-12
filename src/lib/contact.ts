@@ -51,3 +51,17 @@ export async function sendContact(payload: ContactPayload): Promise<void> {
     window.clearTimeout(timer)
   }
 }
+
+export const REASON_PARAM = "motivo"
+export const REASON_EVENT = "lambda:contact-reason"
+
+/** Jumps to #contacto with a reason preselected; the URL keeps ?motivo=… so the link also works without JS. */
+export function goToContactWithReason(key: string) {
+  const url = new URL(window.location.href)
+  url.searchParams.set(REASON_PARAM, key)
+  url.hash = "contacto"
+  window.history.replaceState(null, "", url)
+  window.dispatchEvent(new CustomEvent(REASON_EVENT, { detail: key }))
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  document.getElementById("contacto")?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" })
+}

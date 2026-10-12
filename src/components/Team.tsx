@@ -1,7 +1,6 @@
-import { useEffect, useRef } from "react"
+import { type RefObject, useEffect, useRef } from "react"
 import MaskLines from "./MaskLines"
-import { TRAINEE_MODALITIES } from "@/data/content"
-import { GROUPS, PEOPLE, type Person } from "@/data/people"
+import { PEOPLE, type Person, TEAM_ROWS } from "@/data/people"
 
 function Portrait({ person }: { person: Person }) {
   return (
@@ -11,8 +10,8 @@ function Portrait({ person }: { person: Person }) {
           <img
             src={person.photo}
             alt={person.alt}
-            width={600}
-            height={600}
+            width={400}
+            height={400}
             loading="lazy"
             decoding="async"
             style={{ objectPosition: person.photoPosition }}
@@ -35,7 +34,7 @@ function Portrait({ person }: { person: Person }) {
 }
 
 /** On touch devices, colorize the portrait crossing the middle band of the viewport. */
-function useCenteredPortraits(root: React.RefObject<HTMLElement | null>) {
+function useCenteredPortraits(root: RefObject<HTMLElement | null>) {
   useEffect(() => {
     if (!window.matchMedia("(pointer: coarse)").matches || !root.current) return
     const io = new IntersectionObserver(
@@ -52,51 +51,31 @@ export default function Team() {
   useCenteredPortraits(ref)
 
   return (
-    <section ref={ref} id="equipo" className="tone-block view team" data-tone="light" data-bg="100" data-prev="300" data-next="200" aria-labelledby="team-title">
+    <section
+      ref={ref}
+      id="equipo"
+      className="tone-block view team"
+      data-tone="light"
+      data-bg="200"
+      data-prev="100"
+      data-next="100"
+      aria-labelledby="team-title"
+    >
       <div className="shell">
-        <header className="grid-12 section-head">
-          <div className="section-head__main">
-            <MaskLines id="team-title" className="display" segments={["Un núcleo académico y una", { em: "red de colaboración." }]} />
-            <p className="lead section-head__lead" data-reveal="block">
-              Los integrantes adscritos sostienen las líneas de investigación, la formación de recursos humanos y la
-              gestión del laboratorio. Colaboradores internos y externos participan por proyecto, sin modificar la
-              adscripción de LAMBDA al Departamento de Matemáticas.
-            </p>
-          </div>
+        <header className="section-head">
+          <MaskLines id="team-title" className="display" segments={[{ em: "Equipo" }]} />
         </header>
 
-        {GROUPS.map((group) => {
-          const members = PEOPLE.filter((p) => p.group === group.id)
-          return (
-            <div key={group.id} className="team__group" data-reveal="block">
-              <h3 className="team__label label">
-                {group.label}
-              </h3>
-              <div className="team__grid">
-                {members.map((person) => (
-                  <Portrait key={person.name} person={person} />
-                ))}
-              </div>
-            </div>
-          )
-        })}
-
-        <div className="team__group trainees" data-reveal="block">
-          <h3 className="team__label label">
-            Participantes en formación
-          </h3>
-          <div className="trainees__body">
-            <p className="prose">
-              El laboratorio podrá incorporar participantes asociados en las siguientes modalidades. Su participación es
-              temporal, formativa y vinculada a proyectos específicos, con el acompañamiento de un académico responsable.
-            </p>
-            <ul className="trainees__list">
-              {TRAINEE_MODALITIES.map((m) => (
-                <li key={m}>{m}</li>
+        {TEAM_ROWS.map((row) => (
+          <div key={row.label} className="team__row" data-reveal="block">
+            <h3 className="label team__label">{row.label}</h3>
+            <div className="team__grid">
+              {PEOPLE.filter((p) => row.groups.includes(p.group)).map((person) => (
+                <Portrait key={person.name} person={person} />
               ))}
-            </ul>
+            </div>
           </div>
-        </div>
+        ))}
       </div>
     </section>
   )

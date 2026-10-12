@@ -15,10 +15,10 @@ export type Person = {
   pending?: string
 }
 
-export const GROUPS: { id: PersonGroup; label: string }[] = [
-  { id: "adscritos", label: "Integrantes adscritos" },
-  { id: "interno", label: "Colaborador interno CUCEI" },
-  { id: "externos", label: "Colaboradores externos" },
+/** Rows shown in the team view: adscribed members, then internal and external collaborators. */
+export const TEAM_ROWS: { label: string; groups: PersonGroup[] }[] = [
+  { label: "Integrantes adscritos", groups: ["adscritos"] },
+  { label: "Colaboradores", groups: ["interno", "externos"] },
 ]
 
 const PHOTO_IDENTITY = "Retrato heredado del sitio anterior (archivo portrait-pending); confirmar identidad."
@@ -82,8 +82,7 @@ export const PEOPLE: Person[] = [
     name: "José de Jesús Barba Franco",
     role: "Colaborador externo",
     group: "externos",
-    affiliation:
-      "Departamento de Ciencias Básicas, TecNM, Instituto Tecnológico José Mario Molina Pasquel y Henríquez, Arandas, Jalisco",
+    affiliation: "Ciencias Básicas, TecNM · Instituto Tecnológico José Mario Molina Pasquel y Henríquez, Arandas",
     alt: "",
     initials: "JB",
     pending: NO_PHOTO,
@@ -93,7 +92,7 @@ export const PEOPLE: Person[] = [
     name: "José Antonio Velarde Ruiz Velasco",
     role: "Comité Académico",
     group: "externos",
-    affiliation: "Servicio de Gastroenterología, Antiguo Hospital Civil de Guadalajara Fray Antonio Alcalde",
+    affiliation: "Gastroenterología, Antiguo Hospital Civil de Guadalajara Fray Antonio Alcalde",
     alt: "",
     initials: "JV",
     pending: NO_PHOTO,
@@ -103,8 +102,7 @@ export const PEOPLE: Person[] = [
     name: "José Roberto Barrientos Ávalos",
     role: "Comité Académico",
     group: "externos",
-    affiliation:
-      "Departamento de Clínicas Médicas, CUCS; Servicio de Endocrinología, Antiguo Hospital Civil de Guadalajara Fray Antonio Alcalde",
+    affiliation: "Clínicas Médicas, CUCS · Endocrinología, Antiguo Hospital Civil de Guadalajara",
     alt: "",
     initials: "JB",
     pending: NO_PHOTO,
