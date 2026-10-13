@@ -42,7 +42,11 @@
 
 [data-bg="950"] { --bg: var(--color-navy-950); }
 [data-bg="900"] { --bg: var(--color-navy-900); }
+[data-bg="850"] { --bg: color-mix(in srgb, var(--color-navy-900) 50%, var(--color-navy-800)); }
 [data-bg="800"] { --bg: var(--color-navy-800); }
+[data-bg="750"] { --bg: color-mix(in srgb, var(--color-navy-800) 50%, var(--color-navy-700)); }
+[data-bg="700"] { --bg: var(--color-navy-700); }
+[data-bg="600"] { --bg: var(--color-navy-600); }
 [data-bg="300"] { --bg: var(--color-navy-300); }
 [data-bg="200"] { --bg: var(--color-navy-200); }
 [data-bg="100"] { --bg: var(--color-navy-100); }
@@ -191,13 +195,19 @@ main:focus { outline: none; box-shadow: none; }
   background: var(--overlay, color-mix(in srgb, var(--color-navy-950) 75%, transparent));
 }
 
-/* ---------- One section = one view ---------- */
+/* ---------- One block = one screen ---------- */
 
-.view {
-  padding-block: calc(var(--edge) + 1rem);
+.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding-top: calc(var(--header-compact) + var(--edge) * 0.5);
+  padding-bottom: var(--edge);
+  scroll-margin-top: 0;
 }
-.view::before,
-.view::after {
+.screen::before,
+.screen::after {
   content: "";
   position: absolute;
   left: 0;
@@ -206,9 +216,9 @@ main:focus { outline: none; box-shadow: none; }
   height: var(--edge);
   pointer-events: none;
 }
-.view::before { top: 0; background: linear-gradient(var(--edge-top, transparent), transparent); }
-.view::after { bottom: 0; background: linear-gradient(transparent, var(--edge-bottom, transparent)); }
-.view > .shell { position: relative; z-index: 2; width: 100%; }
+.screen::before { top: 0; background: linear-gradient(var(--edge-top, transparent), transparent); }
+.screen::after { bottom: 0; background: linear-gradient(transparent, var(--edge-bottom, transparent)); }
+.screen > .shell { position: relative; z-index: 2; width: 100%; }
 
 [data-prev="950"] { --edge-top: color-mix(in srgb, var(--color-navy-950) 50%, var(--bg)); }
 [data-prev="900"] { --edge-top: color-mix(in srgb, var(--color-navy-900) 50%, var(--bg)); }
@@ -223,19 +233,32 @@ main:focus { outline: none; box-shadow: none; }
 [data-next="200"] { --edge-bottom: color-mix(in srgb, var(--color-navy-200) 50%, var(--bg)); }
 [data-next="100"] { --edge-bottom: color-mix(in srgb, var(--color-navy-100) 50%, var(--bg)); }
 
-@media (min-width: 1024px) {
-  .view {
-    min-height: calc(100svh - var(--header-compact));
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
+/* Groups (research, team): one sticky wallpaper behind several transparent screens. */
+.screen-group { position: relative; scroll-margin-top: 0; }
+.screen-group__bg {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: 100svh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--color-navy-900);
+  background-image: var(--grain);
 }
+.screen-group__bg .ambient { position: absolute; inset: 0; }
+.screen-group > .screen { background-color: transparent; background-image: none; }
 
+/* Desktop: every screen is exactly one viewport, so mandatory snapping is safe (useSnapWhenFits verifies it). */
 @media (min-width: 1024px) and (min-height: 700px) {
+  .screen, .hero { height: 100svh; min-height: 0; }
+  html.snap { scroll-snap-type: y mandatory; }
+  html.snap .screen, html.snap .hero { scroll-snap-align: start; scroll-snap-stop: always; }
+  html.snap .footer { scroll-snap-align: end; }
+}
+@media (max-width: 1023.98px), (max-height: 699.98px) {
   html.snap { scroll-snap-type: y proximity; }
-  html.snap .view, html.snap .hero { scroll-snap-align: start; }
-  html.snap .view[data-free] { scroll-snap-align: none; }
+  html.snap .screen, html.snap .hero { scroll-snap-align: start; }
 }
 
 /* ---------- Typography ---------- */

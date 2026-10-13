@@ -1,87 +1,67 @@
 import { type ReactNode, useEffect, useRef, useState } from "react"
-import MaskLines from "./MaskLines"
 import ResearchArt from "./research/ResearchArt"
 import { RESEARCH_LINES } from "@/data/content"
 
-/** Scroll-driven index; the only section allowed to be taller than the viewport (data-free). */
+/** Background tone per line: lightens one step per screen, navy-900 → navy-700. */
+export const RESEARCH_TONES = ["900", "850", "800", "750", "700"] as const
+
+/** Five screens (one per line) over a single sticky wallpaper so the video feels continuous. */
 export default function Research({ media }: { media?: ReactNode }) {
-  const [active, setActive] = useState(0)
-  const listRef = useRef<HTMLOListElement>(null)
+  const [step, setStep] = useState(0)
+  const groupRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const items = listRef.current?.querySelectorAll<HTMLElement>("[data-index]")
-    if (!items) return
+    const screens = groupRef.current?.querySelectorAll<HTMLElement>(".rx-screen")
+    if (!screens) return
     const io = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.index))
+        for (const entry of entries) if (entry.isIntersecting) setStep(Number((entry.target as HTMLElement).dataset.step))
       },
-      { rootMargin: "-45% 0px -45% 0px" },
+      { threshold: 0.6 },
     )
-    items.forEach((el) => io.observe(el))
+    screens.forEach((s) => io.observe(s))
     return () => io.disconnect()
   }, [])
 
   return (
-    <section
-      id="investigacion"
-      className="tone-block view research"
-      data-tone="dark"
-      data-bg="950"
-      data-prev="900"
-      data-next="200"
-      data-free=""
-      aria-labelledby="research-title"
-    >
-      {media && (
-        <div className="bg-media research__media" aria-hidden="true">
-          {media}
-        </div>
-      )}
-      <div className="shell">
-        <header className="section-head">
-          <MaskLines
-            id="research-title"
-            className="display"
-            segments={["Herramientas matemáticas para comprender", { em: "fenómenos complejos." }]}
-          />
-          <p className="lead section-head__lead" data-reveal="block">
-            Modelos matemáticos, sistemas dinámicos, ciencia de datos, inteligencia artificial y simulación computacional
-            avanzada, aplicados a problemas de relevancia científica, tecnológica y biomédica.
-          </p>
-        </header>
+    <div ref={groupRef} id="investigacion" className="screen-group rx-group">
+      <div className="screen-group__bg" aria-hidden="true">
+        {RESEARCH_TONES.map((tone, i) => (
+          <div key={tone} className={`rx-group__tone${i <= step ? " is-on" : ""}`} data-bg={tone} />
+        ))}
+        {media && <div className="rx-group__media">{media}</div>}
+      </div>
 
-        <div className="grid-12 research__body">
-          <div className="research__stage" aria-hidden="true">
-            <div className="research__canvas">
-              {RESEARCH_LINES.map((line, i) => (
-                <ResearchArt key={line.art} kind={line.art} active={active === i} className="research__art art--light" />
-              ))}
+      {RESEARCH_LINES.map((line, i) => (
+        <section
+          key={line.title}
+          id={`linea-${i + 1}`}
+          className="tone-block screen rx-screen"
+          data-tone="dark"
+          data-bg={RESEARCH_TONES[i]}
+          data-step={i}
+          aria-labelledby={`rx-title-${i}`}
+        >
+          <div className="shell grid-12 rx-screen__grid">
+            <div className="rx-screen__art" data-reveal="draw" aria-hidden="true">
+              <ResearchArt kind={line.art} className="art--light" />
+            </div>
+            <div className="rx-screen__text">
+              {i === 0 && <h2 className="display rx-screen__heading">Líneas de <em>investigación</em></h2>}
+              <h3 id={`rx-title-${i}`} className="rx-screen__title">
+                {line.title}
+              </h3>
+              <p className="prose rx-screen__desc">{line.description}</p>
+              {i === RESEARCH_LINES.length - 1 && (
+                <p className="rx-screen__note">
+                  Estas líneas tienen carácter transversal y podrán ampliarse o modificarse conforme evolucionen las
+                  necesidades del laboratorio.
+                </p>
+              )}
             </div>
           </div>
-
-          <ol ref={listRef} className="research__list">
-            {RESEARCH_LINES.map((line, i) => (
-              <li
-                key={line.title}
-                className={`research__item${active === i ? " is-active" : ""}`}
-                data-index={i}
-              >
-                {/* data-reveal lives on a static wrapper: React rewrites the li className when the active line changes */}
-                <div className="research__art-inline" data-reveal="draw">
-                  <ResearchArt kind={line.art} className="art--light" />
-                </div>
-                <h3 className="h3 research__title">{line.title}</h3>
-                <p className="prose research__desc">{line.description}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <p className="research__note">
-          Estas líneas tienen carácter transversal y podrán ampliarse o modificarse conforme evolucionen las necesidades
-          científicas, tecnológicas y de vinculación del laboratorio.
-        </p>
-      </div>
-    </section>
+        </section>
+      ))}
+    </div>
   )
 }

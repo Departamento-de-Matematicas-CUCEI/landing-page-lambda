@@ -1,5 +1,4 @@
-import { type RefObject, useEffect, useRef } from "react"
-import MaskLines from "./MaskLines"
+import { type ReactNode, type RefObject, useEffect, useRef } from "react"
 import { PEOPLE, type Person, TEAM_ROWS } from "@/data/people"
 
 function Portrait({ person }: { person: Person }) {
@@ -46,37 +45,45 @@ function useCenteredPortraits(root: RefObject<HTMLElement | null>) {
   }, [root])
 }
 
-export default function Team() {
-  const ref = useRef<HTMLElement>(null)
+const SCREENS = [
+  { id: "equipo-integrantes", bg: "100", title: "Integrantes adscritos" },
+  { id: "equipo-colaboradores", bg: "200", title: "Colaboradores" },
+] as const
+
+/** Two screens (members, collaborators) over one sticky wallpaper. */
+export default function Team({ media }: { media?: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
   useCenteredPortraits(ref)
 
   return (
-    <section
-      ref={ref}
-      id="equipo"
-      className="tone-block view team"
-      data-tone="light"
-      data-bg="200"
-      data-prev="950"
-      data-next="950"
-      aria-labelledby="team-title"
-    >
-      <div className="shell">
-        <header className="section-head">
-          <MaskLines id="team-title" className="display" segments={[{ em: "Equipo" }]} />
-        </header>
-
-        {TEAM_ROWS.map((row) => (
-          <div key={row.label} className="team__row" data-reveal="block">
-            <h3 className="label team__label">{row.label}</h3>
+    <div ref={ref} id="equipo" className="screen-group team-group">
+      <div className="screen-group__bg team-group__bg" aria-hidden="true">
+        {media}
+      </div>
+      {TEAM_ROWS.map((row, i) => (
+        <section
+          key={row.label}
+          id={SCREENS[i].id}
+          className="tone-block screen team-screen"
+          data-tone="light"
+          data-bg={SCREENS[i].bg}
+          aria-labelledby={`${SCREENS[i].id}-title`}
+        >
+          <div className="shell">
+            <header className="team-screen__head">
+              {i === 0 && <h2 className="display team-screen__heading">Equipo</h2>}
+              <h3 id={`${SCREENS[i].id}-title`} className="team-screen__title">
+                {SCREENS[i].title}
+              </h3>
+            </header>
             <div className="team__grid">
               {PEOPLE.filter((p) => row.groups.includes(p.group)).map((person) => (
                 <Portrait key={person.name} person={person} />
               ))}
             </div>
           </div>
-        ))}
-      </div>
-    </section>
+        </section>
+      ))}
+    </div>
   )
 }

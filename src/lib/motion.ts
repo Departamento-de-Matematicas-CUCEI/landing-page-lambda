@@ -73,7 +73,10 @@ export function useBindStyle<T, E extends HTMLElement = HTMLElement>(mv: MotionV
 
 const SNAP_QUERY = "(min-width: 1024px) and (min-height: 700px)"
 
-/** Enables proximity scroll-snap on large viewports while every section (except `data-free` ones) fits the window. */
+/**
+ * Desktop uses mandatory snapping, which is only safe while every screen fits the viewport;
+ * if any screen overflows, snapping is turned off. Small screens always get proximity.
+ */
 export function useSnapWhenFits() {
   useEffect(() => {
     const root = document.documentElement
@@ -81,17 +84,20 @@ export function useSnapWhenFits() {
     let frame = 0
     const check = () => {
       frame = 0
-      const sections = document.querySelectorAll<HTMLElement>("main > section:not([data-free])")
-      const fits = [...sections].every((s) => s.offsetHeight <= window.innerHeight + 1)
-      root.classList.toggle("snap", mql.matches && fits)
+      if (!mql.matches) {
+        root.classList.add("snap")
+        return
+      }
+      const screens = document.querySelectorAll<HTMLElement>("main .screen, main .hero")
+      const fits = [...screens].every((s) => s.offsetHeight <= window.innerHeight + 1 && s.scrollHeight <= s.clientHeight + 1)
+      root.classList.toggle("snap", fits)
     }
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(check)
     }
     check()
     const ro = new ResizeObserver(schedule)
-    const main = document.querySelector("main")
-    if (main) ro.observe(main)
+    document.querySelectorAll("main .screen .shell, main .hero").forEach((el) => ro.observe(el))
     window.addEventListener("resize", schedule)
     mql.addEventListener("change", schedule)
     document.fonts?.ready.then(schedule)
@@ -104,3 +110,4 @@ export function useSnapWhenFits() {
     }
   }, [])
 }
+

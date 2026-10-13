@@ -6,7 +6,7 @@ export default function About() {
   return (
     <section
       id="laboratorio"
-      className="tone-block view about"
+      className="tone-block screen about"
       data-tone="dark"
       data-bg="900"
       data-prev="950"

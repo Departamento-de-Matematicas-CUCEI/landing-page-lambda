@@ -23,7 +23,7 @@ export default function Publications({ media }: { media?: ReactNode }) {
   return (
     <section
       id="publicaciones"
-      className="tone-block view pubs"
+      className="tone-block screen pubs"
       data-tone="dark"
       data-bg="950"
       data-prev="200"
