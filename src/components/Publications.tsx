@@ -61,7 +61,7 @@ export default function Publications({ media }: { media?: ReactNode }) {
                       <div>
                         <p className="pubs__title">{p.title}</p>
                         <p className="pubs__meta">
-                          {p.authors} · <em>{p.journal}</em>
+                          {p.authors} · <span className="pubs__journal">{p.journal}</span>
                         </p>
                         {href && (
                           <a className="text-link pubs__link" href={href} target="_blank" rel="noreferrer">

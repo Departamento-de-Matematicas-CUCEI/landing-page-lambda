@@ -154,7 +154,7 @@ function ContactForm() {
       {!configured && (
         <p className="form-banner" role="note">
           <span className="label">Formulario en configuración</span>
-          Por ahora no puede enviar mensajes; estamos habilitando el canal institucional.
+          Aún no puede enviar mensajes.
         </p>
       )}
 

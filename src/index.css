@@ -1,9 +1,8 @@
 @import "tailwindcss";
-@import "@fontsource-variable/newsreader/opsz.css";
-@import "@fontsource-variable/newsreader/opsz-italic.css";
-@import "@fontsource-variable/inter/index.css";
-@import "@fontsource/ibm-plex-mono/400.css";
-@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/poppins/300.css";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
 @import "./styles/base.css";
 @import "./styles/header.css";
 @import "./styles/hero.css";
@@ -26,7 +25,5 @@
   --color-accent-to: #4191d9;
   --color-brand-gray: #898f9c;
 
-  --font-display: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
-  --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
+  --font-sans: "Poppins", "Segoe UI", system-ui, sans-serif;
 }
