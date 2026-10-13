@@ -57,8 +57,8 @@ export default function Team() {
       className="tone-block view team"
       data-tone="light"
       data-bg="200"
-      data-prev="100"
-      data-next="100"
+      data-prev="950"
+      data-next="950"
       aria-labelledby="team-title"
     >
       <div className="shell">

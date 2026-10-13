@@ -24,16 +24,18 @@ export default function Publications({ media }: { media?: ReactNode }) {
     <section
       id="publicaciones"
       className="tone-block view pubs"
-      data-tone="light"
-      data-bg="100"
+      data-tone="dark"
+      data-bg="950"
       data-prev="200"
       data-next="900"
       aria-labelledby="pubs-title"
     >
-      <div className="shell grid-12 pubs__grid">
-        <div className="pubs__media" aria-hidden="true">
+      {media && (
+        <div className="bg-media pubs__media" aria-hidden="true">
           {media}
         </div>
+      )}
+      <div className="shell grid-12 pubs__grid">
 
         <div className="pubs__content">
           <header className="section-head">

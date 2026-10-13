@@ -7,17 +7,14 @@ import { useMediaQuery } from "@/lib/motion"
 type Mode = "static" | "tabs" | "accordion"
 
 /** Dark framed "window" with the active line's illustration; `media` is the shared background layer. */
-function ResearchWindow({ active, media, only }: { active: number; media?: ReactNode; only?: boolean }) {
+function ResearchWindow({ active, only }: { active: number; only?: boolean }) {
   return (
     <div className="rx-window" aria-hidden="true">
-      {media}
-      <div className="rx-window__shade" />
       {RESEARCH_LINES.map((line, i) =>
         only && i !== active ? null : (
           <ResearchArt key={line.art} kind={line.art} active={active === i} className="rx-window__art art--light" />
         ),
       )}
-      <p className="label rx-window__caption">{RESEARCH_LINES[active].figure} · ilustración</p>
     </div>
   )
 }
@@ -53,12 +50,17 @@ export default function Research({ media }: { media?: ReactNode }) {
     <section
       id="investigacion"
       className="tone-block view research"
-      data-tone="light"
-      data-bg="100"
+      data-tone="dark"
+      data-bg="950"
       data-prev="900"
       data-next="200"
       aria-labelledby="research-title"
     >
+      {media && (
+        <div className="bg-media research__media" aria-hidden="true">
+          {media}
+        </div>
+      )}
       <div className="shell">
         <header className="section-head">
           <MaskLines id="research-title" className="display" segments={["Líneas de", { em: "investigación." }]} />
@@ -89,7 +91,7 @@ export default function Research({ media }: { media?: ReactNode }) {
               ))}
             </div>
             <div id="rx-panel" className="rx__panel" role="tabpanel" aria-labelledby={`rx-tab-${active}`}>
-              <ResearchWindow active={active} media={media} />
+              <ResearchWindow active={active} />
               <p key={active} className="prose rx__desc">
                 {RESEARCH_LINES[active].description}
               </p>
@@ -125,7 +127,7 @@ export default function Research({ media }: { media?: ReactNode }) {
                       role={mode === "accordion" ? "region" : undefined}
                       aria-labelledby={mode === "accordion" ? `rx-acc-btn-${i}` : undefined}
                     >
-                      {mode === "accordion" && <ResearchWindow active={i} media={media} only />}
+                      {mode === "accordion" && <ResearchWindow active={i} only />}
                       <p className="prose rx__desc">{line.description}</p>
                     </div>
                   )}

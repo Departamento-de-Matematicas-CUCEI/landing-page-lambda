@@ -13,7 +13,6 @@
 
   --radius-pill: 9999px;
   --radius-field: 12px;
-  --radius-media: 20px;
 
   --gutter: clamp(16px, 4.2vw, 64px);
   --col-gap: clamp(12px, 2vw, 32px);
