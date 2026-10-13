@@ -293,7 +293,6 @@ main:focus { outline: none; box-shadow: none; }
 .prose + .prose { margin-top: 1.1em; }
 .prose strong { color: var(--text); font-weight: var(--fw-semibold); }
 
-.rule { height: 1px; background: var(--line); border: 0; margin: 0; }
 
 /* ---------- Links & buttons ---------- */
 
