@@ -1,4 +1,5 @@
 // One-view check: at 1440×900 and 1366×768 every `main > section` must be at most the viewport height.
+// Sections marked data-free (Investigación, a scroll-driven index) are exempt.
 //
 // Usage (build + serve dist first, e.g. `pnpm build && pnpm preview --port 4173`):
 //   PLAYWRIGHT_CORE=/path/to/node_modules/playwright-core node scripts/qa/check-one-view.mjs http://localhost:4173/
@@ -15,7 +16,7 @@ for (const [w, h] of [
   await page.goto(url, { waitUntil: "networkidle" })
   await page.waitForTimeout(1500)
   const rows = await page.evaluate(() =>
-    [...document.querySelectorAll("main > section")].map((s) => ({
+    [...document.querySelectorAll("main > section:not([data-free])")].map((s) => ({
       id: s.id || s.getAttribute("aria-label") || s.className,
       h: s.offsetHeight,
     })),

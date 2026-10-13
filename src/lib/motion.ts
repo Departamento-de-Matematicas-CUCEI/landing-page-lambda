@@ -73,7 +73,7 @@ export function useBindStyle<T, E extends HTMLElement = HTMLElement>(mv: MotionV
 
 const SNAP_QUERY = "(min-width: 1024px) and (min-height: 700px)"
 
-/** Enables proximity scroll-snap only on large viewports and only while every section fits the window. */
+/** Enables proximity scroll-snap on large viewports while every section (except `data-free` ones) fits the window. */
 export function useSnapWhenFits() {
   useEffect(() => {
     const root = document.documentElement
@@ -81,7 +81,7 @@ export function useSnapWhenFits() {
     let frame = 0
     const check = () => {
       frame = 0
-      const sections = document.querySelectorAll<HTMLElement>("main > section")
+      const sections = document.querySelectorAll<HTMLElement>("main > section:not([data-free])")
       const fits = [...sections].every((s) => s.offsetHeight <= window.innerHeight + 1)
       root.classList.toggle("snap", mql.matches && fits)
     }

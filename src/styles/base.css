@@ -230,6 +230,7 @@ main:focus { outline: none; box-shadow: none; }
 @media (min-width: 1024px) and (min-height: 700px) {
   html.snap { scroll-snap-type: y proximity; }
   html.snap .view, html.snap .hero { scroll-snap-align: start; }
+  html.snap .view[data-free] { scroll-snap-align: none; }
 }
 
 /* ---------- Typography ---------- */
