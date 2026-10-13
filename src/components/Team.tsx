@@ -1,24 +1,27 @@
 import { type ReactNode, type RefObject, useEffect, useRef } from "react"
+import { SHOW_TEAM_PHOTOS } from "@/config"
 import { PEOPLE, type Person, TEAM_ROWS } from "@/data/people"
 
 function Portrait({ person }: { person: Person }) {
+  const showPhoto = SHOW_TEAM_PHOTOS && person.photo
+  const short = person.affiliationShort ?? person.affiliation
   return (
     <figure className="person">
-      <div className="person__frame">
-        {person.photo ? (
+      <div className={`person__frame${showPhoto ? "" : " is-empty"}`}>
+        {showPhoto ? (
           <img
             src={person.photo}
             alt={person.alt}
-            width={400}
-            height={400}
+            width={500}
+            height={800}
             loading="lazy"
             decoding="async"
             style={{ objectPosition: person.photoPosition }}
           />
         ) : (
-          <div className="person__monogram" aria-hidden="true">
-            <span>{person.initials}</span>
-          </div>
+          <span className="person__initials" aria-hidden="true">
+            {person.initials}
+          </span>
         )}
       </div>
       <figcaption className="person__caption">
@@ -26,7 +29,18 @@ function Portrait({ person }: { person: Person }) {
           {person.degree} {person.name}
         </span>
         <span className="person__role">{person.role}</span>
-        {person.affiliation && <span className="person__aff">{person.affiliation}</span>}
+        {person.affiliation && (
+          <span className="person__aff" title={person.affiliation}>
+            {short === person.affiliation ? (
+              short
+            ) : (
+              <>
+                <span aria-hidden="true">{short}</span>
+                <span className="sr-only">{person.affiliation}</span>
+              </>
+            )}
+          </span>
+        )}
       </figcaption>
     </figure>
   )

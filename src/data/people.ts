@@ -5,7 +5,10 @@ export type Person = {
   degree: "Dr." | "Dra." | "Lic."
   role: string
   group: PersonGroup
+  /** Full affiliation as in the proposal; shown in full to assistive tech and on hover. */
   affiliation?: string
+  /** Abbreviated affiliation for the card (max two lines), same meaning. */
+  affiliationShort?: string
   photo?: string
   /** CSS object-position that keeps the face inside the 1:1 crop. */
   photoPosition?: string
@@ -72,7 +75,8 @@ export const PEOPLE: Person[] = [
     name: "Marco Pérez Cisneros",
     role: "Colaborador interno",
     group: "interno",
-    affiliation: "Departamento de Electrofotónica, CUCEI",
+    affiliation: "Departamento de Electrofotónica, Centro Universitario de Ciencias Exactas e Ingenierías (CUCEI), Universidad de Guadalajara",
+    affiliationShort: "Departamento de Electrofotónica, CUCEI",
     alt: "",
     initials: "MP",
     pending: NO_PHOTO,
@@ -82,7 +86,9 @@ export const PEOPLE: Person[] = [
     name: "José de Jesús Barba Franco",
     role: "Colaborador externo",
     group: "externos",
-    affiliation: "Ciencias Básicas, TecNM · Instituto Tecnológico José Mario Molina Pasquel y Henríquez, Arandas",
+    affiliation:
+      "Departamento de Ciencias Básicas, Tecnológico Nacional de México, Instituto Tecnológico José Mario Molina Pasquel y Henríquez, Arandas, Jalisco",
+    affiliationShort: "Ciencias Básicas · TecNM, IT José Mario Molina Pasquel y Henríquez",
     alt: "",
     initials: "JB",
     pending: NO_PHOTO,
@@ -92,7 +98,8 @@ export const PEOPLE: Person[] = [
     name: "José Antonio Velarde Ruiz Velasco",
     role: "Comité Académico",
     group: "externos",
-    affiliation: "Gastroenterología, Antiguo Hospital Civil de Guadalajara Fray Antonio Alcalde",
+    affiliation: "Servicio de Gastroenterología, Antiguo Hospital Civil de Guadalajara Fray Antonio Alcalde",
+    affiliationShort: "Gastroenterología · Antiguo Hospital Civil de Guadalajara",
     alt: "",
     initials: "JV",
     pending: NO_PHOTO,
@@ -102,7 +109,9 @@ export const PEOPLE: Person[] = [
     name: "José Roberto Barrientos Ávalos",
     role: "Comité Académico",
     group: "externos",
-    affiliation: "Clínicas Médicas, CUCS · Endocrinología, Antiguo Hospital Civil de Guadalajara",
+    affiliation:
+      "Departamento de Clínicas Médicas, CUCS, Universidad de Guadalajara; Servicio de Endocrinología, Antiguo Hospital Civil de Guadalajara Fray Antonio Alcalde",
+    affiliationShort: "Clínicas Médicas (CUCS) · Endocrinología (Hospital Civil)",
     alt: "",
     initials: "JB",
     pending: NO_PHOTO,
