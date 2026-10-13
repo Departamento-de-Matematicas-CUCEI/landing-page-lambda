@@ -39,7 +39,7 @@
   transition: opacity var(--dur-3) var(--ease-in-out);
 }
 .rx-group__tone:first-child, .rx-group__tone.is-on { opacity: 1; }
-.rx-group__media { position: absolute; inset: 0; mix-blend-mode: screen; opacity: 0.32; }
+.rx-group__media { position: absolute; inset: 0; mix-blend-mode: screen; opacity: 0.24; }
 
 .rx-screen__grid { row-gap: 1.5rem; align-items: center; }
 .rx-screen__art { grid-column: 1 / -1; width: min(44vw, 170px); aspect-ratio: 1; }
@@ -54,8 +54,8 @@
   max-width: 14em;
   text-wrap: balance;
 }
-.rx-screen__desc { margin-top: clamp(1rem, 2.5svh, 1.75rem); font-size: var(--fs-lead); line-height: 1.6; color: var(--text-muted); }
-.rx-screen__note { margin-top: clamp(1.25rem, 3svh, 2rem); max-width: 52ch; font-size: 0.875rem; color: var(--text-muted); }
+.rx-screen__desc { margin-top: clamp(1rem, 2.5svh, 1.75rem); font-size: var(--fs-lead); line-height: 1.6; color: var(--text); }
+.rx-screen__note { margin-top: clamp(1.25rem, 3svh, 2rem); max-width: 52ch; font-size: 0.875rem; color: var(--text); }
 
 @media (min-width: 1024px) {
   .rx-screen__art { grid-column: 1 / span 5; width: min(36vw, 58svh); justify-self: center; }
@@ -90,8 +90,8 @@
 
 .pubs { overflow: hidden; }
 .pubs__media {
-  --video-opacity: 0.6;
-  --overlay: linear-gradient(90deg, color-mix(in srgb, var(--color-navy-950) 92%, transparent) 0%, color-mix(in srgb, var(--color-navy-950) 80%, transparent) 42%, color-mix(in srgb, var(--color-navy-950) 30%, transparent) 100%);
+  --video-opacity: 0.55;
+  --overlay: linear-gradient(90deg, color-mix(in srgb, var(--color-navy-700) 94%, transparent) 0%, color-mix(in srgb, var(--color-navy-700) 86%, transparent) 45%, color-mix(in srgb, var(--color-navy-600) 55%, transparent) 100%);
 }
 .pubs__media .ambient { object-position: 72% 50%; }
 .pubs__grid { row-gap: 2rem; align-items: center; }

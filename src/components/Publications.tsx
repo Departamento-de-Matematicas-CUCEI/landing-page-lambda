@@ -25,9 +25,9 @@ export default function Publications({ media }: { media?: ReactNode }) {
       id="publicaciones"
       className="tone-block screen pubs"
       data-tone="dark"
-      data-bg="950"
+      data-bg="700"
       data-prev="200"
-      data-next="900"
+      data-next="950"
       aria-labelledby="pubs-title"
     >
       {media && (

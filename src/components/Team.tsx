@@ -1,4 +1,4 @@
-import { type ReactNode, type RefObject, useEffect, useRef } from "react"
+import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react"
 import { SHOW_TEAM_PHOTOS } from "@/config"
 import { PEOPLE, type Person, TEAM_ROWS } from "@/data/people"
 
@@ -67,12 +67,29 @@ const SCREENS = [
 /** Two screens (members, collaborators) over one sticky wallpaper. */
 export default function Team({ media }: { media?: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
+  const [step, setStep] = useState(0)
   useCenteredPortraits(ref)
+
+  useEffect(() => {
+    const screens = ref.current?.querySelectorAll<HTMLElement>(".team-screen")
+    if (!screens) return
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) if (entry.isIntersecting) setStep(Number((entry.target as HTMLElement).dataset.step))
+      },
+      { threshold: 0.6 },
+    )
+    screens.forEach((s) => io.observe(s))
+    return () => io.disconnect()
+  }, [])
 
   return (
     <div ref={ref} id="equipo" className="screen-group team-group">
       <div className="screen-group__bg team-group__bg" aria-hidden="true">
-        {media}
+        {SCREENS.map((s, i) => (
+          <div key={s.id} className={`team-group__tone${i <= step ? " is-on" : ""}`} data-bg={s.bg} />
+        ))}
+        {media && <div className="team-group__media">{media}</div>}
       </div>
       {TEAM_ROWS.map((row, i) => (
         <section
@@ -81,6 +98,7 @@ export default function Team({ media }: { media?: ReactNode }) {
           className="tone-block screen team-screen"
           data-tone="light"
           data-bg={SCREENS[i].bg}
+          data-step={i}
           aria-labelledby={`${SCREENS[i].id}-title`}
         >
           <div className="shell">

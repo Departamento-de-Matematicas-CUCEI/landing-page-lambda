@@ -24,7 +24,7 @@ export default function App() {
         <Hero />
         <About />
         <Research media={<AmbientVideo name="investigacion-red" />} />
-        <Team />
+        <Team media={<AmbientVideo name="equipo-filamentos" />} />
         <Publications media={<AmbientVideo name="publicaciones-red" />} />
         <Contact media={<AmbientVideo name="contacto-particulas" />} />
       </main>

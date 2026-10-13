@@ -10,7 +10,6 @@ export default function About() {
       data-tone="dark"
       data-bg="900"
       data-prev="950"
-      data-next="950"
       aria-labelledby="about-title"
     >
       <div className="bg-media about__media" aria-hidden="true">

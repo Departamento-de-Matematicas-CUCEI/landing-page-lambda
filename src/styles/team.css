@@ -1,4 +1,15 @@
 .team-group__bg { background-color: var(--color-navy-100); background-image: none; }
+.team-group__tone {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bg);
+  opacity: 0;
+  transition: opacity var(--dur-3) var(--ease-in-out);
+}
+.team-group__tone:first-child, .team-group__tone.is-on { opacity: 1; }
+/* The encoded video is already inverted (light paper, dark filaments): multiply turns it into a faint texture. */
+.team-group__media { position: absolute; inset: 0; mix-blend-mode: multiply; opacity: 0.28; }
+.team-group__media .ambient { background-color: transparent; }
 
 .team-screen { --card-w: 42vw; }
 .team-screen__head {

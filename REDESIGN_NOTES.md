@@ -104,6 +104,13 @@ El acento `#4191D9` da 3.08:1 sobre 100 y falla sobre 200/300, así que en tonos
 - El wordmark aparece en header (versión según el tono de la sección debajo), menú móvil y footer. **No se colocó en el hero**: con él, el hero dejaba de caber en 1366×768 (782 px) y 1280×720, y repetía el wordmark del header inmediatamente encima.
 - `public/og-image.png` se generó con la tipografía anterior; conviene regenerarla con Poppins y el wordmark.
 
+## Ronda 5
+
+- **Pantallas**: 11 pantallas de `100svh` (hero, ¿Qué es LAMBDA?, 5 de investigación, 2 de equipo, publicaciones, contacto) con `scroll-snap-type: y mandatory` + `scroll-snap-stop: always` en escritorio, activado solo si todas caben (`useSnapWhenFits`); `proximity` en móvil. Investigación y Equipo usan un único wallpaper `sticky` cada uno.
+- **Video del Equipo** (`54616-…`, origen probable Pixabay, pendiente de confirmar): arco de filamentos fibrosos, como una membrana o tejido al microscopio, con partículas teal y azules sobre negro. Se codificó invertido y desaturado (papel claro, filamentos azul grisáceo) y se muestra con `mix-blend-mode: multiply` al 28 % sobre `navy-100`/`navy-200`, como textura.
+- **Recorrido de color**: hero 950 · ¿Qué es? 900 · investigación 900 → 850 → 800 → 750 → 700 · equipo 100/200 (texto oscuro) · publicaciones overlay 700 → 600 · contacto 950. Contraste verificado sobre el fotograma más claro y el más oscuro de cada video (mínimo 4.95:1).
+- **Equipo**: `SHOW_TEAM_PHOTOS = false` en `src/config.ts`; tarjetas 5:8 tipo molab con iniciales; afiliación abreviada (`affiliationShort`) con la completa en `title` y para lectores de pantalla.
+
 ## Pendientes / Preguntas
 
 - **[PREGUNTAR] Categoría administrativa** (Asociado A, Titular B…): no se publica. Está en el PDF; confirmar si se quiere mostrar.
