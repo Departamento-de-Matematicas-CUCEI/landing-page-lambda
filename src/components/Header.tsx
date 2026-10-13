@@ -123,9 +123,10 @@ export default function Header() {
       onKeyDown={onKeyDown}
     >
       <div className="shell site-header__bar">
-        <a className="brand" href="#inicio" aria-label="LAMBDA — inicio" onClick={() => closeMenu(false)}>
-          <img src="/images/branding/lambda-symbol.png" alt="" width={40} height={40} />
-          <span className="brand__name">LAMBDA</span>
+        <a className="brand" href="#inicio" aria-label="LAMBDA, ir al inicio" onClick={() => closeMenu(false)}>
+          <img className="brand__symbol" src="/images/branding/lambda-symbol.png" alt="" width={40} height={40} />
+          <img className="brand__wm brand__wm--dark" src="/images/branding/lambda-wordmark.png" alt="" width={753} height={96} />
+          <img className="brand__wm brand__wm--light" src="/images/branding/lambda-wordmark-light.png" alt="" width={753} height={96} />
         </a>
 
         <nav className="site-nav" aria-label="Principal">

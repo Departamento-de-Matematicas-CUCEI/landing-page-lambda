@@ -55,7 +55,7 @@ El acento `#4191D9` da 3.08:1 sobre 100 y falla sobre 200/300, así que en tonos
 - **"El laboratorio" (oscuro → claro)** se divide en dos: la declaración en serif sobre oscuro y, tras una zona de respiro, la ficha y el contexto sobre claro.
 - **"Misión, visión y valores" (claro → Midnight)**: misión y visión sobre claro; los valores ya sobre Midnight, enlazando con Colaboración.
 - **Retratos**: no son interactivos, así que no se les da `tabIndex` (evita paradas vacías). El estilo de `:focus-visible` existe y se activa si en el futuro enlazan a un perfil.
-- **Wordmark**: no existe el archivo del wordmark "LAMBDA" con triángulos. Se usa el símbolo + texto tipografiado neutro, sin imitar los triángulos.
+- **Wordmark**: desde la ronda 4 se usa el wordmark oficial (ver "Ronda 4").
 - **Contenido visible sin JS**: el build (`pnpm run build`, que es lo que ejecuta el deploy de Figma Make) prerenderiza la página con `react-dom/server` (`src/entry-server.tsx` + `scripts/prerender.mjs`) y el cliente hidrata. Los estados ocultos de las animaciones solo existen con `.motion-ready`, que añade un script en `<head>` y que se retira solo si el bundle no arranca en 4 s.
 - **H1 del hero**: `clamp(2.75rem, …, 7.5rem)` en lugar de partir de 3.5rem; con 3.5rem "conocimiento" desborda a 320px.
 - **Movimiento sin el bundle de componentes de motion**: se usan solo `useScroll`/`useTransform` y los valores se escriben directamente en `style` (`useBindStyle`). JS: 117 KB → 83 KB gzip.
@@ -89,12 +89,27 @@ El acento `#4191D9` da 3.08:1 sobre 100 y falla sobre 200/300, así que en tonos
 - **Color**: fluido y partículas se desaturan y se tiñen a los azules de la paleta al codificar (mezcla de canales); la red de líneas lleva un tinte azul muy leve; la malla y la esfera ya eran azules y no se tocaron.
 - **Comportamiento** (`AmbientVideo`): solo reproduce el video más visible; pausa fuera de pantalla; póster únicamente con `prefers-reduced-motion`, `saveData` o conexión 2G; las fuentes y pósters de las secciones no visibles se cargan al acercarse (la carga inicial solo incluye el póster del hero).
 
+## Ronda 3
+
+- Los cinco videos son wallpaper de pantalla completa de su sección (sin marco ni etiquetas); las secciones con video pasan a tono oscuro y Equipo queda claro. Overlays navy más densos del lado del texto; contraste mínimo medido 6.8:1 sobre el fotograma más claro de cada video, sin necesidad de más overlay del previsto.
+- Investigación vuelve al índice recorrido con scroll e ilustración sticky (sin números). Es la única sección exenta de "una vista" (`data-free`): sin scroll-snap y fuera de `scripts/qa/check-one-view.mjs`.
+
+## Ronda 4
+
+- **Tipografía**: Poppins (300/400/500/600, autoalojada) como única familia. Titulares en 300 con énfasis en 600 en lugar de cursiva serif; frase de "¿Qué es LAMBDA?" con palabras clave en 500; etiquetas, navegación y botones en 500.
+- **Wordmark oficial**: original intacto en `public/images/branding/lambda-wordmark-original.png`. Derivados generados por script (desmezcla alfa del blanco, recorte al contenido, remuestreo en espacio premultiplicado, 753×96 px = 3× de ~32 px): `lambda-wordmark.png` (colores originales) y `lambda-wordmark-light.png`.
+- **`lambda-wordmark-light.png` es una adaptación**: letras en `navy-100` y triángulos con su teal original (`#197C93`). **Pendiente de aprobación del laboratorio.**
+- Contraste del teal: 3.59:1 sobre `navy-950`, 3.01:1 sobre `navy-900` (≥ 3:1 como elemento gráfico; justo en el límite sobre 900).
+- **Color oficial pendiente**: el wordmark usa teal y el símbolo λ actual usa una órbita cian; el laboratorio debe confirmar cuál es la versión de color oficial. El acento del sitio sigue centralizado en `--accent-from` / `--accent-to`.
+- El wordmark aparece en header (versión según el tono de la sección debajo), menú móvil y footer. **No se colocó en el hero**: con él, el hero dejaba de caber en 1366×768 (782 px) y 1280×720, y repetía el wordmark del header inmediatamente encima.
+- `public/og-image.png` se generó con la tipografía anterior; conviene regenerarla con Poppins y el wordmark.
+
 ## Pendientes / Preguntas
 
 - **[PREGUNTAR] Categoría administrativa** (Asociado A, Titular B…): no se publica. Está en el PDF; confirmar si se quiere mostrar.
 - **Identidad de los retratos sin confirmar**: los archivos se llaman `portrait-pending-01/02/03.jpg`. Se mantiene la asignación del sitio original (01 → Dra. Emilia Fregoso, 02 → Dr. Ernesto Urenda, 03 → Lic. Ricardo Águila), marcada como pendiente en `src/data/people.ts`. Confirmar antes de publicar.
 - **Retratos faltantes**: Dra. Miriam Bocardo, Dr. Marco Pérez Cisneros, Dr. José de Jesús Barba Franco, Dr. José Antonio Velarde Ruiz Velasco, Dr. José Roberto Barrientos Ávalos (se muestran monogramas).
-- **Logo**: no hay SVG oficial ni wordmark. La portada del PDF usa otra versión de color (λ azul marino con órbita teal, según el encargo; no se pudo renderizar el PDF en esta máquina para verificarlo). Se usa el PNG proporcionado.
+- **Logo**: no hay SVG oficial. Confirmar la versión de color oficial (teal del wordmark vs. cian de la órbita del λ) y aprobar la versión clara del wordmark. La portada del PDF usa otra versión de color (λ azul marino con órbita teal, según el encargo; no se pudo renderizar el PDF en esta máquina para verificarlo). Se usa el PNG proporcionado.
 - **Endpoint del formulario**: falta desplegar `apps-script/Code.gs`, definir `CONTACT_TO` en Script Properties y poner la URL en `VITE_CONTACT_ENDPOINT`.
 - **Open Graph**: `og:image` es relativa (`/og-image.png`) porque no hay dominio definido; algunas redes requieren URL absoluta. Actualizar `.figma/make/site.json` cuando exista el dominio.
 - **Videos**: confirmar origen y licencia (probablemente Pixabay). Si cambian los originales, regenerar `public/videos/` con ffmpeg.

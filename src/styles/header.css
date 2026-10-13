@@ -36,13 +36,10 @@
   text-decoration: none;
   color: var(--text);
 }
-.brand img { width: 40px; height: 40px; margin-left: -6px; }
-.brand__name {
-  font-size: 0.875rem;
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.28em;
-  margin-right: -0.28em;
-}
+.brand__symbol { width: 40px; height: 40px; margin-left: -6px; }
+.brand__wm { width: auto; height: 15px; margin-top: 2px; }
+.site-header[data-tone="dark"] .brand__wm--dark,
+.site-header:not([data-tone="dark"]) .brand__wm--light { display: none; }
 
 .site-nav { display: none; }
 .site-nav ul { display: flex; gap: clamp(1.25rem, 2.2vw, 2.5rem); }

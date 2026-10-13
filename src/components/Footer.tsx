@@ -6,7 +6,10 @@ export default function Footer() {
       <div className="shell">
         <div className="grid-12 footer__top">
           <div className="footer__id">
-            <img src="/images/branding/lambda-symbol.png" alt="" width={72} height={72} className="footer__symbol" />
+            <p className="footer__lockup">
+              <img className="footer__symbol" src="/images/branding/lambda-symbol.png" alt="" width={72} height={72} />
+              <img className="footer__wm" src="/images/branding/lambda-wordmark-light.png" alt="LAMBDA" width={753} height={96} />
+            </p>
             <p className="footer__name">Laboratory for Applied Mathematics, Biomedicine, Dynamics and Analytics</p>
             <p className="footer__name-es">Laboratorio de Matemática Aplicada, Biomedicina, Dinámica y Analítica</p>
             <p className="footer__address">
