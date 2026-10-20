@@ -9,9 +9,10 @@ export type Person = {
   affiliation?: string
   /** Abbreviated affiliation for the card (max two lines), same meaning. */
   affiliationShort?: string
-  photo?: string
-  /** CSS object-position that keeps the face inside the 1:1 crop. */
-  photoPosition?: string
+  /** Shown only when true. A person without a confirmed photo gets the initials card. */
+  photoConfirmed: boolean
+  /** Base path without extension: <src>-<width>.{avif,webp,jpg} made by scripts/make-portrait.py (5:8). */
+  photo?: { src: string; position?: string }
   alt: string
   initials: string
   /** Open items before publishing (missing photo, identity to confirm…). */
@@ -24,7 +25,7 @@ export const TEAM_ROWS: { label: string; groups: PersonGroup[] }[] = [
   { label: "Colaboradores", groups: ["interno", "externos"] },
 ]
 
-const PHOTO_IDENTITY = "Retrato heredado del sitio anterior (archivo portrait-pending); confirmar identidad."
+const PHOTO_IDENTITY = "Retrato anterior sin identidad confirmada: no se usa (ver REDESIGN_NOTES.md)."
 const NO_PHOTO = "Falta retrato."
 
 export const PEOPLE: Person[] = [
@@ -33,21 +34,19 @@ export const PEOPLE: Person[] = [
     name: "Ernesto Urenda Cázares",
     role: "Jefe del Laboratorio · Profesor e Investigador",
     group: "adscritos",
-    photo: "/images/people/portrait-pending-02.jpg",
-    photoPosition: "50% 0%",
     alt: "Retrato del Dr. Ernesto Urenda Cázares",
     initials: "EU",
-    pending: PHOTO_IDENTITY,
+    photoConfirmed: true,
+    photo: { src: "/images/people/ernesto-urenda", position: "50% 0%" },
   },
   {
     degree: "Dra.",
     name: "Emilia Fregoso Becerra",
     role: "Profesora e Investigadora",
     group: "adscritos",
-    photo: "/images/people/portrait-pending-01.jpg",
-    photoPosition: "50% 35%",
     alt: "Retrato de la Dra. Emilia Fregoso Becerra",
     initials: "EF",
+    photoConfirmed: false,
     pending: PHOTO_IDENTITY,
   },
   {
@@ -57,6 +56,7 @@ export const PEOPLE: Person[] = [
     group: "adscritos",
     alt: "",
     initials: "MB",
+    photoConfirmed: false,
     pending: NO_PHOTO,
   },
   {
@@ -64,10 +64,9 @@ export const PEOPLE: Person[] = [
     name: "Ricardo Águila Gómez",
     role: "Profesor de Asignatura",
     group: "adscritos",
-    photo: "/images/people/portrait-pending-03.jpg",
-    photoPosition: "50% 4%",
     alt: "Retrato del Lic. Ricardo Águila Gómez",
     initials: "RÁ",
+    photoConfirmed: false,
     pending: PHOTO_IDENTITY,
   },
   {
@@ -79,6 +78,7 @@ export const PEOPLE: Person[] = [
     affiliationShort: "Departamento de Electrofotónica, CUCEI",
     alt: "",
     initials: "MP",
+    photoConfirmed: false,
     pending: NO_PHOTO,
   },
   {
@@ -91,6 +91,7 @@ export const PEOPLE: Person[] = [
     affiliationShort: "Ciencias Básicas · TecNM, IT José Mario Molina Pasquel y Henríquez",
     alt: "",
     initials: "JB",
+    photoConfirmed: false,
     pending: NO_PHOTO,
   },
   {
@@ -102,6 +103,7 @@ export const PEOPLE: Person[] = [
     affiliationShort: "Gastroenterología · Antiguo Hospital Civil de Guadalajara",
     alt: "",
     initials: "JV",
+    photoConfirmed: false,
     pending: NO_PHOTO,
   },
   {
@@ -114,6 +116,7 @@ export const PEOPLE: Person[] = [
     affiliationShort: "Clínicas Médicas (CUCS) · Endocrinología (Hospital Civil)",
     alt: "",
     initials: "JB",
+    photoConfirmed: false,
     pending: NO_PHOTO,
   },
 ]

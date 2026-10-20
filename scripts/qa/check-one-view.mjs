@@ -114,6 +114,14 @@ for (const [label, sizes] of MATRIX) {
       console.log(`  ${ok ? "ok  " : "FAIL"} ${String(r.id).padEnd(22)} ${r.h}px (content ${r.content}px)${extra ? "  " + extra : ""}`)
       for (const p of r.problems) console.log(`         · ${p}`)
     }
+    // Confirmed portraits must actually load (lazy images: bring the team screen into view first).
+    await page.evaluate(() => document.getElementById("equipo-integrantes")?.scrollIntoView())
+    await page.waitForTimeout(1000)
+    const brokenImgs = await page.evaluate(() => [...document.querySelectorAll(".person img")].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.alt))
+    if (brokenImgs.length) {
+      failed++
+      console.log(`  FAIL retratos que no cargan: ${brokenImgs.join(", ")}`)
+    }
     await ctx.close()
   }
 }
