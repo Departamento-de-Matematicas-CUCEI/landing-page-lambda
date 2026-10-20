@@ -9,6 +9,7 @@
 @import "./styles/sections.css";
 @import "./styles/team.css";
 @import "./styles/closing.css";
+@import "./styles/anim.css";
 
 @theme {
   --color-navy-950: #0a1b2e;

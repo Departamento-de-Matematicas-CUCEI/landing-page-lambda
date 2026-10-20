@@ -1,5 +1,5 @@
 import type { MouseEvent, ReactNode } from "react"
-import MaskLines from "./MaskLines"
+import { ANIM, SplitText, animStyle } from "@/lib/anim"
 import { PUBLICATIONS, type Publication } from "@/data/publications"
 import { goToContactWithReason, REASON_PARAM } from "@/lib/contact"
 
@@ -39,11 +39,11 @@ export default function Publications({ media }: { media?: ReactNode }) {
 
         <div className="pubs__content">
           <header className="section-head">
-            <MaskLines id="pubs-title" className="display" segments={[{ em: "Publicaciones" }]} />
+            <SplitText as="h2" id="pubs-title" className="display" split="letters" anim={ANIM.lettersUp} segments={[{ strong: "Publicaciones" }]} />
           </header>
 
           {PUBLICATIONS.length === 0 ? (
-            <div className="pubs__empty" data-reveal="block">
+            <div className="pubs__empty" data-anim={ANIM.fadeIn} style={animStyle({ delay: 450 })}>
               <p className="lead">Las publicaciones del laboratorio se listarán aquí.</p>
               <p className="prose">
                 Si necesitas un artículo, un reporte técnico o información sobre el trabajo de LAMBDA, escríbenos.
@@ -52,7 +52,7 @@ export default function Publications({ media }: { media?: ReactNode }) {
             </div>
           ) : (
             <>
-              <ol className="pubs__list" data-reveal="block">
+              <ol className="pubs__list" data-anim={ANIM.fadeIn} style={animStyle({ delay: 450 })}>
                 {PUBLICATIONS.map((p) => {
                   const href = linkFor(p)
                   return (

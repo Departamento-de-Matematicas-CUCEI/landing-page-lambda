@@ -1,7 +1,7 @@
 export const NAV = [
   { label: "Laboratorio", href: "#laboratorio" },
-  { label: "Investigación", href: "#investigacion" },
-  { label: "Equipo", href: "#equipo" },
+  { label: "Investigación", href: "#linea-1" },
+  { label: "Equipo", href: "#equipo-integrantes" },
   { label: "Publicaciones", href: "#publicaciones" },
   { label: "Contacto", href: "#contacto" },
 ] as const

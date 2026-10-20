@@ -1,5 +1,5 @@
 import { type ChangeEvent, type FormEvent, type ReactNode, useEffect, useRef, useState } from "react"
-import MaskLines from "./MaskLines"
+import { ANIM, animStyle } from "@/lib/anim"
 import { CONTACT_REASONS } from "@/data/content"
 import {
   CONTACT_ENDPOINT,
@@ -26,8 +26,10 @@ function Field({
   required,
   error,
   hint,
+  index,
   children,
 }: {
+  index: number
   id: string
   label: string
   required: boolean
@@ -36,7 +38,7 @@ function Field({
   children: React.ReactNode
 }) {
   return (
-    <div className={`field${error ? " has-error" : ""}`}>
+    <div className={`field${error ? " has-error" : ""}`} data-anim={ANIM.fadeUp} style={animStyle({ i: index, delay: 300 })}>
       <label htmlFor={id} className="field__label">
         {label}
         <span className="field__req">{required ? "Obligatorio" : "Opcional"}</span>
@@ -152,29 +154,29 @@ function ContactForm() {
   return (
     <form ref={formRef} className="contact-form" onSubmit={onSubmit} noValidate aria-describedby="form-notice">
       {!configured && (
-        <p className="form-banner" role="note">
+        <p className="form-banner" role="note" data-anim={ANIM.fadeUp} style={animStyle({ i: 0, delay: 300 })}>
           <span className="label">Formulario en configuración</span>
           Aún no puede enviar mensajes.
         </p>
       )}
 
       <div className="contact-form__grid">
-        <Field id="name" label="Nombre completo" required error={errors.name}>
+        <Field index={1} id="name" label="Nombre completo" required error={errors.name}>
           <input id="name" name="name" type="text" autoComplete="name" maxLength={LIMITS.name} required aria-required="true"
             aria-invalid={errors.name ? true : undefined} aria-describedby={describedBy("name")} value={fields.name} onChange={update("name")} />
         </Field>
-        <Field id="email" label="Correo electrónico" required error={errors.email}>
+        <Field index={2} id="email" label="Correo electrónico" required error={errors.email}>
           <input id="email" name="email" type="email" inputMode="email" autoComplete="email" maxLength={LIMITS.email} required aria-required="true"
             aria-invalid={errors.email ? true : undefined} aria-describedby={describedBy("email")} value={fields.email} onChange={update("email")} />
         </Field>
         <div className="contact-form__wide">
-          <Field id="institution" label="Institución u hospital" required={false}>
+          <Field index={3} id="institution" label="Institución u hospital" required={false}>
             <input id="institution" name="institution" type="text" autoComplete="organization" maxLength={LIMITS.institution}
               value={fields.institution} onChange={update("institution")} />
           </Field>
         </div>
         <div className="contact-form__wide">
-          <Field id="reason" label="Motivo" required error={errors.reason}>
+          <Field index={4} id="reason" label="Motivo" required error={errors.reason}>
             <select id="reason" name="reason" required aria-required="true" aria-invalid={errors.reason ? true : undefined}
               aria-describedby={describedBy("reason")} value={fields.reason} onChange={update("reason")}>
               <option value="">Selecciona una opción</option>
@@ -187,7 +189,7 @@ function ContactForm() {
           </Field>
         </div>
         <div className="contact-form__wide">
-          <Field id="message" label="Mensaje" required error={errors.message} hint="Mínimo 20 caracteres, sin datos que identifiquen a pacientes.">
+          <Field index={5} id="message" label="Mensaje" required error={errors.message} hint="Mínimo 20 caracteres, sin datos que identifiquen a pacientes.">
             <textarea id="message" name="message" rows={4} maxLength={LIMITS.message} required aria-required="true"
               aria-invalid={errors.message ? true : undefined} aria-describedby={describedBy("message", true)} value={fields.message} onChange={update("message")} />
           </Field>
@@ -198,7 +200,7 @@ function ContactForm() {
         </div>
       </div>
 
-      <div className="contact-form__foot">
+      <div className="contact-form__foot" data-anim={ANIM.fadeUp} style={animStyle({ i: 6, delay: 300 })}>
         <button className="btn" type="submit" disabled={status === "sending"} aria-describedby="form-status">
           {status === "sending" ? (
             <>
@@ -243,17 +245,15 @@ export default function Contact({ media }: { media?: ReactNode }) {
       )}
       <div className="shell grid-12">
         <div className="contact__intro">
-          <MaskLines
-            id="contact-title"
-            className="display contact__title"
-            segments={["¿Tienes un caso o una pregunta", { em: "para el laboratorio?" }]}
-          />
-          <p className="prose contact__lead" data-reveal="block">
+          <h2 id="contact-title" className="display contact__title" data-anim={ANIM.clipRevealXReverse}>
+            ¿Tienes un caso o una pregunta <em>para el laboratorio?</em>
+          </h2>
+          <p className="prose contact__lead" data-anim={ANIM.fadeIn} style={animStyle({ delay: 500 })}>
             El laboratorio analiza problemas clínicos y biomédicos con modelos matemáticos y análisis de datos, en
             colaboración con profesionales de la salud. También puedes solicitar publicaciones o información sobre su
             trabajo.
           </p>
-          <ul id="form-notice" className="contact__notice" data-reveal="block">
+          <ul id="form-notice" className="contact__notice" data-anim={ANIM.fadeIn} style={animStyle({ delay: 700 })}>
             <li>El laboratorio no brinda atención médica. Si eres paciente, acude a tu servicio de salud.</li>
             <li>
               No incluyas nombres, expedientes ni datos que identifiquen a pacientes. Todo trabajo con datos clínicos
@@ -262,7 +262,7 @@ export default function Contact({ media }: { media?: ReactNode }) {
             <li className="contact__privacy">Los datos de este formulario se usan únicamente para responder tu mensaje.</li>
           </ul>
         </div>
-        <div className="contact__form" data-reveal="block" style={{ "--delay": "120ms" } as React.CSSProperties}>
+        <div className="contact__form">
           <ContactForm />
         </div>
       </div>

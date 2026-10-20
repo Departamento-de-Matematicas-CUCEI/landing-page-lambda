@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from "react"
 import ResearchArt from "./research/ResearchArt"
+import { ANIM, SplitText, animStyle } from "@/lib/anim"
 import { RESEARCH_LINES } from "@/data/content"
 
 /** Background tone per line: lightens one step per screen, navy-900 → navy-700. */
@@ -40,20 +41,37 @@ export default function Research({ media }: { media?: ReactNode }) {
           data-tone="dark"
           data-bg={RESEARCH_TONES[i]}
           data-step={i}
+          data-anim-repeat=""
           aria-labelledby={`rx-title-${i}`}
         >
           <div className="shell grid-12 rx-screen__grid">
-            <div className="rx-screen__art" data-reveal="draw" aria-hidden="true">
+            <div className="rx-screen__art" aria-hidden="true">
               <ResearchArt kind={line.art} className="art--light" />
             </div>
             <div className="rx-screen__text">
-              {i === 0 && <h2 className="display rx-screen__heading">Líneas de <em>investigación</em></h2>}
-              <h3 id={`rx-title-${i}`} className="rx-screen__title">
-                {line.title}
-              </h3>
-              <p className="prose rx-screen__desc">{line.description}</p>
+              {i === 0 && (
+                <SplitText
+                  as="h2"
+                  className="display rx-screen__heading"
+                  split="lines"
+                  anim={ANIM.slideFromRight}
+                  segments={["Líneas de", { strong: "investigación" }]}
+                />
+              )}
+              <SplitText
+                as="h3"
+                id={`rx-title-${i}`}
+                className="rx-screen__title"
+                split="lines"
+                anim={ANIM.slideFromRight}
+                delay={i === 0 ? 120 : 0}
+                segments={[line.title]}
+              />
+              <p className="prose rx-screen__desc" data-anim={ANIM.clipRevealX} style={animStyle({ delay: i === 0 ? 370 : 250 })}>
+                {line.description}
+              </p>
               {i === RESEARCH_LINES.length - 1 && (
-                <p className="rx-screen__note">
+                <p className="rx-screen__note" data-anim={ANIM.fadeIn} style={animStyle({ delay: 700 })}>
                   Estas líneas tienen carácter transversal y podrán ampliarse o modificarse conforme evolucionen las
                   necesidades del laboratorio.
                 </p>

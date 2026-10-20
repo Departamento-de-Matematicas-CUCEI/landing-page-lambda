@@ -8,11 +8,13 @@ import Hero from "./components/Hero"
 import Publications from "./components/Publications"
 import Research from "./components/Research"
 import Team from "./components/Team"
+import { useScreenAnimations } from "./lib/anim"
 import { useRevealObserver, useSnapWhenFits } from "./lib/motion"
 
 export default function App() {
   useRevealObserver()
   useSnapWhenFits()
+  useScreenAnimations()
   return (
     <>
       <GradientDefs />

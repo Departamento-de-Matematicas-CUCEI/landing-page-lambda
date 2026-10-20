@@ -1,6 +1,5 @@
-import type { CSSProperties } from "react"
 import AmbientVideo from "./AmbientVideo"
-import MaskLines from "./MaskLines"
+import { ANIM, SplitText, animStyle } from "@/lib/anim"
 
 export default function About() {
   return (
@@ -17,24 +16,26 @@ export default function About() {
       </div>
       <div className="shell grid-12 about__grid">
         <div className="about__lead">
-          <h2 id="about-title" className="h3 about__title">
+          <h2 id="about-title" className="h3 about__title" data-anim={ANIM.fadeIn}>
             ¿Qué es <em>LAMBDA</em>?
           </h2>
-          <MaskLines
-            as="p"
+          <SplitText
             className="statement about__statement"
+            split="words"
+            anim={ANIM.wordsBlurUp}
+            delay={150}
             segments={[
               "Un espacio donde las disciplinas convergen para transformar datos en",
-              { em: "decisiones," },
+              { strong: "decisiones," },
               "modelos en",
-              { em: "estrategias clínicas" },
+              { strong: "estrategias clínicas" },
               "y simulaciones en",
-              { em: "herramientas de salud pública." },
+              { strong: "herramientas de salud pública." },
             ]}
           />
         </div>
 
-        <div className="about__body" data-reveal="block" style={{ "--delay": "150ms" } as CSSProperties}>
+        <div className="about__body" data-anim={ANIM.fadeIn} style={animStyle({ delay: 1200 })}>
           <p className="prose">
             LAMBDA es un laboratorio multidisciplinario del CUCEI dedicado a la investigación en la intersección de las
             ciencias exactas y de la salud. Su propósito es transformar datos clínicos y biológicos complejos en

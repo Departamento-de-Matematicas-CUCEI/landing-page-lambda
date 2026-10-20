@@ -1,12 +1,13 @@
 import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react"
 import { SHOW_TEAM_PHOTOS } from "@/config"
+import { ANIM, animStyle } from "@/lib/anim"
 import { PEOPLE, type Person, TEAM_ROWS } from "@/data/people"
 
-function Portrait({ person }: { person: Person }) {
+function Portrait({ person, index }: { person: Person; index: number }) {
   const showPhoto = SHOW_TEAM_PHOTOS && person.photo
   const short = person.affiliationShort ?? person.affiliation
   return (
-    <figure className="person">
+    <figure className="person" data-anim={ANIM.cascadeReveal} style={animStyle({ i: index, delay: 200 })}>
       <div className={`person__frame${showPhoto ? "" : " is-empty"}`}>
         {showPhoto ? (
           <img
@@ -103,14 +104,18 @@ export default function Team({ media }: { media?: ReactNode }) {
         >
           <div className="shell">
             <header className="team-screen__head">
-              {i === 0 && <h2 className="display team-screen__heading">Equipo</h2>}
-              <h3 id={`${SCREENS[i].id}-title`} className="team-screen__title">
+              {i === 0 && (
+                <h2 className="display team-screen__heading" data-anim={ANIM.scaleIn}>
+                  Equipo
+                </h2>
+              )}
+              <h3 id={`${SCREENS[i].id}-title`} className="team-screen__title" data-anim={ANIM.fadeIn} style={animStyle({ delay: 150 })}>
                 {SCREENS[i].title}
               </h3>
             </header>
             <div className="team__grid">
-              {PEOPLE.filter((p) => row.groups.includes(p.group)).map((person) => (
-                <Portrait key={person.name} person={person} />
+              {PEOPLE.filter((p) => row.groups.includes(p.group)).map((person, n) => (
+                <Portrait key={person.name} person={person} index={n} />
               ))}
             </div>
           </div>

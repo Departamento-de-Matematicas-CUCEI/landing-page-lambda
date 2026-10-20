@@ -1,0 +1,100 @@
+/* Entrance variants (see src/lib/anim.tsx). Only transform, opacity, clip-path and blur ≤ 8px.
+   Start states exist only under .motion-ready; a screen plays them when it gets .anim-in. */
+
+.split__w { display: inline-block; white-space: nowrap; }
+.split__w.is-strong { font-weight: var(--fw-semibold); }
+.split__c { display: inline-block; }
+.split__s { font-weight: var(--fw-semibold); }
+.split-lines { position: relative; }
+.split-lines.is-split .split__flow { color: transparent; }
+.split__lines { position: absolute; inset: 0; pointer-events: none; }
+.split__l { display: block; white-space: nowrap; }
+.statement .split__w.is-strong { font-weight: var(--fw-medium); }
+
+/* slideFromRight — lines travel from ~30vw to their place; each next line +120 ms */
+.motion-ready [data-anim="slide-from-right"] .split__l {
+  opacity: 0;
+  transform: translateX(30vw);
+  transition: transform 900ms var(--ease-out), opacity 900ms var(--ease-out);
+  transition-delay: calc(var(--line, 0) * 120ms + var(--delay, 0ms));
+}
+.motion-ready .anim-in [data-anim="slide-from-right"] .split__l { opacity: 1; transform: none; }
+
+/* wordsBlurUp — each word rises 0.4em from blur to sharp, 40 ms stagger */
+.motion-ready [data-anim="words-blur-up"] .split__w {
+  opacity: 0;
+  transform: translateY(0.4em);
+  filter: blur(6px);
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out), filter 700ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 40ms + var(--delay, 0ms));
+}
+.motion-ready .anim-in [data-anim="words-blur-up"] .split__w { opacity: 1; transform: none; filter: none; }
+
+/* lettersUp — letters fade up with a 15 ms stagger */
+.motion-ready [data-anim="letters-up"] .split__c {
+  opacity: 0;
+  transform: translateY(0.18em);
+  transition: opacity 500ms var(--ease-out), transform 500ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 15ms + var(--delay, 0ms));
+}
+.motion-ready .anim-in [data-anim="letters-up"] .split__c { opacity: 1; transform: none; }
+
+/* clipRevealX — left to right; clipRevealXReverse — right to left */
+.motion-ready [data-anim="clip-reveal-x"] {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 900ms var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+.motion-ready [data-anim="clip-reveal-x-rtl"] {
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path 900ms var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+.motion-ready .anim-in [data-anim="clip-reveal-x"],
+.motion-ready .anim-in [data-anim="clip-reveal-x-rtl"] { clip-path: inset(0 0 0 0); }
+
+/* scaleIn — 1.04 → 1 with fade */
+.motion-ready [data-anim="scale-in"] {
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+.motion-ready .anim-in [data-anim="scale-in"] { opacity: 1; transform: none; }
+
+/* fadeIn / fadeUp */
+.motion-ready [data-anim="fade-in"] {
+  opacity: 0;
+  transition: opacity 700ms var(--ease-out);
+  transition-delay: var(--delay, 0ms);
+}
+.motion-ready [data-anim="fade-up"] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms + var(--delay, 0ms));
+}
+.motion-ready .anim-in [data-anim="fade-in"],
+.motion-ready .anim-in [data-anim="fade-up"] { opacity: 1; transform: none; }
+
+/* cascadeReveal — frame wipes up, caption fades; 90 ms stagger via --i on the card */
+.motion-ready [data-anim="cascade-reveal"] .person__frame {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 900ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms + var(--delay, 0ms));
+}
+.motion-ready [data-anim="cascade-reveal"] .person__caption {
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms + 350ms + var(--delay, 0ms));
+}
+.motion-ready .anim-in [data-anim="cascade-reveal"] .person__frame { clip-path: inset(0 0 0 0); }
+.motion-ready .anim-in [data-anim="cascade-reveal"] .person__caption { opacity: 1; }
+
+/* Research illustrations redraw every time their screen comes back */
+.motion-ready .rx-screen:not(.anim-in) .art .draw { stroke-dashoffset: 1; transition-duration: 0ms; transition-delay: 0ms; }
+.motion-ready .rx-screen:not(.anim-in) .art .draw-fade { opacity: 0; transition-duration: 0ms; transition-delay: 0ms; }
+
+/* Research screens reset instantly when they leave, so the entrance replays (never plays backwards). */
+.motion-ready .rx-screen:not(.anim-in) [data-anim],
+.motion-ready .rx-screen:not(.anim-in) [data-anim] * { transition-duration: 0ms !important; transition-delay: 0ms !important; }
