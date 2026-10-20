@@ -122,3 +122,12 @@ El acento `#4191D9` da 3.08:1 sobre 100 y falla sobre 200/300, así que en tonos
 - **Videos**: confirmar origen y licencia (probablemente Pixabay). Si cambian los originales, regenerar `public/videos/` con ffmpeg.
 - **Publicaciones**: `src/data/publications.ts` está vacío; agregar solo trabajos publicados y verificables.
 - **Indexación**: `.figma/make/site.json` tiene `robots.index: false` (el sitio emite `noindex`). Se deja así; cambiarlo cuando se publique oficialmente.
+
+## Ronda 6 — dimensionado consciente del alto
+
+- **Causa**: los tamaños grandes escalaban solo con `vw`; en pantallas anchas y bajas (1920×910) el hero no cabía (titular en 5 líneas, λ de 74svh, eyebrow contra el header, logos UdeG/CUCEI cortados).
+- **Tokens** (`src/styles/base.css`): `--fs-hero`, `--fs-display`, `--fs-statement` y `--fs-h3` usan `min(…vw, …svh)` dentro de `clamp`. El titular del hero pasa a máx. 3,5 rem y `max-width: 15em`.
+- **Hero** (`hero.css`, ≥1024 px): λ con `width: min(100%, 64svh, 820px)` (≈ 61 svh de alto) sin márgenes negativos, centrada con el bloque de texto; separación del header y entre bloques en `svh`; logos UdeG/CUCEI escalan con el alto.
+- **Pantallas bajas**: media queries `max-height` (820 px y 700 px) condensan Contacto y ¿Qué es LAMBDA?. A ≤ 700 px de alto se oculta el párrafo introductorio de Contacto y el segundo párrafo de ¿Qué es LAMBDA? (el resto del texto se conserva); la ayuda del campo Mensaje queda solo para lectores de pantalla. Entre 1024 y 1279 px de ancho, ¿Qué es LAMBDA? apila el enunciado y la descripción en dos columnas.
+- **Snap**: el umbral de alto baja de 700 a 560 px (`base.css` y `SNAP_QUERY`); `useSnapWhenFits` sigue comprobando que todas las pantallas caben antes de activarlo.
+- **QA** (`scripts/qa/check-one-view.mjs`): matriz de 12 viewports (1920×910, 1920×1080, 2560×1300, 1536×730, 1280×650, 1440×900, 1366×768, 1024×768, 768×1024, 390×844, 375×667, 360×740). En escritorio exige pantalla ≤ viewport, contenido que cabe, ningún hijo visible fuera de su sección, separación del header, titular ≤ 3 líneas, λ ≤ 62 svh y logos dentro de la pantalla. En todas, sin desbordamiento lateral. Se ejecuta con `prefers-reduced-motion` para medir el diseño final.

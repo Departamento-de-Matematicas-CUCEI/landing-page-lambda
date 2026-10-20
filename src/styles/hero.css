@@ -36,7 +36,6 @@
   grid-row: 1;
   justify-self: end;
   width: min(68vw, 360px);
-  margin-right: -6vw;
 }
 .logo-reveal { width: 100%; height: auto; overflow: visible; }
 .logo-reveal__orbit { display: none; }
@@ -51,7 +50,7 @@
   font-weight: var(--fw-light);
   line-height: 1.1;
   letter-spacing: -0.02em;
-  max-width: 11.5em;
+  max-width: 15em;
 }
 
 .hero__lead { margin-top: clamp(1.5rem, 2.2vw, 2.25rem); max-width: 44ch; }
@@ -92,24 +91,30 @@
 .motion-ready .hero.is-in .hero__foot { opacity: 1; }
 
 @media (min-width: 768px) {
-  .hero__logo { width: min(48vw, 420px); margin-right: -4vw; }
+  .hero__logo { width: min(48vw, 420px); }
 }
 
 @media (min-width: 1024px) {
-  .hero__inner { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; padding-top: var(--header-h); padding-bottom: 1.25rem; row-gap: 0; }
+  .hero__inner {
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-content: stretch;
+    padding-top: calc(var(--header-h) + clamp(0.75rem, 3.5svh, 2.5rem));
+    padding-bottom: clamp(0.75rem, 2.2svh, 1.5rem);
+    row-gap: 0;
+  }
+  /* λ is bounded by the viewport height (≤ 62svh tall: its box is ≈0.955 × as tall as it is wide) and kept inside the page. */
   .hero__logo {
     grid-column: 7 / -1;
     grid-row: 1;
     align-self: center;
     justify-self: center;
-    width: min(52vw, calc((100svh - 230px) * 1.04), 860px);
-    margin-right: -10vw;
-    margin-top: 2vh;
+    width: min(100%, 64svh, 820px);
+    margin: 0;
   }
   .hero__copy { grid-column: 1 / span 8; grid-row: 1; align-self: center; z-index: 1; }
-  .hero__foot { grid-row: 2; margin-top: 0.5rem; }
-}
-
-@media (min-width: 1440px) {
-  .hero__logo { margin-right: -6vw; }
+  .hero__eyebrow { margin-bottom: clamp(0.75rem, 2.6svh, 2rem); }
+  .hero__lead { margin-top: clamp(0.75rem, 2.4svh, 2.25rem); }
+  .hero__actions { margin-top: clamp(1rem, 3svh, 2.5rem); }
+  .hero__foot { grid-row: 2; margin-top: clamp(0.25rem, 1.2svh, 1rem); }
+  .hero__udg { width: clamp(130px, min(16vw, 24svh), 220px); }
 }

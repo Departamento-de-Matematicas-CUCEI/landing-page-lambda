@@ -71,7 +71,7 @@ export function useBindStyle<T, E extends HTMLElement = HTMLElement>(mv: MotionV
   return ref
 }
 
-const SNAP_QUERY = "(min-width: 1024px) and (min-height: 700px)"
+const SNAP_QUERY = "(min-width: 1024px) and (min-height: 560px)"
 
 /**
  * Desktop uses mandatory snapping, which is only safe while every screen fits the viewport;
