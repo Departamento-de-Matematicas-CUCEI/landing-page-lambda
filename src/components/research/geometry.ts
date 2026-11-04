@@ -2,6 +2,10 @@
 
 export type ArtGeometry = {
   muted: string[]
+  /** Direction-field segments; `col` staggers their fade from left to right. */
+  field?: { d: string; col: number }[]
+  /** Secondary solution curves (drawn before the accent one). */
+  traj?: string[]
   faint?: string[]
   accent: string
   dots?: { x: number; y: number; r: number; hollow?: boolean }[]
@@ -32,28 +36,46 @@ function lcg(seed: number) {
   }
 }
 
-function mesh(): ArtGeometry {
-  const z = (x: number, y: number) =>
-    0.95 * Math.exp(-((x - 0.25) ** 2 + (y + 0.2) ** 2) * 2.4) - 0.45 * Math.exp(-((x + 0.55) ** 2 + (y - 0.45) ** 2) * 3.2)
-  const project = (x: number, y: number): [number, number] => [200 + (x - y) * 104, 215 + (x + y) * 88 - z(x, y) * 190]
-  const N = 13
-  const S = 32
-  const lines: string[] = []
-  let accent = ""
-  for (let i = 0; i < N; i++) {
-    const v = -1 + (2 * i) / (N - 1)
-    const a: [number, number][] = []
-    const b: [number, number][] = []
-    for (let j = 0; j <= S; j++) {
-      const u = -1 + (2 * j) / S
-      a.push(project(u, v))
-      b.push(project(v, u))
+/**
+ * Direction field of the logistic equation dy/dx = r·y(1−y) with solution curves
+ * y = 1 / (1 + C·e^(−r·x)). Slopes and curves are computed from the formulas, not drawn by eye.
+ */
+function field(): ArtGeometry {
+  const r = 1
+  const X0 = -5.5
+  const X1 = 5.5
+  const sx = 31 // px per unit of x
+  const sy = 300 // px per unit of y (y ∈ [0, 1])
+  const px = (x: number) => 28 + (x - X0) * sx
+  const py = (y: number) => 350 - y * sy
+
+  const COLS = 6
+  const ROWS = 5
+  const half = 15
+  const segments: { d: string; col: number }[] = []
+  for (let c = 0; c < COLS; c++) {
+    const x = X0 + ((c + 0.5) * (X1 - X0)) / COLS
+    for (let k = 0; k < ROWS; k++) {
+      const y = 0.05 + (k * 0.9) / (ROWS - 1)
+      const slope = r * y * (1 - y) * (sy / sx) // on-screen dy/dx, up is positive
+      const len = Math.hypot(1, slope)
+      const dx = (half * 1) / len
+      const dy = (half * slope) / len
+      const cx = px(x)
+      const cy = py(y)
+      segments.push({ d: `M${f(cx - dx)} ${f(cy + dy)} L${f(cx + dx)} ${f(cy - dy)}`, col: c })
     }
-    if (i === 6) accent = poly(a)
-    else lines.push(poly(a))
-    lines.push(poly(b))
   }
-  return { muted: lines, accent }
+
+  // Solutions with y = 1/2 at x = x0, i.e. C = e^(r·x0).
+  const curve = (x0: number) => {
+    const C = Math.exp(r * x0)
+    const pts: [number, number][] = []
+    for (let x = X0; x <= X1 + 1e-9; x += 0.25) pts.push([px(x), py(1 / (1 + C * Math.exp(-r * x)))])
+    return smooth(pts)
+  }
+
+  return { muted: [], field: segments, traj: [curve(-2.8), curve(0.8)], accent: curve(-1) }
 }
 
 function phase(): ArtGeometry {
@@ -192,7 +214,7 @@ function normalize(g: ArtGeometry): ArtGeometry {
     minY = Math.min(minY, y - r)
     maxY = Math.max(maxY, y + r)
   }
-  const paths = [...(g.faint ?? []), ...g.muted, g.accent]
+  const paths = [...(g.faint ?? []), ...g.muted, ...(g.field ?? []).map((s) => s.d), ...(g.traj ?? []), g.accent]
   for (const d of paths) for (const m of d.matchAll(PAIR)) grow(Number(m[1]), Number(m[2]))
   for (const p of g.dots ?? []) grow(p.x, p.y, p.r)
 
@@ -203,13 +225,15 @@ function normalize(g: ArtGeometry): ArtGeometry {
   return {
     faint: g.faint?.map(move),
     muted: g.muted.map(move),
+    field: g.field?.map((s) => ({ ...s, d: move(s.d) })),
+    traj: g.traj?.map(move),
     accent: move(g.accent),
     dots: g.dots?.map((p) => ({ ...p, x: p.x * k + ox, y: p.y * k + oy })),
   }
 }
 
 export const ART: Record<string, ArtGeometry> = {
-  mesh: normalize(mesh()),
+  field: normalize(field()),
   phase: normalize(phase()),
   boundary: normalize(boundary()),
   grid: normalize(grid()),

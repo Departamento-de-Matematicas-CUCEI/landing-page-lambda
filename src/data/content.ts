@@ -6,14 +6,14 @@ export const NAV = [
   { label: "Contacto", href: "#contacto" },
 ] as const
 
-export type ArtKind = "mesh" | "phase" | "boundary" | "grid" | "signal"
+export type ArtKind = "field" | "phase" | "boundary" | "grid" | "signal"
 
 export const RESEARCH_LINES: { title: string; description: string; art: ArtKind }[] = [
   {
     title: "Modelación Matemática",
     description:
       "Desarrollo y análisis de modelos matemáticos para describir, comprender y predecir fenómenos naturales, biológicos, físicos, sociales y tecnológicos.",
-    art: "mesh",
+    art: "field",
   },
   {
     title: "Sistemas Dinámicos y Procesos Complejos",
