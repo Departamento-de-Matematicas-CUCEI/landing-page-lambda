@@ -112,8 +112,6 @@ export default function Team({ media }: { media?: ReactNode }) {
           className="tone-block screen team-screen"
           data-tone="light"
           data-bg={screen.bg}
-          data-prev={i === 0 ? "700" : undefined}
-          data-next={i === SCREENS.length - 1 ? "700" : undefined}
           data-step={i}
           aria-labelledby={i === 0 ? "miembros-title" : undefined}
           aria-label={i === 0 ? undefined : "Miembros, continuación"}

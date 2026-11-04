@@ -3,6 +3,7 @@ import { Route, Routes, useLocation, useNavigationType } from "react-router"
 import Footer from "./components/Footer"
 import GradientDefs from "./components/GradientDefs"
 import Header from "./components/Header"
+import { useSectionBlends } from "./lib/blend"
 import Home from "./pages/Home"
 import NewsletterDetail from "./pages/NewsletterDetail"
 import NewsletterList from "./pages/NewsletterList"
@@ -19,6 +20,7 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  useSectionBlends()
   return (
     <>
       <GradientDefs />

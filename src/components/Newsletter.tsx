@@ -28,7 +28,7 @@ export default function Newsletter({ media }: { media?: ReactNode }) {
   const latest = (entregas ?? []).slice(0, LATEST)
 
   return (
-    <section id="newsletter" className="tone-block screen nl" data-tone="dark" data-bg="700" data-prev="200" data-next="950" aria-labelledby="nl-title">
+    <section id="newsletter" className="tone-block screen nl" data-tone="dark" data-bg="700" aria-labelledby="nl-title">
       <span id="publicaciones" className="nl__legacy-anchor" aria-hidden="true" />
       {media && (
         <div className="bg-media nl__media" aria-hidden="true">
