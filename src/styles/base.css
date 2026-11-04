@@ -314,6 +314,25 @@ main:focus { outline: none; box-shadow: none; }
   max-width: 64ch;
   text-wrap: pretty;
 }
+/* Body paragraphs are justified; hyphenation (html lang="es-MX") keeps word gaps small.
+   Titles, buttons, nav, labels, names, form fields and one-line texts stay unjustified. */
+.prose,
+.lead,
+.contact__notice li,
+.footer__name-es,
+.footer__address,
+.nl-card__summary,
+.nl-hero__summary,
+.md p,
+.md li,
+.md blockquote {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 5 2 2;
+  overflow-wrap: break-word;
+}
 .prose + .prose { margin-top: 1.1em; }
 .prose strong { color: var(--text); font-weight: var(--fw-semibold); }
 
