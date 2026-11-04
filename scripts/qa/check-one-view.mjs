@@ -10,7 +10,8 @@
 //   PLAYWRIGHT_CORE=/path/to/node_modules/playwright-core node scripts/qa/check-one-view.mjs http://localhost:4173/
 // Optional: CHROMIUM=/path/to/chrome to use an existing browser binary.
 //          ONLY=1920x910,390x844 to run a subset.
-const { chromium } = await import(process.env.PLAYWRIGHT_CORE ?? "playwright-core")
+const pw = await import(process.env.PLAYWRIGHT_CORE ?? "playwright-core")
+const chromium = pw.chromium ?? pw.default.chromium
 const url = process.argv[2] ?? "http://localhost:4173/"
 
 const MATRIX = [

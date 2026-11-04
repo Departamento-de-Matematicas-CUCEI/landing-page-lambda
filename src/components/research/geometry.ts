@@ -35,7 +35,7 @@ function lcg(seed: number) {
 function mesh(): ArtGeometry {
   const z = (x: number, y: number) =>
     0.95 * Math.exp(-((x - 0.25) ** 2 + (y + 0.2) ** 2) * 2.4) - 0.45 * Math.exp(-((x + 0.55) ** 2 + (y - 0.45) ** 2) * 3.2)
-  const project = (x: number, y: number): [number, number] => [200 + (x - y) * 104, 248 + (x + y) * 50 - z(x, y) * 110]
+  const project = (x: number, y: number): [number, number] => [200 + (x - y) * 104, 215 + (x + y) * 88 - z(x, y) * 190]
   const N = 13
   const S = 32
   const lines: string[] = []
@@ -61,7 +61,7 @@ function phase(): ArtGeometry {
     const pts: [number, number][] = []
     for (let t = 0; t <= turns * Math.PI * 2; t += 0.12) {
       const r = r0 * Math.exp(-k * t)
-      pts.push([200 + r * Math.cos(t + t0) * 1.15, 200 + r * Math.sin(t + t0) * 0.82])
+      pts.push([200 + r * Math.cos(t + t0) * 1.05, 200 + r * Math.sin(t + t0) * 0.98])
     }
     return poly(pts)
   }
@@ -165,17 +165,53 @@ function signal(): ArtGeometry {
   }
   const fit: [number, number][] = []
   for (let x = 28; x <= 206; x += 6) fit.push([x, base - 18 * Math.sin(((x - 28) / 178) * Math.PI * 2) * 0.5])
+  // The trace is naturally wide and flat: stretch it vertically so it fills the frame like the others.
+  const tall = (pts: [number, number][]): [number, number][] => pts.map(([x, y]) => [x, base + (y - base) * 2.2])
   return {
-    faint: [`M28 ${base + 70} L372 ${base + 70}`, `M206 110 L206 ${base + 76}`],
-    muted: [poly(ecg), smooth(fit)],
-    accent: smooth([[206, base], ...model.slice(1)]),
+    faint: [`M28 ${base + 110} L372 ${base + 110}`, `M206 ${base - 210} L206 ${base + 116}`],
+    muted: [poly(tall(ecg)), smooth(tall(fit))],
+    accent: smooth(tall([[206, base], ...model.slice(1)])),
+  }
+}
+
+/** All five drawings fill the same share of the 400×400 frame, centred, so none looks smaller than the rest. */
+const FRAME = 400
+const FILL = 0.86
+
+const PAIR = /(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g
+
+/** Rescales the geometry (coordinates only, never the stroke) so its bounding box fits FILL of the frame. */
+function normalize(g: ArtGeometry): ArtGeometry {
+  let minX = Infinity
+  let minY = Infinity
+  let maxX = -Infinity
+  let maxY = -Infinity
+  const grow = (x: number, y: number, r = 0) => {
+    minX = Math.min(minX, x - r)
+    maxX = Math.max(maxX, x + r)
+    minY = Math.min(minY, y - r)
+    maxY = Math.max(maxY, y + r)
+  }
+  const paths = [...(g.faint ?? []), ...g.muted, g.accent]
+  for (const d of paths) for (const m of d.matchAll(PAIR)) grow(Number(m[1]), Number(m[2]))
+  for (const p of g.dots ?? []) grow(p.x, p.y, p.r)
+
+  const k = (FRAME * FILL) / Math.max(maxX - minX, maxY - minY)
+  const ox = (FRAME - (maxX - minX) * k) / 2 - minX * k
+  const oy = (FRAME - (maxY - minY) * k) / 2 - minY * k
+  const move = (d: string) => d.replace(PAIR, (_, x, y) => `${f(Number(x) * k + ox)} ${f(Number(y) * k + oy)}`)
+  return {
+    faint: g.faint?.map(move),
+    muted: g.muted.map(move),
+    accent: move(g.accent),
+    dots: g.dots?.map((p) => ({ ...p, x: p.x * k + ox, y: p.y * k + oy })),
   }
 }
 
 export const ART: Record<string, ArtGeometry> = {
-  mesh: mesh(),
-  phase: phase(),
-  boundary: boundary(),
-  grid: grid(),
-  signal: signal(),
+  mesh: normalize(mesh()),
+  phase: normalize(phase()),
+  boundary: normalize(boundary()),
+  grid: normalize(grid()),
+  signal: normalize(signal()),
 }
