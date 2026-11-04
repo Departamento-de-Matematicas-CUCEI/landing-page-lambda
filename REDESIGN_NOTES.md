@@ -167,3 +167,15 @@ El acento `#4191D9` da 3.08:1 sobre 100 y falla sobre 200/300, así que en tonos
 4. **Publicar** el contenido de `dist/` en el hosting. Para previsualizar antes: `pnpm preview`.
 
 Ejemplo completo con imágenes de muestra: `docs/newsletter-ejemplo/` (fuera de `src/`, no se publica).
+
+## Ronda 7b — fluidez del scroll y transiciones de color
+
+**Método.** Worktree en `b4c4eda` (cierre de la ronda 5) frente a HEAD; scroll automatizado con rueda (Playwright/Chromium, trace de Performance + `requestAnimationFrame`) a 1920×910 y 1366×768, apagando un sospechoso a la vez con CSS inyectado. Medición en Chromium *sin GPU* (rasterizado por software): sirve para comparar, no como FPS absolutos de un equipo real. Los cambios sin commit de `About.tsx` y `Research.tsx` no intervienen (no se tocaron).
+
+**Hallazgos.**
+1. **Scroll trabado = snap en escritorio.** Desde la ronda 6 todas las pantallas caben en el alto, así que `useSnapWhenFits` activaba `scroll-snap-type: y mandatory` (+ `scroll-snap-stop: always`) en todos los tamaños de escritorio; en `b4c4eda` a 1920×910 se quedaba desactivado. Con el snap, 8 pasos de rueda de 120 px terminaban en `scrollY = 0` (también con `proximity`); sin snap llegan a 960. Corrección: sin snap en escritorio (`useSnapOnSmallScreens`: `proximity` solo en táctil/pantallas pequeñas).
+2. **`mix-blend-mode` sobre video a pantalla completa** (Investigación `screen`, Miembros `multiply`). Con el scroll avanzando: 1920×910 base ≈ 50 FPS y ~60 fotogramas > 50 ms; sin blend ≈ 75 FPS y 15. Corrección: el mezclado se hornea en el video (`scripts/bake-videos.sh`: `screen` sobre navy-800 y `multiply` sobre el tono de papel, con `lutrgb`) y el CSS usa solo `opacity` (`.rx-group__media`, `.team-group__media`). Aspecto equivalente (error de unos pocos niveles de color en las pantallas cuyo tono difiere del de referencia). Los originales siguen en el historial de git; para regenerar: `bash scripts/bake-videos.sh` (necesita ffmpeg y los `.mp4` sin tinte).
+3. **Descartados con medición** (apagarlos no mejora, dentro del ruido): `filter: blur` (solo en la entrada; luego `filter: none`), `backdrop-filter`, capa de grano, ilustraciones SVG, `will-change` (no se usa) y listeners de scroll (todos `passive` y con `requestAnimationFrame`). Nunca hay más de un video en reproducción (`AmbientVideo.syncPlayback`).
+4. **Transiciones de color.** No es una regresión: en `b4c4eda` ya eran un escalón (`linea-5 → equipo` sin degradado y `equipo → publicaciones` con rampa de un solo lado). Los degradados solo existían en los bordes con `data-prev`/`data-next`, y faltaban en la mitad de las fronteras. Corrección (`base.css`): variables `--prev-bg`/`--next-bg` para todos los tonos, degradado suavizado de `--blend` de alto en **ambos** lados de cada frontera hasta el mismo punto medio 50/50, y los bordes que faltaban (Investigación → Miembros, Miembros → Newsletter).
+
+**Resultado (mismo equipo, scroll completo).** 1920×910: 28–50 → ≈73 FPS, fotogramas > 50 ms ≈ 60–100 → ≈25. 1366×768: ≈87 FPS, 3 fotogramas > 50 ms.

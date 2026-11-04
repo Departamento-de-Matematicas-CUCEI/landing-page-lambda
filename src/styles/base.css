@@ -25,6 +25,7 @@
   --header-h: 76px;
   --header-compact: 60px;
   --edge: clamp(32px, 6svh, 72px);
+  --blend: clamp(56px, 11svh, 110px);
   --section-pad: clamp(96px, 12vw, 192px);
 
   /* Large sizes follow the smaller of width and height (svh), so wide-but-short screens do not overflow. */
@@ -214,25 +215,37 @@ main:focus { outline: none; box-shadow: none; }
   left: 0;
   right: 0;
   z-index: 1;
-  height: var(--edge);
+  height: var(--blend);
   pointer-events: none;
 }
-.screen::before { top: 0; background: linear-gradient(var(--edge-top, transparent), transparent); }
-.screen::after { bottom: 0; background: linear-gradient(transparent, var(--edge-bottom, transparent)); }
+.screen::before {
+  top: 0;
+  background: linear-gradient(var(--edge-top, transparent) 0%, color-mix(in srgb, var(--edge-top, transparent) 62%, transparent) 28%, color-mix(in srgb, var(--edge-top, transparent) 24%, transparent) 62%, transparent 100%);
+}
+.screen::after {
+  bottom: 0;
+  background: linear-gradient(transparent 0%, color-mix(in srgb, var(--edge-bottom, transparent) 24%, transparent) 38%, color-mix(in srgb, var(--edge-bottom, transparent) 62%, transparent) 72%, var(--edge-bottom, transparent) 100%);
+}
 .screen > .shell { position: relative; z-index: 2; width: 100%; }
 
-[data-prev="950"] { --edge-top: color-mix(in srgb, var(--color-navy-950) 50%, var(--bg)); }
-[data-prev="900"] { --edge-top: color-mix(in srgb, var(--color-navy-900) 50%, var(--bg)); }
-[data-prev="800"] { --edge-top: color-mix(in srgb, var(--color-navy-800) 50%, var(--bg)); }
-[data-prev="300"] { --edge-top: color-mix(in srgb, var(--color-navy-300) 50%, var(--bg)); }
-[data-prev="200"] { --edge-top: color-mix(in srgb, var(--color-navy-200) 50%, var(--bg)); }
-[data-prev="100"] { --edge-top: color-mix(in srgb, var(--color-navy-100) 50%, var(--bg)); }
-[data-next="950"] { --edge-bottom: color-mix(in srgb, var(--color-navy-950) 50%, var(--bg)); }
-[data-next="900"] { --edge-bottom: color-mix(in srgb, var(--color-navy-900) 50%, var(--bg)); }
-[data-next="800"] { --edge-bottom: color-mix(in srgb, var(--color-navy-800) 50%, var(--bg)); }
-[data-next="300"] { --edge-bottom: color-mix(in srgb, var(--color-navy-300) 50%, var(--bg)); }
-[data-next="200"] { --edge-bottom: color-mix(in srgb, var(--color-navy-200) 50%, var(--bg)); }
-[data-next="100"] { --edge-bottom: color-mix(in srgb, var(--color-navy-100) 50%, var(--bg)); }
+/* Neighbour colour for the blend at the top/bottom of a screen (data-prev / data-next = neighbour's data-bg).
+   Both sides of a boundary blend to the same 50/50 midpoint, so the colour change is a continuous gradient. */
+[data-prev="950"] { --prev-bg: var(--color-navy-950); }
+[data-prev="900"] { --prev-bg: var(--color-navy-900); }
+[data-prev="800"] { --prev-bg: var(--color-navy-800); }
+[data-prev="700"] { --prev-bg: var(--color-navy-700); }
+[data-prev="300"] { --prev-bg: var(--color-navy-300); }
+[data-prev="200"] { --prev-bg: var(--color-navy-200); }
+[data-prev="100"] { --prev-bg: var(--color-navy-100); }
+[data-next="950"] { --next-bg: var(--color-navy-950); }
+[data-next="900"] { --next-bg: var(--color-navy-900); }
+[data-next="800"] { --next-bg: var(--color-navy-800); }
+[data-next="700"] { --next-bg: var(--color-navy-700); }
+[data-next="300"] { --next-bg: var(--color-navy-300); }
+[data-next="200"] { --next-bg: var(--color-navy-200); }
+[data-next="100"] { --next-bg: var(--color-navy-100); }
+[data-prev] { --edge-top: color-mix(in srgb, var(--prev-bg) 50%, var(--bg)); }
+[data-next] { --edge-bottom: color-mix(in srgb, var(--next-bg) 50%, var(--bg)); }
 
 /* Groups (research, team): one sticky wallpaper behind several transparent screens. */
 .screen-group { position: relative; scroll-margin-top: 0; }
@@ -250,12 +263,10 @@ main:focus { outline: none; box-shadow: none; }
 .screen-group__bg .ambient { position: absolute; inset: 0; }
 .screen-group > .screen { background-color: transparent; background-image: none; }
 
-/* Desktop: every screen is exactly one viewport, so mandatory snapping is safe (useSnapWhenFits verifies it). */
+/* Desktop: every screen is exactly one viewport. No scroll snapping on desktop: mandatory and proximity snapping pulled
+   wheel scrolling back to the previous screen (see REDESIGN_NOTES.md, ronda 7b). Small screens keep proximity snapping. */
 @media (min-width: 1024px) and (min-height: 560px) {
   .screen, .hero { height: 100svh; min-height: 0; }
-  html.snap { scroll-snap-type: y mandatory; }
-  html.snap .screen, html.snap .hero { scroll-snap-align: start; scroll-snap-stop: always; }
-  html.snap .footer { scroll-snap-align: end; }
 }
 @media (max-width: 1023.98px), (max-height: 559.98px) {
   html.snap { scroll-snap-type: y proximity; }
@@ -459,3 +470,6 @@ main:focus { outline: none; box-shadow: none; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Boundaries inside screen groups whose markup carries no data-next/data-prev. */
+.rx-group > .rx-screen:last-child { --next-bg: var(--color-navy-100); --edge-bottom: color-mix(in srgb, var(--next-bg) 50%, var(--bg)); }

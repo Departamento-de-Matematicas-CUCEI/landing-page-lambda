@@ -71,43 +71,22 @@ export function useBindStyle<T, E extends HTMLElement = HTMLElement>(mv: MotionV
   return ref
 }
 
-const SNAP_QUERY = "(min-width: 1024px) and (min-height: 560px)"
+const DESKTOP_QUERY = "(min-width: 1024px) and (min-height: 560px)"
 
 /**
- * Desktop uses mandatory snapping, which is only safe while every screen fits the viewport;
- * if any screen overflows, snapping is turned off. Small screens always get proximity.
+ * Proximity snapping between screens only on small screens (touch scrolling). On desktop it is off:
+ * snapping made wheel scrolling feel stuck, pulling the page back to the previous screen.
  */
-export function useSnapWhenFits() {
+export function useSnapOnSmallScreens() {
   useEffect(() => {
     const root = document.documentElement
-    const mql = window.matchMedia(SNAP_QUERY)
-    let frame = 0
-    const check = () => {
-      frame = 0
-      if (!mql.matches) {
-        root.classList.add("snap")
-        return
-      }
-      const screens = document.querySelectorAll<HTMLElement>("main .screen, main .hero")
-      const fits = [...screens].every((s) => s.offsetHeight <= window.innerHeight + 1 && s.scrollHeight <= s.clientHeight + 1)
-      root.classList.toggle("snap", fits)
-    }
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(check)
-    }
-    check()
-    const ro = new ResizeObserver(schedule)
-    document.querySelectorAll("main .screen .shell, main .hero").forEach((el) => ro.observe(el))
-    window.addEventListener("resize", schedule)
-    mql.addEventListener("change", schedule)
-    document.fonts?.ready.then(schedule)
+    const mql = window.matchMedia(DESKTOP_QUERY)
+    const apply = () => root.classList.toggle("snap", !mql.matches)
+    apply()
+    mql.addEventListener("change", apply)
     return () => {
-      cancelAnimationFrame(frame)
-      ro.disconnect()
-      window.removeEventListener("resize", schedule)
-      mql.removeEventListener("change", schedule)
+      mql.removeEventListener("change", apply)
       root.classList.remove("snap")
     }
   }, [])
 }
-

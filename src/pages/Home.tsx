@@ -7,12 +7,12 @@ import Research from "@/components/Research"
 import Team from "@/components/Team"
 import { useScreenAnimations } from "@/lib/anim"
 import { HOME_META, useDocumentMeta } from "@/lib/meta"
-import { useRevealObserver, useSnapWhenFits } from "@/lib/motion"
+import { useRevealObserver, useSnapOnSmallScreens } from "@/lib/motion"
 
-/** The landing page: one screen per block, mandatory snap on desktop. */
+/** The landing page: one screen per block (snap only on small screens). */
 export default function Home() {
   useRevealObserver()
-  useSnapWhenFits()
+  useSnapOnSmallScreens()
   useScreenAnimations()
   useDocumentMeta(HOME_META)
   return (

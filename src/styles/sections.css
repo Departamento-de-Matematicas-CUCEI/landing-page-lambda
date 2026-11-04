@@ -39,7 +39,9 @@
   transition: opacity var(--dur-3) var(--ease-in-out);
 }
 .rx-group__tone:first-child, .rx-group__tone.is-on { opacity: 1; }
-.rx-group__media { position: absolute; inset: 0; mix-blend-mode: screen; opacity: 0.24; }
+/* The screen blend over navy-800 is baked into the video (scripts/bake-videos.sh): plain opacity here, no mix-blend-mode. */
+.rx-group__media { position: absolute; inset: 0; opacity: 0.24; }
+.rx-group__media .ambient { background-color: transparent; }
 
 .rx-screen__grid { row-gap: 1.5rem; align-items: center; }
 .rx-screen__art { grid-column: 1 / -1; width: min(44vw, 170px); aspect-ratio: 1; }
