@@ -47,6 +47,25 @@ function renderImage(alt: string, src: string, title: string | undefined, key: s
   return <img key={key} src={src} alt={alt} title={title} loading="lazy" decoding="async" />
 }
 
+// "Dr. Ernesto Urenda Cázares", "Fray Antonio Alcalde": proper names are never hyphenated.
+const NAME = /(?:Dr\.|Dra\.|Lic\.|Mtro\.|Mtra\.|Fray)(?:\s+(?:(?:de|del|la|los)\s+)?[A-ZÁÉÍÓÚÑ][\p{L}]+)+/gu
+
+function plain(text: string, key: string): Inline {
+  const out: Inline = []
+  let last = 0
+  for (const m of text.matchAll(NAME)) {
+    if (m.index > last) out.push(text.slice(last, m.index))
+    out.push(
+      <span key={`${key}-n${m.index}`} className="nohyph" translate="no">
+        {m[0]}
+      </span>,
+    )
+    last = m.index + m[0].length
+  }
+  out.push(text.slice(last))
+  return out
+}
+
 function inline(text: string, keyPrefix: string): Inline {
   const out: Inline = []
   let rest = text
@@ -54,10 +73,10 @@ function inline(text: string, keyPrefix: string): Inline {
   while (rest) {
     const m = INLINE.exec(rest)
     if (!m) {
-      out.push(rest)
+      out.push(...plain(rest, `${keyPrefix}-t${n}`))
       break
     }
-    if (m.index > 0) out.push(rest.slice(0, m.index))
+    if (m.index > 0) out.push(...plain(rest.slice(0, m.index), `${keyPrefix}-p${n}`))
     const key = `${keyPrefix}-${n++}`
     if (m[1] !== undefined) out.push(<code key={key}>{m[1]}</code>)
     else if (m[3] !== undefined) out.push(renderImage(m[2], m[3], m[4], key))

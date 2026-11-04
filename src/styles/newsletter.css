@@ -51,7 +51,7 @@
   color: var(--text-meta);
   line-height: 1.5;
 }
-.nl-card__title { font-size: var(--fs-h4); font-weight: var(--fw-medium); line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+.nl-card__title { font-size: var(--fs-h4); font-weight: var(--fw-medium); line-height: 1.25; letter-spacing: -0.01em; text-wrap: pretty; }
 .nl-card__link { color: inherit; text-decoration: none; }
 /* The whole card is the link. */
 .nl-card__link::after { content: ""; position: absolute; inset: 0; }
@@ -133,7 +133,7 @@
 .nl-detail__cover { margin: 0 0 clamp(1.25rem, 3vw, 2rem); aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-field); background: var(--color-navy-300); }
 .nl-detail__cover img { width: 100%; height: 100%; object-fit: cover; }
 .nl-detail__head { display: grid; gap: 0.6rem; margin-bottom: clamp(1.25rem, 3vw, 2rem); }
-.nl-detail__title { font-size: var(--fs-display); font-weight: var(--fw-light); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; }
+.nl-detail__title { font-size: var(--fs-display); font-weight: var(--fw-light); line-height: 1.1; letter-spacing: -0.02em; text-wrap: pretty; overflow-wrap: break-word; hyphens: auto; }
 .nl-detail__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .nl-detail__tags li {
   padding: 0.15rem 0.7rem;
@@ -157,7 +157,7 @@
 
 .md { color: var(--text); font-size: var(--fs-body); line-height: 1.7; }
 .md > * + * { margin-top: 1.1em; }
-.md h2, .md h3, .md h4, .md h5, .md h6 { font-weight: var(--fw-medium); line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; margin-top: 1.8em; }
+.md h2, .md h3, .md h4, .md h5, .md h6 { font-weight: var(--fw-medium); line-height: 1.25; letter-spacing: -0.01em; text-wrap: pretty; margin-top: 1.8em; }
 .md h2 { font-size: var(--fs-h3); }
 .md h3 { font-size: var(--fs-h4); }
 .md h4, .md h5, .md h6 { font-size: 1.0625rem; }

@@ -8,7 +8,8 @@
 .split-lines { position: relative; }
 .split-lines.is-split .split__flow { color: transparent; }
 .split__lines { position: absolute; inset: 0; pointer-events: none; }
-.split__l { display: block; white-space: nowrap; }
+.split__l { display: block; white-space: nowrap; text-align: justify; text-align-last: justify; }
+.split__l:last-child { text-align-last: left; }
 .statement .split__w.is-strong { font-weight: var(--fw-medium); }
 
 /* slideFromRight — lines travel from ~30vw to their place; each next line +120 ms */

@@ -38,7 +38,7 @@ function Portrait({ person, index }: { person: Person; index: number }) {
         )}
       </div>
       <figcaption className="person__caption">
-        <span className="person__name">
+        <span className="person__name" translate="no">
           {person.degree ? `${person.degree} ` : ""}
           {person.name}
         </span>

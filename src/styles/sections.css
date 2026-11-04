@@ -25,8 +25,8 @@
 }
 
 @media (min-width: 1024px) {
-  .about__lead { grid-column: 1 / span 7; }
-  .about__body { grid-column: 9 / span 4; }
+  .about__lead { grid-column: 1 / span 8; }
+  .about__body { grid-column: 10 / span 3; }
 }
 
 /* ---------- Investigación: one screen per line over a sticky wallpaper ---------- */
@@ -54,14 +54,14 @@
   line-height: 1.1;
   letter-spacing: -0.02em;
   max-width: 14em;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 .rx-screen__desc { margin-top: clamp(1rem, 2.5svh, 1.75rem); font-size: var(--fs-lead); line-height: 1.6; color: var(--text); }
 .rx-screen__note { margin-top: clamp(1.25rem, 3svh, 2rem); max-width: 52ch; font-size: 0.875rem; color: var(--text); }
 
 @media (min-width: 1024px) {
   .rx-screen__art { grid-column: 1 / span 5; width: min(36vw, 58svh); justify-self: center; }
-  .rx-screen__text { grid-column: 7 / span 6; }
+  .rx-screen__text { grid-column: 6 / span 7; }
 }
 
 /* Illustrations */
