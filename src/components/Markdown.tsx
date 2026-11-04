@@ -11,7 +11,7 @@ import { isExternal, isSafeHref, isSafeSrc } from "@/lib/url"
  * Un destino no permitido se muestra como texto plano. Los enlaces externos llevan
  * rel="noopener noreferrer".
  *
- * Los "#" del cuerpo bajan un nivel (# → h2) porque el título de la entrega ya es el h1.
+ * El título más alto del cuerpo se emite como h2 (el título de la entrega es el h1) y los demás bajan con él, sin saltar niveles.
  */
 
 type Inline = ReactNode[]
@@ -78,7 +78,7 @@ const IMAGE_ONLY = /^!\[([^\]]*)\]\(\s*([^)\s]+)(?:\s+"([^"]*)")?\s*\)$/
 
 const startsBlock = (line: string) => HEADING.test(line) || BULLET.test(line) || ORDERED.test(line) || RULE.test(line) || QUOTE.test(line)
 
-function blocks(source: string, keyPrefix: string): ReactNode[] {
+function blocks(source: string, keyPrefix: string, base = 1): ReactNode[] {
   const lines = source.replace(/\r\n?/g, "\n").split("\n")
   const out: ReactNode[] = []
   let i = 0
@@ -92,7 +92,7 @@ function blocks(source: string, keyPrefix: string): ReactNode[] {
     }
     const heading = HEADING.exec(line)
     if (heading) {
-      const level = Math.min(heading[1].length + 1, 6)
+      const level = Math.min(heading[1].length - base + 2, 6)
       const Tag = `h${level}` as "h2"
       out.push(<Tag key={key}>{inline(heading[2], key)}</Tag>)
       i++
@@ -109,7 +109,7 @@ function blocks(source: string, keyPrefix: string): ReactNode[] {
         quoted.push(QUOTE.exec(lines[i])![1])
         i++
       }
-      out.push(<blockquote key={key}>{blocks(quoted.join("\n"), key)}</blockquote>)
+      out.push(<blockquote key={key}>{blocks(quoted.join("\n"), key, base)}</blockquote>)
       continue
     }
     const list = BULLET.test(line) ? BULLET : ORDERED.test(line) ? ORDERED : null
@@ -149,5 +149,15 @@ function blocks(source: string, keyPrefix: string): ReactNode[] {
 }
 
 export default function Markdown({ source, className = "" }: { source: string; className?: string }) {
-  return <div className={`md ${className}`.trim()}>{blocks(source, "b")}</div>
+  return <div className={`md ${className}`.trim()}>{blocks(source, "b", minHeading(source))}</div>
+}
+
+/** Shallowest heading level used in the source, so the body starts at h2 whatever the author wrote. */
+function minHeading(source: string): number {
+  let min = 6
+  for (const line of source.split(/\r?\n/)) {
+    const m = HEADING.exec(line)
+    if (m) min = Math.min(min, m[1].length)
+  }
+  return min
 }

@@ -116,7 +116,7 @@ for (const [label, sizes] of MATRIX) {
       for (const p of r.problems) console.log(`         · ${p}`)
     }
     // Confirmed portraits must actually load (lazy images: bring the team screen into view first).
-    await page.evaluate(() => document.getElementById("equipo-integrantes")?.scrollIntoView())
+    await page.evaluate(() => document.getElementById("miembros-1")?.scrollIntoView())
     await page.waitForTimeout(1000)
     const brokenImgs = await page.evaluate(() => [...document.querySelectorAll(".person img")].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.alt))
     if (brokenImgs.length) {

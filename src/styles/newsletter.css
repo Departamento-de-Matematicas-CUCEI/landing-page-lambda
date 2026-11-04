@@ -8,7 +8,7 @@
   border-color: var(--line-strong);
   cursor: not-allowed;
 }
-.btn--disabled { white-space: nowrap; }
+.btn--disabled { flex-wrap: wrap; row-gap: 0.4rem; max-width: 100%; }
 .btn--disabled:active { transform: none; }
 .btn__soon {
   padding: 0.15rem 0.6rem;
