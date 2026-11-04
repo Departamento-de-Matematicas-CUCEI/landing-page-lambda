@@ -11,9 +11,10 @@
  * Responses are always JSON: { ok: boolean, error?: string }.
  */
 
-// Must match CONTACT_REASONS labels in src/data/content.ts.
+// Must match CONTACT_REASONS labels in src/data/content.ts. The chosen reason is part of the email subject.
 var REASONS = [
   'Planteo un caso o problema clínico',
+  'Solicito una base de datos específica',
   'Solicito un artículo o información sobre el laboratorio',
   'Otro',
 ];

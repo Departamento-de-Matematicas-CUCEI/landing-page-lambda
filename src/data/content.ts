@@ -43,6 +43,7 @@ export const RESEARCH_LINES: { title: string; description: string; art: ArtKind 
 
 export const CONTACT_REASONS = [
   { key: "caso", label: "Planteo un caso o problema clínico" },
+  { key: "datos", label: "Solicito una base de datos específica" },
   { key: "articulo", label: "Solicito un artículo o información sobre el laboratorio" },
   { key: "otro", label: "Otro" },
 ] as const

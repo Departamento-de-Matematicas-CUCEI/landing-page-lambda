@@ -14,6 +14,8 @@ import {
 } from "@/lib/contact"
 
 const reasonLabel = (key: string | null) => CONTACT_REASONS.find((r) => r.key === key)?.label
+const DATASET_LABEL = reasonLabel("datos")
+const DATASET_HINT = "Describe qué datos necesitas, para qué proyecto y tu institución."
 
 type Status = "idle" | "invalid" | "sending" | "success" | "error" | "unconfigured"
 
@@ -26,6 +28,7 @@ function Field({
   required,
   error,
   hint,
+  extraHint,
   index,
   children,
 }: {
@@ -35,6 +38,8 @@ function Field({
   required: boolean
   error?: string
   hint?: string
+  /** Context-dependent help, shown even when there is an error. */
+  extraHint?: { id: string; text: string }
   children: React.ReactNode
 }) {
   return (
@@ -47,6 +52,11 @@ function Field({
       {hint && !error && (
         <p id={`${id}-hint`} className="field__hint">
           {hint}
+        </p>
+      )}
+      {extraHint && (
+        <p id={extraHint.id} className="field__hint field__hint--reason">
+          {extraHint.text}
         </p>
       )}
       {error && (
@@ -92,6 +102,7 @@ function ContactForm() {
     if (errors[key]) setErrors((er) => ({ ...er, [key]: undefined }))
   }
 
+  const wantsDataset = fields.reason === DATASET_LABEL
   const describedBy = (id: keyof ContactFields, hint = false) =>
     errors[id] ? `${id}-error` : hint ? `${id}-hint` : undefined
 
@@ -189,9 +200,9 @@ function ContactForm() {
           </Field>
         </div>
         <div className="contact-form__wide">
-          <Field index={5} id="message" label="Mensaje" required error={errors.message} hint="Mínimo 20 caracteres, sin datos que identifiquen a pacientes.">
+          <Field index={5} id="message" label="Mensaje" required error={errors.message} hint="Mínimo 20 caracteres, sin datos que identifiquen a pacientes." extraHint={wantsDataset ? { id: "message-reason-hint", text: DATASET_HINT } : undefined}>
             <textarea id="message" name="message" rows={4} maxLength={LIMITS.message} required aria-required="true"
-              aria-invalid={errors.message ? true : undefined} aria-describedby={describedBy("message", true)} value={fields.message} onChange={update("message")} />
+              aria-invalid={errors.message ? true : undefined} aria-describedby={[describedBy("message", true), wantsDataset ? "message-reason-hint" : undefined].filter(Boolean).join(" ") || undefined} value={fields.message} onChange={update("message")} />
           </Field>
         </div>
         <div className="hp" aria-hidden="true">

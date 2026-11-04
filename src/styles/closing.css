@@ -191,5 +191,6 @@
   .contact-form__foot { margin-top: 0.6rem; }
   .field__label { font-size: 0.875rem; }
   .field textarea { min-height: 3rem; }
-  .field__hint { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .field__hint:not(.field__hint--reason) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+.field__hint--reason { color: var(--text); }
