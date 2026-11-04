@@ -1,20 +1,24 @@
-import About from "./components/About"
-import AmbientVideo from "./components/AmbientVideo"
-import Contact from "./components/Contact"
+import { useEffect } from "react"
+import { Route, Routes, useLocation, useNavigationType } from "react-router"
 import Footer from "./components/Footer"
 import GradientDefs from "./components/GradientDefs"
 import Header from "./components/Header"
-import Hero from "./components/Hero"
-import Publications from "./components/Publications"
-import Research from "./components/Research"
-import Team from "./components/Team"
-import { useScreenAnimations } from "./lib/anim"
-import { useRevealObserver, useSnapWhenFits } from "./lib/motion"
+import Home from "./pages/Home"
+import NewsletterDetail from "./pages/NewsletterDetail"
+import NewsletterList from "./pages/NewsletterList"
+import NotFound from "./pages/NotFound"
+
+/** After an in-app navigation to a new page, start at the top (back/forward keep the browser's behaviour). */
+function ScrollToTop() {
+  const { pathname, hash } = useLocation()
+  const type = useNavigationType()
+  useEffect(() => {
+    if (type !== "POP" && !hash) window.scrollTo(0, 0)
+  }, [pathname, hash, type])
+  return null
+}
 
 export default function App() {
-  useRevealObserver()
-  useSnapWhenFits()
-  useScreenAnimations()
   return (
     <>
       <GradientDefs />
@@ -22,14 +26,13 @@ export default function App() {
         Saltar al contenido
       </a>
       <Header />
-      <main id="contenido" tabIndex={-1}>
-        <Hero />
-        <About />
-        <Research media={<AmbientVideo name="investigacion-red" />} />
-        <Team media={<AmbientVideo name="equipo-filamentos" />} />
-        <Publications media={<AmbientVideo name="publicaciones-red" />} />
-        <Contact media={<AmbientVideo name="contacto-particulas" />} />
-      </main>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/newsletter" element={<NewsletterList />} />
+        <Route path="/newsletter/:slug" element={<NewsletterDetail />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
       <Footer />
     </>
   )

@@ -2,7 +2,7 @@ export const NAV = [
   { label: "Laboratorio", href: "#laboratorio" },
   { label: "Investigación", href: "#linea-1" },
   { label: "Equipo", href: "#equipo-integrantes" },
-  { label: "Publicaciones", href: "#publicaciones" },
+  { label: "Newsletter", href: "#newsletter" },
   { label: "Contacto", href: "#contacto" },
 ] as const
 
@@ -10,7 +10,7 @@ export type ArtKind = "mesh" | "phase" | "boundary" | "grid" | "signal"
 
 export const RESEARCH_LINES: { title: string; description: string; art: ArtKind }[] = [
   {
-    title: "Modelación Matemática y Matemáticas Aplicadas",
+    title: "Modelación Matemática",
     description:
       "Desarrollo y análisis de modelos matemáticos para describir, comprender y predecir fenómenos naturales, biológicos, físicos, sociales y tecnológicos.",
     art: "mesh",

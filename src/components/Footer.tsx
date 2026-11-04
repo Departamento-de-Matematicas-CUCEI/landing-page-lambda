@@ -1,6 +1,8 @@
 import { NAV } from "@/data/content"
+import { useSectionHref } from "@/lib/nav"
 
 export default function Footer() {
+  const sectionHref = useSectionHref()
   return (
     <footer className="tone-block footer" data-tone="dark" data-bg="950">
       <div className="shell">
@@ -20,7 +22,7 @@ export default function Footer() {
             <ul>
               {NAV.map(({ label, href }) => (
                 <li key={href}>
-                  <a href={href}>{label}</a>
+                  <a href={sectionHref(href)}>{label}</a>
                 </li>
               ))}
             </ul>

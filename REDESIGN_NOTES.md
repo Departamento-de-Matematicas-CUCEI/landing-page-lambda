@@ -61,7 +61,7 @@ El acento `#4191D9` da 3.08:1 sobre 100 y falla sobre 200/300, así que en tonos
 - **Movimiento sin el bundle de componentes de motion**: se usan solo `useScroll`/`useTransform` y los valores se escriben directamente en `style` (`useBindStyle`). JS: 117 KB → 83 KB gzip.
 - **Logo UdeG | CUCEI**: el PNG original (5500 px, 370 KB) se conserva; el sitio usa una copia reescalada `udg-cucei-lockup-960.png` (82 KB), sin otro cambio.
 - **Favicon / Open Graph**: `favicon-32.png`, `apple-touch-icon.png` y `og-image.png` se generaron a partir del PNG oficial (sin redibujar). `public/favicon.svg` (icono genérico de Figma) ya no se referencia.
-- **Imagen atmosférica** (`microscopic-blue.jpg`) y la dependencia `react-router` no se usan; se dejan sin borrar.
+- **Imagen atmosférica** (`microscopic-blue.jpg`) no se usa; se deja sin borrar. `react-router` ya se usa desde la ronda 7 (no se elimina).
 
 ## Verificación (fase 7)
 
@@ -120,7 +120,7 @@ El acento `#4191D9` da 3.08:1 sobre 100 y falla sobre 200/300, así que en tonos
 - **Endpoint del formulario**: falta desplegar `apps-script/Code.gs`, definir `CONTACT_TO` en Script Properties y poner la URL en `VITE_CONTACT_ENDPOINT`.
 - **Open Graph**: `og:image` es relativa (`/og-image.png`) porque no hay dominio definido; algunas redes requieren URL absoluta. Actualizar `.figma/make/site.json` cuando exista el dominio.
 - **Videos**: confirmar origen y licencia (probablemente Pixabay). Si cambian los originales, regenerar `public/videos/` con ffmpeg.
-- **Publicaciones**: `src/data/publications.ts` está vacío; agregar solo trabajos publicados y verificables.
+- **Publicaciones**: la sección pasó a Newsletter en la ronda 7 y `publications.ts` se eliminó.
 - **Indexación**: `.figma/make/site.json` tiene `robots.index: false` (el sitio emite `noindex`). Se deja así; cambiarlo cuando se publique oficialmente.
 
 ## Ronda 6 — dimensionado consciente del alto
@@ -137,3 +137,33 @@ El acento `#4191D9` da 3.08:1 sobre 100 y falla sobre 200/300, así que en tonos
 - Original intacto: `public/images/people/ernesto-urenda.jpg` (1200×1600). `scripts/make-portrait.py` deriva `ernesto-urenda-{160,240,320,480,640}.{avif,webp,jpg}` (1x/2x de la tarjeta, ≤ 310 px): recorte 5:8 conservando toda la altura y recortando 100 px por lado (sin retoque ni cambio de fondo). Para otra persona: `python3 scripts/make-portrait.py public/images/people/<slug>.jpg`, y en `people.ts` `photoConfirmed: true` + `photo: { src: "/images/people/<slug>" }`.
 - `Team.tsx` sirve `<picture>` (AVIF → WebP → JPG) con `srcset`/`sizes` y dimensiones reservadas; si la imagen no carga, vuelve a las iniciales. `check-one-view.mjs` falla si un retrato confirmado no carga.
 - La foto tiene fondo blanco; en escala de grises resalta algo más que las tarjetas de iniciales. Es la apariencia de la fotografía oficial y no se modificó.
+
+## Ronda 7
+
+### Ilustraciones de investigación
+- `src/components/research/geometry.ts` normaliza cada dibujo (`normalize()`): calcula su caja y reescala las **coordenadas** (no el trazo) para ocupar el 86 % del marco de 400×400, centrado. Mismo contenedor, mismo `viewBox` y mismos grosores en las cinco. La malla y el plano de fase se hicieron menos achatados y la señal se estiró en vertical.
+
+### Texto justificado
+- `base.css`: `text-align: justify`, `text-justify: inter-word`, `hyphens: auto` (`<html lang="es-MX">`) y `hyphenate-limit-chars: 5 2 2` para los párrafos de cuerpo (`.prose`, `.lead`, avisos del formulario, pie de página, resumen/cuerpo del Newsletter). No se justifican títulos, botones, navegación, etiquetas, nombres ni campos. Con `hyphenate-limit-chars: 6 3 3` aparecían huecos grandes a 320 px; con `5 2 2` desaparecen.
+
+### Newsletter (contenido en Markdown)
+- **Rutas** (`react-router`): `/` (landing), `/newsletter`, `/newsletter/:slug`, y `*` → "Página no encontrada". `#publicaciones` redirige a `#newsletter` (`Newsletter.tsx`).
+- **Contenido**: un archivo por entrega en `src/content/newsletter/`; el nombre es la URL (`2026-11-modelo-sepsis.md` → `/newsletter/2026-11-modelo-sepsis`; solo minúsculas, números y guiones).
+- **Capa de acceso** `src/lib/newsletter.ts`: único módulo que importa los `.md` (`import.meta.glob`). Expone `getEntregas()` y `getEntrega(slug)` (asíncronas). Los componentes no conocen los archivos; para pasar a un CMS o API solo se cambia ese archivo. `src/lib/useNewsletter.ts` precarga los datos antes de renderizar (servidor e hidratación) para que no haya diferencias.
+- **Frontmatter** (`src/lib/frontmatter.ts`, lector propio sin librerías). Obligatorios: `titulo`, `fecha` (YYYY-MM-DD real), `resumen`, `imagen`, `alt`. Opcionales: `imagenes` (lista de `{ src, alt }`), `enlaces` (lista de `{ texto, url }`) y `etiquetas`. Una entrega con un campo obligatorio faltante o mal formado **no se publica**: se reporta en la consola (`[newsletter] «archivo» NO se publica…`) y el build imprime el error en rojo al final (`scripts/prerender.mjs`), sin interrumpir el resto del sitio.
+- **Markdown** (`src/components/Markdown.tsx`): títulos (`#` baja a `h2`; el título de la entrega es el `h1`), párrafos, listas, citas, imágenes, negritas, cursivas, código en línea y enlaces. Se genera como elementos React (nunca HTML crudo). Solo enlaces `http(s)`, `mailto` y rutas internas; los externos abren en pestaña nueva con `rel="noopener noreferrer"`.
+- **Configuración**: `src/config.ts` → `DATASETS_URL`. Vacío: el botón "Bases de datos generales" aparece deshabilitado ("Próximamente"). Debajo, "Solicítala" lleva a `#contacto` con el motivo "Solicito una base de datos específica".
+
+### Prerender y hosting
+- `pnpm build` genera `dist/index.html`, `dist/newsletter/index.html` y `dist/newsletter/<slug>/index.html` (uno por entrega), cada uno con su `<title>`, meta description y `og:image` (la portada). Los enlaces directos funcionan en cualquier hosting estático sin reglas de reescritura; el contenido se ve sin JavaScript.
+- Cada HTML lleva `data-path` en `#root`; el cliente solo hidrata si coincide con la ruta abierta (si un hosting sirve el HTML de otra página, renderiza desde cero en vez de fallar).
+- `og:image` es relativa; si se define `SITE_URL` al hacer el build (p. ej. `SITE_URL=https://dominio.mx pnpm build`) se vuelve absoluta.
+- **Regla de reescritura de respaldo (solo si el hosting la necesita):** si una URL de entrega que no se prerenderizó (por ejemplo una entrega publicada después del último build) debe cargar la aplicación, el hosting debe responder con `/index.html` y estado 200 a cualquier ruta que no sea un archivo. Si abre `/newsletter` sin barra final y el hosting no resuelve `newsletter/index.html`, activar "URLs limpias" / "trailing slash" o redirigir `/newsletter` → `/newsletter/`. No se configura para ningún proveedor.
+
+### Cómo publicar en el Newsletter
+1. **Crear el `.md`** en `src/content/newsletter/` con el nombre que será la URL (`2026-11-titulo-corto.md`). Copia `docs/newsletter-ejemplo/2026-11-entrega-de-ejemplo.md` como plantilla: frontmatter entre `---` con `titulo`, `fecha`, `resumen`, `imagen` y `alt` (y, si hace falta, `imagenes`, `enlaces`, `etiquetas`) y, debajo, el cuerpo en Markdown.
+2. **Subir las imágenes** a `public/newsletter/` en WebP: portada 16:9 (p. ej. 1280×720) y galería 4:3 (p. ej. 1024×768). En el frontmatter se escriben como ruta (`/newsletter/portada.webp`) o URL completa, por si más adelante se mueven a otro servicio.
+3. **Hacer build**: `pnpm build`. Revisa que no aparezca el bloque rojo "entregas NO se publicaron"; si aparece, corrige el archivo indicado.
+4. **Publicar** el contenido de `dist/` en el hosting. Para previsualizar antes: `pnpm preview`.
+
+Ejemplo completo con imágenes de muestra: `docs/newsletter-ejemplo/` (fuera de `src/`, no se publica).

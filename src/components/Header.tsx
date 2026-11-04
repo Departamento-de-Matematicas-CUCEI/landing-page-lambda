@@ -1,10 +1,13 @@
 import { type KeyboardEvent, useEffect, useRef, useState } from "react"
 import { NAV } from "@/data/content"
+import { useLocation } from "react-router"
+import { isHomePath, useSectionHref } from "@/lib/nav"
 
 type ToneState = { tone: string; bg: string }
 
-function useHeaderTone(headerH: number) {
-  const [state, setState] = useState<ToneState>({ tone: "dark", bg: "950" })
+function useHeaderTone(headerH: number, pathname: string) {
+  // Pages other than the landing are light; this also keeps the prerendered header legible without JS.
+  const [state, setState] = useState<ToneState>(isHomePath(pathname) ? { tone: "dark", bg: "950" } : { tone: "light", bg: "100" })
   useEffect(() => {
     let io: IntersectionObserver | null = null
     const setup = () => {
@@ -28,13 +31,15 @@ function useHeaderTone(headerH: number) {
       window.removeEventListener("resize", setup)
       io?.disconnect()
     }
-  }, [headerH])
+  }, [headerH, pathname])
   return state
 }
 
-function useActiveSection() {
+function useActiveSection(pathname: string) {
   const [active, setActive] = useState<string | null>(null)
+  const home = isHomePath(pathname)
   useEffect(() => {
+    if (!home) return
     let frame = 0
     const update = () => {
       frame = 0
@@ -57,7 +62,8 @@ function useActiveSection() {
       window.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", onScroll)
     }
-  }, [])
+  }, [home])
+  if (!home) return pathname.startsWith("/newsletter") ? "#newsletter" : null
   return active
 }
 
@@ -66,8 +72,14 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
-  const { tone, bg } = useHeaderTone(64)
-  const active = useActiveSection()
+  const { pathname } = useLocation()
+  const sectionHref = useSectionHref()
+  const { tone, bg } = useHeaderTone(64, pathname)
+  const active = useActiveSection(pathname)
+  const currentKind = isHomePath(pathname) ? "location" : "page"
+
+  // A client-side navigation (e.g. from a newsletter card) closes the mobile menu.
+  useEffect(() => setOpen(false), [pathname])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -123,7 +135,7 @@ export default function Header() {
       onKeyDown={onKeyDown}
     >
       <div className="shell site-header__bar">
-        <a className="brand" href="#inicio" aria-label="LAMBDA, ir al inicio" onClick={() => closeMenu(false)}>
+        <a className="brand" href={sectionHref("#inicio")} aria-label="LAMBDA, ir al inicio" onClick={() => closeMenu(false)}>
           <img className="brand__symbol" src="/images/branding/lambda-symbol.png" alt="" width={40} height={40} />
           <img className="brand__wm brand__wm--dark" src="/images/branding/lambda-wordmark.png" alt="" width={753} height={96} />
           <img className="brand__wm brand__wm--light" src="/images/branding/lambda-wordmark-light.png" alt="" width={753} height={96} />
@@ -133,7 +145,7 @@ export default function Header() {
           <ul>
             {NAV.map(({ label, href }) => (
               <li key={href}>
-                <a href={href} aria-current={active === href ? "location" : undefined}>
+                <a href={sectionHref(href)} aria-current={active === href ? currentKind : undefined}>
                   {label}
                 </a>
               </li>
@@ -162,7 +174,7 @@ export default function Header() {
           <ol>
             {NAV.map(({ label, href }) => (
               <li key={href}>
-                <a href={href} onClick={() => closeMenu(false)} aria-current={active === href ? "location" : undefined}>
+                <a href={sectionHref(href)} onClick={() => closeMenu(false)} aria-current={active === href ? currentKind : undefined}>
                   <span className="menu-panel__link">{label}</span>
                 </a>
               </li>
