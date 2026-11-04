@@ -86,12 +86,20 @@
   opacity: 0.85;
 }
 
+/* Very narrow phones: one column. */
+@media (max-width: 359.98px) {
+  .team-screen { --card-w: min(64vw, 260px); }
+  .team__grid { grid-template-columns: var(--card-w); }
+}
+
+/* Tablet: three columns. */
 @media (min-width: 768px) {
-  .team-screen { --card-w: min(260px, 38vw); }
+  .team-screen { --card-w: min(220px, 28vw); }
+  .team__grid { grid-template-columns: repeat(3, var(--card-w)); }
 }
 
 @media (min-width: 1024px) {
-  /* Four columns; card width is bounded by the viewport height so each screen fits in 1366×768. */
-  .team-screen { --card-w: min(310px, 21vw, calc((100svh - 390px) * 0.625)); }
-  .team__grid { grid-template-columns: repeat(4, var(--card-w)); }
+  /* Five columns; card width is bounded by the viewport height so each screen fits in 1366×768. */
+  .team-screen { --card-w: min(240px, 17vw, calc((100svh - 390px) * 0.625)); }
+  .team__grid { grid-template-columns: repeat(5, var(--card-w)); }
 }

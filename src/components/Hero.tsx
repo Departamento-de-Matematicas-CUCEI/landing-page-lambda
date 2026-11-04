@@ -34,7 +34,7 @@ export default function Hero() {
 
         <div className="hero__copy">
           <p className="label hero__eyebrow" data-reveal="block" style={{ "--delay": "1350ms" } as CSSProperties}>
-            Laboratorio de Matemática Aplicada, Biomedicina, Dinámica y Analítica · CUCEI
+            Laboratory for Applied Mathematics, Biomedicine, Dynamics and Analytics · LAMBDA
           </p>
           <MaskLines
             as="h1"
@@ -44,15 +44,15 @@ export default function Hero() {
             segments={["Transformamos datos clínicos y biológicos en", { em: "conocimiento accionable." }]}
           />
           <p className="lead hero__lead" data-reveal="block" style={{ "--delay": "1950ms" } as CSSProperties}>
-            Matemáticas aplicadas, biocomputación y modelado numérico en la intersección de las ciencias exactas y las
+            Matemáticas aplicadas, biocomputación y analítica en la intersección de las ciencias exactas y las
             ciencias de la salud.
           </p>
           <div className="hero__actions" data-reveal="block" style={{ "--delay": "2150ms" } as CSSProperties}>
             <a className="btn" href="#investigacion">
               Conoce nuestra investigación <span className="btn__arrow" aria-hidden="true">→</span>
             </a>
-            <a className="link-u" href="#equipo">
-              Nuestro equipo
+            <a className="link-u" href="#miembros-1">
+              Nuestros miembros
             </a>
           </div>
         </div>

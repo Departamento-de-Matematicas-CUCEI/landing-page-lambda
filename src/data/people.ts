@@ -1,10 +1,10 @@
-export type PersonGroup = "adscritos" | "interno" | "externos"
-
 export type Person = {
   name: string
-  degree: "Dr." | "Dra." | "Lic."
-  role: string
-  group: PersonGroup
+  /** Optional while pending (new members); when missing, only the name is shown. */
+  degree?: "Dr." | "Dra." | "Lic."
+  role?: string
+  /** Display position: 1 = first card of the first screen. */
+  order: number
   /** Full affiliation as in the proposal; shown in full to assistive tech and on hover. */
   affiliation?: string
   /** Abbreviated affiliation for the card (max two lines), same meaning. */
@@ -15,65 +15,77 @@ export type Person = {
   photo?: { src: string; position?: string }
   alt: string
   initials: string
-  /** Open items before publishing (missing photo, identity to confirm…). */
+  /** Open items before publishing (missing photo, degree/role/affiliation to confirm…). Never shown on the page. */
   pending?: string
 }
 
-/** Rows shown in the team view: adscribed members, then internal and external collaborators. */
-export const TEAM_ROWS: { label: string; groups: PersonGroup[] }[] = [
-  { label: "Integrantes adscritos", groups: ["adscritos"] },
-  { label: "Colaboradores", groups: ["interno", "externos"] },
-]
-
 const PHOTO_IDENTITY = "Retrato anterior sin identidad confirmada: no se usa (ver REDESIGN_NOTES.md)."
 const NO_PHOTO = "Falta retrato."
+const NEW_MEMBER = "PENDIENTE: grado académico, rol y afiliación. Falta retrato."
 
-export const PEOPLE: Person[] = [
+/** Members in display order. Ten people: two screens of five. */
+const MEMBERS: Person[] = [
   {
+    order: 1,
     degree: "Dr.",
     name: "Ernesto Urenda Cázares",
     role: "Jefe del Laboratorio · Profesor e Investigador",
-    group: "adscritos",
     alt: "Retrato del Dr. Ernesto Urenda Cázares",
     initials: "EU",
     photoConfirmed: true,
     photo: { src: "/images/people/ernesto-urenda", position: "50% 0%" },
   },
   {
+    order: 2,
+    name: "Israel Alonso Alvarado López",
+    alt: "",
+    initials: "IA",
+    photoConfirmed: false,
+    pending: NEW_MEMBER,
+  },
+  {
+    order: 3,
+    name: "Felipe de Jesús Carmona Moreno",
+    alt: "",
+    initials: "FC",
+    photoConfirmed: false,
+    pending: NEW_MEMBER,
+  },
+  {
+    order: 4,
     degree: "Dra.",
     name: "Emilia Fregoso Becerra",
     role: "Profesora e Investigadora",
-    group: "adscritos",
     alt: "Retrato de la Dra. Emilia Fregoso Becerra",
     initials: "EF",
     photoConfirmed: false,
     pending: PHOTO_IDENTITY,
   },
   {
+    order: 5,
     degree: "Dra.",
     name: "Miriam Bocardo Gaspar",
     role: "Profesora e Investigadora",
-    group: "adscritos",
     alt: "",
     initials: "MB",
     photoConfirmed: false,
     pending: NO_PHOTO,
   },
   {
+    order: 6,
     degree: "Lic.",
     name: "Ricardo Águila Gómez",
     role: "Profesor de Asignatura",
-    group: "adscritos",
     alt: "Retrato del Lic. Ricardo Águila Gómez",
     initials: "RÁ",
     photoConfirmed: false,
     pending: PHOTO_IDENTITY,
   },
   {
+    order: 7,
     degree: "Dr.",
     name: "Marco Pérez Cisneros",
     role: "Colaborador interno",
-    group: "interno",
     affiliation: "Departamento de Electrofotónica, Centro Universitario de Ciencias Exactas e Ingenierías (CUCEI), Universidad de Guadalajara",
     affiliationShort: "Departamento de Electrofotónica, CUCEI",
     alt: "",
@@ -82,10 +94,10 @@ export const PEOPLE: Person[] = [
     pending: NO_PHOTO,
   },
   {
+    order: 8,
     degree: "Dr.",
     name: "José de Jesús Barba Franco",
     role: "Colaborador externo",
-    group: "externos",
     affiliation:
       "Departamento de Ciencias Básicas, Tecnológico Nacional de México, Instituto Tecnológico José Mario Molina Pasquel y Henríquez, Arandas, Jalisco",
     affiliationShort: "Ciencias Básicas · TecNM, IT José Mario Molina Pasquel y Henríquez",
@@ -95,10 +107,10 @@ export const PEOPLE: Person[] = [
     pending: NO_PHOTO,
   },
   {
+    order: 9,
     degree: "Dr.",
     name: "José Antonio Velarde Ruiz Velasco",
     role: "Comité Académico",
-    group: "externos",
     affiliation: "Servicio de Gastroenterología, Antiguo Hospital Civil de Guadalajara Fray Antonio Alcalde",
     affiliationShort: "Gastroenterología · Antiguo Hospital Civil de Guadalajara",
     alt: "",
@@ -107,10 +119,10 @@ export const PEOPLE: Person[] = [
     pending: NO_PHOTO,
   },
   {
+    order: 10,
     degree: "Dr.",
     name: "José Roberto Barrientos Ávalos",
     role: "Comité Académico",
-    group: "externos",
     affiliation:
       "Departamento de Clínicas Médicas, CUCS, Universidad de Guadalajara; Servicio de Endocrinología, Antiguo Hospital Civil de Guadalajara Fray Antonio Alcalde",
     affiliationShort: "Clínicas Médicas (CUCS) · Endocrinología (Hospital Civil)",
@@ -120,3 +132,8 @@ export const PEOPLE: Person[] = [
     pending: NO_PHOTO,
   },
 ]
+
+export const PEOPLE: Person[] = [...MEMBERS].sort((a, b) => a.order - b.order)
+
+/** People per screen (5 columns on desktop). */
+export const PER_SCREEN = 5
