@@ -12,9 +12,10 @@ export default function NewsletterCard({ entrega, level = 3, compact = false }: 
         <img src={entrega.imagen} alt={entrega.alt} width={1280} height={720} loading="lazy" decoding="async" />
       </div>
       <div className="nl-card__body">
-        <time className="nl-card__date" dateTime={entrega.fecha}>
-          {formatFecha(entrega.fecha)}
-        </time>
+        <p className="nl-card__date">
+          <time dateTime={entrega.fecha}>{formatFecha(entrega.fecha)}</time>
+          {entrega.fuente && <span className="nl-card__source"> · {entrega.fuente}</span>}
+        </p>
         <Heading className="nl-card__title">
           <Link className="nl-card__link" to={entregaPath(entrega.slug)}>
             {entrega.titulo}

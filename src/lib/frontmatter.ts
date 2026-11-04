@@ -9,6 +9,8 @@
  *     - src: /ruta.webp
  *       alt: Descripción
  *     - { src: /otra.webp, alt: "Otra" }
+
+ * Opcionales de texto: credito (crédito de la foto), fuente (publicación original) y autoria.
  * Todos los valores son texto (la fecha se valida aparte). Los errores indican la línea.
  */
 import { isSafeHref, isSafeSrc } from "./url"
@@ -27,6 +29,12 @@ export type Entrega = {
   imagenes: { src: string; alt: string }[]
   enlaces: { texto: string; url: string }[]
   etiquetas: string[]
+  /** Optional photo credit, shown under the cover. */
+  credito?: string
+  /** Optional original publication (e.g. "Gaceta UdeG"). */
+  fuente?: string
+  /** Optional byline. */
+  autoria?: string
   /** Cuerpo en Markdown. */
   cuerpo: string
 }
@@ -285,6 +293,9 @@ export function parseEntrega(slug: string, raw: string): ParseResult {
       imagenes,
       enlaces,
       etiquetas,
+      credito: str(data.credito) || undefined,
+      fuente: str(data.fuente) || undefined,
+      autoria: str(data.autoria) || undefined,
       cuerpo: body,
     },
   }

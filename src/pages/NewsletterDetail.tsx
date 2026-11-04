@@ -36,11 +36,17 @@ export default function NewsletterDetail() {
         <figure className="nl-detail__cover">
           <img src={entrega.imagen} alt={entrega.alt} width={1280} height={720} decoding="async" />
         </figure>
+        {entrega.credito && <p className="nl-detail__credit">{entrega.credito}</p>}
 
         <header className="nl-detail__head">
           <time className="label" dateTime={entrega.fecha}>
             {formatFecha(entrega.fecha)}
           </time>
+          {(entrega.fuente || entrega.autoria) && (
+            <p className="nl-detail__byline">
+              {[entrega.fuente && `Publicado originalmente en ${entrega.fuente}`, entrega.autoria].filter(Boolean).join(" · ")}
+            </p>
+          )}
           <h1 className="nl-detail__title">{entrega.titulo}</h1>
           {entrega.etiquetas.length > 0 && (
             <ul className="nl-detail__tags" aria-label="Etiquetas">
