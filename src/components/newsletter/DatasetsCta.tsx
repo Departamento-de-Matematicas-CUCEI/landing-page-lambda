@@ -12,7 +12,7 @@ export default function DatasetsCta() {
   }
   return (
     <div className="nl__datasets">
-      {DATASETS_URL ? (
+      {DATASETS_URL && (
         <a className="btn" href={DATASETS_URL} target="_blank" rel="noopener noreferrer">
           Bases de datos generales
           <span className="btn__arrow" aria-hidden="true">
@@ -20,11 +20,6 @@ export default function DatasetsCta() {
           </span>
           <span className="sr-only">, se abre en una pestaña nueva</span>
         </a>
-      ) : (
-        <button type="button" className="btn btn--disabled" aria-disabled="true" onClick={(e) => e.preventDefault()}>
-          Bases de datos generales
-          <span className="btn__soon">Próximamente</span>
-        </button>
       )}
       <p className="nl__ask">
         ¿Necesitas una base de datos específica?{" "}

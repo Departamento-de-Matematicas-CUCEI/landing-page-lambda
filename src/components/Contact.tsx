@@ -164,13 +164,6 @@ function ContactForm() {
 
   return (
     <form ref={formRef} className="contact-form" onSubmit={onSubmit} noValidate aria-describedby="form-notice">
-      {!configured && (
-        <p className="form-banner" role="note" data-anim={ANIM.fadeUp} style={animStyle({ i: 0, delay: 300 })}>
-          <span className="label">Formulario en configuración</span>
-          Aún no puede enviar mensajes.
-        </p>
-      )}
-
       <div className="contact-form__grid">
         <Field index={1} id="name" label="Nombre completo" required error={errors.name}>
           <input id="name" name="name" type="text" autoComplete="name" maxLength={LIMITS.name} required aria-required="true"
@@ -226,11 +219,6 @@ function ContactForm() {
         <div id="form-status" className="form-status" role="status" aria-live="polite">
           {status === "sending" && <span className="sr-only">Enviando mensaje…</span>}
           {(status === "invalid" || status === "idle") && formMessage && <p className="form-status__msg is-error">{formMessage}</p>}
-          {status === "unconfigured" && (
-            <p className="form-status__msg">
-              El formulario está en configuración y tu mensaje no se envió. Tus datos siguen en el formulario.
-            </p>
-          )}
         </div>
       </div>
 
