@@ -47,12 +47,11 @@ export default function About() {
             subutilizados en las instituciones de salud de Jalisco.
           </p>
           <p className="about__meta">
-            Departamento de Matemáticas · CUCEI · Jefe del laboratorio: Dr. Ernesto Urenda Cázares
+            Jefe del laboratorio: Dr. Ernesto Urenda Cázares
           </p>
-          <a className="link-u about__pdf" href="/documents/propuesta-lambda.pdf" target="_blank" rel="noreferrer">
-            Propuesta de creación (PDF)
-            <span className="sr-only">, se abre en una pestaña nueva</span>
-          </a>
+          <p className="about__meta">
+            Departamento de Matemáticas · CUCEI 
+          </p>
         </div>
       </div>
     </section>

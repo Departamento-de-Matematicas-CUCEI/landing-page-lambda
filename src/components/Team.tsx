@@ -16,8 +16,12 @@ function Portrait({ person, index }: { person: Person; index: number }) {
       <div className={`person__frame${photo ? "" : " is-empty"}`}>
         {photo ? (
           <picture>
-            <source type="image/avif" srcSet={srcset(photo.src, "avif")} sizes={PHOTO_SIZES} />
-            <source type="image/webp" srcSet={srcset(photo.src, "webp")} sizes={PHOTO_SIZES} />
+            {!photo.jpgOnly && (
+              <>
+                <source type="image/avif" srcSet={srcset(photo.src, "avif")} sizes={PHOTO_SIZES} />
+                <source type="image/webp" srcSet={srcset(photo.src, "webp")} sizes={PHOTO_SIZES} />
+              </>
+            )}
             <img
               src={`${photo.src}-480.jpg`}
               srcSet={srcset(photo.src, "jpg")}

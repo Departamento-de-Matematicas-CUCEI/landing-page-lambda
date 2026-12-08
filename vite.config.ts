@@ -34,6 +34,7 @@ react(),
       host: process.env.FIGMA_DEV_SERVER_HOST || '0.0.0.0',
       port: parseInt(process.env.PORT || '8443'),
       strictPort: true,
+      allowedHosts: ['.trycloudflare.com'],
       watch: {
         // Files edited from Windows on /mnt/c emit no inotify events inside WSL.
         usePolling: !!process.env.WSL_DISTRO_NAME,

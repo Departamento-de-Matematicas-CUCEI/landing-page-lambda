@@ -70,12 +70,6 @@ export default function Research({ media }: { media?: ReactNode }) {
               <p className="prose rx-screen__desc" data-anim={ANIM.clipRevealX} style={animStyle({ delay: i === 0 ? 370 : 250 })}>
                 {line.description}
               </p>
-              {i === RESEARCH_LINES.length - 1 && (
-                <p className="rx-screen__note" data-anim={ANIM.fadeIn} style={animStyle({ delay: 700 })}>
-                  Estas líneas tienen carácter transversal y podrán ampliarse o modificarse conforme evolucionen las
-                  necesidades del laboratorio.
-                </p>
-              )}
             </div>
           </div>
         </section>

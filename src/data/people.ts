@@ -1,7 +1,7 @@
 export type Person = {
   name: string
   /** Optional while pending (new members); when missing, only the name is shown. */
-  degree?: "Dr." | "Dra." | "Lic."
+  degree?: "Dr." | "Dra." | "M." | "Lic."
   role?: string
   /** Display position: 1 = first card of the first screen. */
   order: number
@@ -12,7 +12,7 @@ export type Person = {
   /** Shown only when true. A person without a confirmed photo gets the initials card. */
   photoConfirmed: boolean
   /** Base path without extension: <src>-<width>.{avif,webp,jpg} made by scripts/make-portrait.py (5:8). */
-  photo?: { src: string; position?: string }
+  photo?: { src: string; position?: string; /** Only <src>-<width>.jpg exist (no avif/webp). */ jpgOnly?: boolean }
   alt: string
   initials: string
   /** Open items before publishing (missing photo, degree/role/affiliation to confirm…). Never shown on the page. */
@@ -37,19 +37,23 @@ const MEMBERS: Person[] = [
   },
   {
     order: 2,
+    degree: "M.",
     name: "Israel Alonso Alvarado López",
-    alt: "",
+    alt: "Retrato del M. Israel Alonso Alvarado López",
     initials: "IA",
-    photoConfirmed: false,
-    pending: NEW_MEMBER,
+    photoConfirmed: true,
+    photo: { src: "/images/people/israel-alonso-alvarado", position: "50% 0%", jpgOnly: true },
+    pending: "PENDIENTE: rol y afiliación.",
   },
   {
     order: 3,
+    degree: "M.",
     name: "Felipe de Jesús Carmona Moreno",
-    alt: "",
+    alt: "Retrato del M. Felipe de Jesús Carmona Moreno",
     initials: "FC",
-    photoConfirmed: false,
-    pending: NEW_MEMBER,
+    photoConfirmed: true,
+    photo: { src: "/images/people/felipe-carmona-moreno", position: "50% 0%", jpgOnly: true },
+    pending: "PENDIENTE: rol y afiliación.",
   },
   {
     order: 4,
@@ -58,18 +62,18 @@ const MEMBERS: Person[] = [
     role: "Profesora e Investigadora",
     alt: "Retrato de la Dra. Emilia Fregoso Becerra",
     initials: "EF",
-    photoConfirmed: false,
-    pending: PHOTO_IDENTITY,
+    photoConfirmed: true,
+    photo: { src: "/images/people/emilia-fregoso-becerra", position: "50% 0%", jpgOnly: true },
   },
   {
     order: 5,
     degree: "Dra.",
     name: "Miriam Bocardo Gaspar",
     role: "Profesora e Investigadora",
-    alt: "",
+    alt: "Retrato de la Dra. Miriam Bocardo Gaspar",
     initials: "MB",
-    photoConfirmed: false,
-    pending: NO_PHOTO,
+    photoConfirmed: true,
+    photo: { src: "/images/people/miriam-bocardo-gaspar", position: "50% 0%", jpgOnly: true },
   },
   {
     order: 6,
@@ -101,10 +105,10 @@ const MEMBERS: Person[] = [
     affiliation:
       "Departamento de Ciencias Básicas, Tecnológico Nacional de México, Instituto Tecnológico José Mario Molina Pasquel y Henríquez, Arandas, Jalisco",
     affiliationShort: "Ciencias Básicas · TecNM, IT José Mario Molina Pasquel y Henríquez",
-    alt: "",
+    alt: "Retrato del Dr. José de Jesús Barba Franco",
     initials: "JB",
-    photoConfirmed: false,
-    pending: NO_PHOTO,
+    photoConfirmed: true,
+    photo: { src: "/images/people/jose-barba-franco", position: "50% 0%", jpgOnly: true },
   },
   {
     order: 9,
