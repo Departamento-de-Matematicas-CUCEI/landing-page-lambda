@@ -114,8 +114,8 @@ El acento `#4191D9` da 3.08:1 sobre 100 y falla sobre 200/300, así que en tonos
 ## Pendientes / Preguntas
 
 - **[PREGUNTAR] Categoría administrativa** (Asociado A, Titular B…): no se publica. Está en el PDF; confirmar si se quiere mostrar.
-- **Retratos `portrait-pending-01/02/03.jpg` sin identificar**: ninguno se usa ya. Asignación heredada del sitio anterior (no confirmada): 01 → Dra. Emilia Fregoso, 02 → Dr. Ernesto Urenda (sustituida por su foto oficial), 03 → Lic. Ricardo Águila. Pendiente que el laboratorio los identifique; hasta entonces `photoConfirmed: false`.
-- **Retratos faltantes**: Dra. Emilia Fregoso, Dra. Miriam Bocardo, Lic. Ricardo Águila, Dr. Marco Pérez Cisneros, Dr. José de Jesús Barba Franco, Dr. José Antonio Velarde Ruiz Velasco y Dr. José Roberto Barrientos Ávalos (se muestran iniciales).
+- **Retratos `portrait-pending-01/02/03.jpg` sin identificar**: ninguno se usa ya. Asignación heredada del sitio anterior (no confirmada): 01 → Dra. Emilia Fregoso, 02 → Dr. Ernesto Urenda (sustituida por su foto oficial), 03 → Lic. Ricardo Águila (ya tiene foto propia desde la ronda 8). Pendiente que el laboratorio los identifique; no se asignan a nadie.
+- **Retratos faltantes y datos pendientes** (desde la ronda 9): ver «Ronda 10» (resultado definitivo de Miembros) y el campo `pending` de cada persona en `src/data/people.ts`.
 - **Logo**: no hay SVG oficial. Confirmar la versión de color oficial (teal del wordmark vs. cian de la órbita del λ) y aprobar la versión clara del wordmark. La portada del PDF usa otra versión de color (λ azul marino con órbita teal, según el encargo; no se pudo renderizar el PDF en esta máquina para verificarlo). Se usa el PNG proporcionado.
 - **Endpoint del formulario**: falta desplegar `apps-script/Code.gs`, definir `CONTACT_TO` en Script Properties y poner la URL en `VITE_CONTACT_ENDPOINT`.
 - **Open Graph**: `og:image` es relativa (`/og-image.png`) porque no hay dominio definido; algunas redes requieren URL absoluta. Actualizar `.figma/make/site.json` cuando exista el dominio.
@@ -179,3 +179,57 @@ Ejemplo completo con imágenes de muestra: `docs/newsletter-ejemplo/` (fuera de 
 4. **Transiciones de color.** No es una regresión: en `b4c4eda` ya eran un escalón (`linea-5 → equipo` sin degradado y `equipo → publicaciones` con rampa de un solo lado). Los degradados solo existían en los bordes con `data-prev`/`data-next`, y faltaban en la mitad de las fronteras. Corrección (`base.css`): variables `--prev-bg`/`--next-bg` para todos los tonos, degradado suavizado de `--blend` de alto en **ambos** lados de cada frontera hasta el mismo punto medio 50/50, y los bordes que faltaban (Investigación → Miembros, Miembros → Newsletter).
 
 **Resultado (mismo equipo, scroll completo).** 1920×910: 28–50 → ≈73 FPS, fotogramas > 50 ms ≈ 60–100 → ≈25. 1366×768: ≈87 FPS, 3 fotogramas > 50 ms.
+
+## Ronda 8 — Miembros: 17 integrantes
+
+- *(Superado en la ronda 10.)* **Integrantes**: a los diez anteriores se suman Azul Mata, Bryant Pérez, Diana Maldonado, Diana Tapia, José Velarde, Samuel Flores y Sergio Cerpa. **José Velarde es una persona distinta del Dr. José Antonio Velarde Ruiz Velasco**: registros, archivos e iniciales separados.
+- **Orden obligatorio de los primeros ocho** (indicación expresa, no reordenar): Urenda · Alvarado · Bocardo · Velarde Ruiz Velasco · Barrientos · Águila · Barba Franco · Carmona. *(Superado en la ronda 10: Fregoso y Pérez Cisneros no se publican; el orden definitivo de las 16 fichas está en la ronda 10.)* Después: Fregoso, Pérez Cisneros y los siete nuevos. El orden sale solo de `order` en `src/data/people.ts`.
+- *(Superado en la ronda 10.)* **Pantallas**: `SCREEN_SIZES = [5, 4, 4, 4]` → `miembros-1` … `miembros-4`, con tonos alternos 100 / 200 / 100 / 200 (pares de contraste ya verificados; la última sigue en 200, así que la frontera con Newsletter no cambia). `paginate()` avisa en consola y añade pantallas de 4 si las cifras no cubren a todos, para que nadie desaparezca. `#miembros-1` sigue siendo el destino de la navegación.
+- **Filas incompletas centradas**: `.team__grid` pasa de grid fija a `flex-wrap` centrado con `max-width` = `--cols` tarjetas + huecos (+1 px de tolerancia de redondeo). Mismo `--card-w`, mismos huecos y mismas columnas por punto de corte (1 / 2 / 3 / 5); solo cambia que una fila incompleta queda centrada en lugar de a la izquierda (también la tarjeta suelta en móvil).
+- **Fotografías**: 13 originales de 800×1000 copiados sin modificar (SHA-256 idéntico al archivo recibido) a `public/images/people/<slug>.jpg`; variantes con `scripts/make-portrait.py` sin cambios (recorte automático centrado 5:8 = 625×1000, x 87..712; sin retoque, color ni desplazamientos). El ancho de 640 px se amplía un 2,4 % desde 625 px. Azul Mata conserva el encuadre recibido aunque el rostro queda algo a la izquierda (decisión expresa). `photo.position` no se usa en estas fotos: la variante ya es 5:8, igual que el marco, así que no tendría efecto. Los `.avif` no pasan por Git LFS (no están en `.gitattributes`, igual que los del Dr. Urenda).
+- *(Superado en la ronda 10.)* **Iniciales**: quien comparte las dos letras lleva una tercera de su propio nombre: JJB (Barba Franco) / JRB (Barrientos), JAV (Velarde Ruiz Velasco) / JV (José Velarde).
+- *(Superado en la ronda 10.)* **Sin foto**: Fregoso (el retrato heredado `portrait-pending-01.jpg` no se asigna: identidad sin confirmar), Pérez Cisneros y Barba Franco. `portrait-pending-03.jpg` queda sin uso.
+- **QA**: `scripts/qa/check-one-view.mjs` recorre ahora todas las pantallas `.team-screen` antes de comprobar que cargan los retratos (son `loading="lazy"`).
+
+## Ronda 9 — Directorio de colaboradores desde el Excel
+
+- *(Superado en la ronda 10.)* **Fuente**: `Directorio Colaboradores LAMBDA.xlsx`, hoja «Investigadores» (única hoja): 27 personas con nombre (filas 3–30; la 20 está vacía). No se usó información externa.
+- *(Superado en la ronda 10.)* **Fichas: 28** = los 17 de la ronda 8 (mismo orden) + 11 personas del Excel sin correspondencia, en su orden de aparición (Licea, García Chan, Valdivia, Aranguren, Sánchez, Rendon, López Ríos, Edgar, Elizabeth, Ramses, Velarde Chavez). Paginación `SCREEN_SIZES = [5, 5, 5, 5, 4, 4]` (6 pantallas, tonos 100/200 alternos; la última sigue en 200).
+- **Correspondencias confirmadas por el usuario** (se muestra el nombre completo del Excel y se conserva la foto): Bryant Pérez → Dr. Bryan Eduardo Pérez Espitia; Diana Maldonado → Dr. Diana Laura Maldonado Suarez; Diana Tapia → Dra. Diana Karen Tapia Calderon; Samuel Flores → Lic. Samuel Francisco Flores Higuera; Azul Mata → Dra. Azul Esperanza Mata Villafan; Sergio Cerpa → Dr. Sergio Cerpa Cruz.
+- *(Superado en la ronda 10.)* **Identidad por aclarar**: José Velarde (ficha 15) y Dr. Jose Antonio Velarde Chavez (ficha 28) **no se fusionan**; la ficha 28 no recibe ninguna foto. Ambos son distintos del Dr. José Antonio Velarde Ruiz Velasco (ficha 4).
+- *(Superado en la ronda 10.)* **Sin foto ni cargo por indicación expresa** hasta consultar sus datos: Dr. José Antonio Velarde Ruiz Velasco (pierde «Comité Académico»; conserva su afiliación) y José Velarde. Sus fotos (`jose-antonio-velarde*`, `jose-velarde*`) siguen en disco, sin usar.
+- *(Superado en la ronda 10.)* **Ficha**: foto o iniciales · grado y nombre (tal cual del Excel, sin espacios sobrantes) · cargo (solo los ya confirmados en el proyecto) · especialidad (columna «Especialidad / experticia», traducida al español) · institución (tal cual del Excel: «CUCEI», «H. Civil», «H. Civil/CUCS»; se conservan las afiliaciones más completas que ya tenían Barba Franco, Pérez Cisneros, Barrientos y Velarde Ruiz Velasco). No se muestran nivel SNI, «Pasante»/«Adscrito»/«Candidato» ni líneas de investigación. Cada línea solo se pinta si hay dato.
+- **Iniciales que se distinguen**: INA (Aranguren) frente a IA (Alvarado); JVC (Velarde Chavez) frente a JAV y JV; Ed / El / Ra para Edgar, Elizabeth y Ramses (solo nombre de pila en el Excel).
+
+### Encuadres individuales
+
+- **Azul Mata** (autorizado expresamente): el recorte centrado dejaba el rostro a la izquierda. `scripts/make-portrait-offset.py` (mismos anchos, formatos y calidad que `make-portrait.py`, que no se modifica) toma la ventana 5:8 desde x = 18 en lugar de 87: `python3 scripts/make-portrait-offset.py public/images/people/azul-mata.jpg 18`. La cabeza (x 80–585 en el original) queda con ~60 px de margen a cada lado. El original `azul-mata.jpg` no cambia; solo sus 15 variantes. Sin retoque, filtros ni cambios de color.
+
+## Ronda 10 — Miembros: resultado definitivo (16 integrantes)
+
+**Decisión definitiva**: la sección Miembros queda exactamente como está en el código. No se amplía a 17 (ronda 8) ni a 28 (ronda 9). Esta ronda sustituye las viñetas marcadas como «Superado en la ronda 10» en las rondas 8 y 9, que se conservan como historial.
+
+- **Fuente**: «Directorio de Colaboradores.xlsx», hoja «Directorio_Colaboradores». El archivo no se versiona.
+- **Paginación**: `SCREEN_SIZES = [5, 5, 3, 3]` → `miembros-1` … `miembros-4` (tonos 100 / 200 / 100 / 200). Pantallas 1–2: las 10 personas con «Rol en el Laboratorio»; pantallas 3–4: las 6 sin cargo. Ninguna pantalla mezcla los dos grupos. `#miembros-1` sigue siendo el destino de la navegación.
+- **16 fichas, en este orden** (el orden sale solo de `order` en `src/data/people.ts`; los ocho primeros mantienen el orden obligatorio):
+  1. Dr. Ernesto Urenda Cázares — Jefe de Laboratorio — foto
+  2. M. Israel Alonso Alvarado López — Secretario de Laboratorio — foto
+  3. Dra. Miriam Bocardo Gaspar — Comité Científico — foto
+  4. Dr. José Antonio Velarde Ruiz Velasco — Comité Científico — foto
+  5. Dr. José Roberto Barrientos Ávalos — Comité Científico — foto
+  6. Lic. Ricardo Águila Gómez — Coordinador de Vinculación y Financiamiento — foto
+  7. Dr. José de Jesús Barba Franco — Coordinador Técnico e Infraestructura — iniciales (JJB)
+  8. M. Felipe de Jesús Carmona Moreno — Coordinador de Datos y Código — foto
+  9. Dr. Sergio Cerpa Cruz — Comité Científico — foto
+  10. Dra. Itzel Niasandiu Aranguren Navarro — Comité Científico — iniciales (INA)
+  11. Dra. Azul Esperanza Mata Villafan — foto
+  12. Dr. Bryan Eduardo Pérez Espitia — foto
+  13. Dra. Diana Laura Maldonado Suárez — foto
+  14. Dra. Diana Karen Tapia Calderón — foto
+  15. Dr. José Antonio Velarde Chávez — foto
+  16. Lic. Samuel Francisco Flores Higuera — foto
+- **Fotografías: 14**: la foto oficial del Dr. Urenda y los 13 retratos de `public/images/people/` (`azul-mata`, `bryant-perez`, `diana-maldonado`, `diana-tapia`, `felipe-carmona`, `israel-alvarado`, `jose-antonio-velarde`, `jose-velarde`, `miriam-bocardo`, `ricardo-aguila`, `roberto-barrientos`, `samuel-flores`, `sergio-cerpa`; original + 160/240/320/480/640 en jpg, webp y avif). **2 fichas con iniciales**: Barba Franco (JJB) y Aranguren (INA).
+- **Ficha visible**: foto o iniciales · grado y nombre · cargo (solo fichas 1–10) · institución. La especialidad no se muestra en ninguna ficha; se conserva en `history`.
+- **Identidades (sustituye a la ronda 9)**: la ficha 15 es el Dr. José Antonio Velarde Chávez y usa la foto `jose-velarde` (la antigua ficha «José Velarde»). El Dr. José Antonio Velarde Ruiz Velasco (ficha 4) es otra persona: conserva su foto `jose-antonio-velarde` y el cargo «Comité Científico». No fusionar estos dos registros ni intercambiar sus fotos.
+- **Sin publicar (`NOT_SHOWN`, 11 personas)**: Fregoso, Pérez Cisneros, Licea, García Chan, Valdivia, Sánchez, Rendon, López Ríos, Edgar, Elizabeth y Ramses. Sus datos se conservan en `src/data/people.ts`, fuera de `PEOPLE`.
+- **Retratos del pull del 8 de diciembre (`f8d68d5`) sin uso**: `emilia-fregoso-becerra*`, `jose-barba-franco*`, `israel-alonso-alvarado*`, `felipe-carmona-moreno*` y `miriam-bocardo-gaspar*` (30 archivos, solo jpg) siguen en el repositorio, sin referencias. Alvarado, Carmona y Bocardo usan ahora los retratos de la ronda 8; Fregoso no se publica y Barba Franco se muestra con iniciales. `Team.tsx` ya no necesita `jpgOnly`, porque todos los retratos usados tienen variantes avif/webp.
