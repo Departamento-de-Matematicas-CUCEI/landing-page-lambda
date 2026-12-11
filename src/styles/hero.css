@@ -53,6 +53,12 @@
   max-width: 15em;
 }
 
+/* Very narrow phones (< 360px): --fs-hero bottoms out at 40px, where "Transformamos" (≈306px) is wider than the
+   288px column at 320px. Scale with the width there only; from 360px up the title is unchanged. */
+@media (max-width: 359.98px) {
+  .hero-title { font-size: min(var(--fs-hero), 11.25vw); }
+}
+
 .hero__lead { margin-top: clamp(1.5rem, 2.2vw, 2.25rem); max-width: 44ch; }
 
 .hero__actions {
