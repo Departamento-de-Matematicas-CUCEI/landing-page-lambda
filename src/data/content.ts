@@ -10,6 +10,12 @@ export type ArtKind = "field" | "phase" | "boundary" | "grid" | "signal"
 
 export const RESEARCH_LINES: { title: string; description: string; art: ArtKind }[] = [
   {
+    title: "Biomedicina Cuantitativa y Ciencia Traslacional",
+    description:
+      "Modelos matemáticos, análisis de datos y herramientas computacionales aplicados a problemas biomédicos y de salud, para generar conocimiento con impacto clínico y social.",
+    art: "signal",
+  },
+  {
     title: "Modelación Matemática",
     description:
       "Desarrollo y análisis de modelos matemáticos para describir, comprender y predecir fenómenos naturales, biológicos, físicos, sociales y tecnológicos.",
@@ -32,12 +38,6 @@ export const RESEARCH_LINES: { title: string; description: string; art: ArtKind 
     description:
       "Diseño e implementación de algoritmos, simulaciones computacionales y herramientas de alto desempeño para la solución de problemas científicos y tecnológicos.",
     art: "grid",
-  },
-  {
-    title: "Biomedicina Cuantitativa y Ciencia Traslacional",
-    description:
-      "Modelos matemáticos, análisis de datos y herramientas computacionales aplicados a problemas biomédicos y de salud, para generar conocimiento con impacto clínico y social.",
-    art: "signal",
   },
 ]
 
