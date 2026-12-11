@@ -115,9 +115,13 @@ for (const [label, sizes] of MATRIX) {
       console.log(`  ${ok ? "ok  " : "FAIL"} ${String(r.id).padEnd(22)} ${r.h}px (content ${r.content}px)${extra ? "  " + extra : ""}`)
       for (const p of r.problems) console.log(`         · ${p}`)
     }
-    // Confirmed portraits must actually load (lazy images: bring the team screen into view first).
-    await page.evaluate(() => document.getElementById("miembros-1")?.scrollIntoView())
-    await page.waitForTimeout(1000)
+    // Confirmed portraits must actually load (lazy images: bring every team screen into view first).
+    const teamScreens = await page.evaluate(() => [...document.querySelectorAll(".team-screen")].map((s) => s.id))
+    for (const id of teamScreens) {
+      await page.evaluate((id) => document.getElementById(id)?.scrollIntoView(), id)
+      await page.waitForTimeout(600)
+    }
+    await page.waitForTimeout(400)
     const brokenImgs = await page.evaluate(() => [...document.querySelectorAll(".person img")].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.alt))
     if (brokenImgs.length) {
       failed++
