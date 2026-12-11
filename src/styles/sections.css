@@ -43,6 +43,10 @@
 .rx-group__media { position: absolute; inset: 0; opacity: 0.24; }
 .rx-group__media .ambient { background-color: transparent; }
 
+/* The titles' lines wait at translateX(30vw) (slide-from-right, repeated on every visit): clip them at the screen's
+   edge so they never widen the document. `clip` (not `hidden`) creates no scroll container and leaves the vertical
+   axis and the sticky wallpaper untouched; the screen is full-width, so the lines still enter from the viewport edge. */
+.rx-screen { overflow-x: clip; }
 .rx-screen__grid { row-gap: 1.5rem; align-items: center; }
 .rx-screen__art { grid-column: 1 / -1; width: min(44vw, 170px); aspect-ratio: 1; }
 .rx-screen__art .art { width: 100%; height: 100%; }
