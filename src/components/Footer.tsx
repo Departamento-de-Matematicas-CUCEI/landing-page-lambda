@@ -50,8 +50,10 @@ export default function Footer() {
               <img className="footer__symbol" src="/images/branding/lambda-symbol.png" alt="" width={72} height={72} />
               <img className="footer__wm" src="/images/branding/lambda-wordmark-light.png" alt="LAMBDA" width={753} height={96} />
             </p>
-            <p className="footer__name">Laboratory for Applied Mathematics, Biomedicine, Dynamics and Analytics</p>
-            <p className="footer__name-es">Laboratorio de Matemática Aplicada, Biomedicina, Dinámica y Analítica</p>
+            <p className="footer__name" lang="en">Laboratory for Applied Mathematics, Biomedicine, Dynamics and Analytics</p>
+            <p className="footer__name-es">
+              Laboratorio de Matemática Aplicada, Biomedicina, <span className="footer__nobreak">Dinámica</span> y Analítica
+            </p>
             <p className="footer__address">
               Departamento de Matemáticas · CUCEI · <span className="footer__keep">Universidad de Guadalajara</span> ·
               Guadalajara, Jalisco
