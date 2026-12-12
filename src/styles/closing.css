@@ -163,7 +163,64 @@
 }
 .footer__nav a:hover { color: var(--text); }
 .footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding-top: 2rem; }
-.footer__udg { width: clamp(170px, 18vw, 240px); height: auto; }
+
+/* Institutional strip (UdeG · CUCEI · Hospital Civil · CUCS), four independent logos with the same gap between all of
+   them (also between the last one and the next group). Four identical groups, each followed by that gap,
+   so moving the track by -25% advances exactly one group and the loop has no seam. Pure CSS: it also runs without
+   JavaScript. With reduced motion it is a static, centred row of the first group only (the copies are hidden). */
+.partners {
+  --partners-gap: 56px;
+  /* Heights balanced by eye on the footer background; widths follow each logo's own proportions. */
+  --h-udg: 52px;
+  --h-cucei: 42px;
+  --h-shield: 60px;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 720px;
+}
+.partners__track { display: flex; width: max-content; }
+.partners__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--partners-gap);
+  margin: 0;
+  padding: 0 var(--partners-gap) 0 0;
+  list-style: none;
+}
+.partners__item { display: flex; flex: none; align-items: center; }
+.partners__item picture { display: contents; }
+.partners__logo { display: block; width: auto; }
+.partners__logo--udg { height: var(--h-udg); }
+.partners__logo--cucei { height: var(--h-cucei); }
+.partners__logo--hospital-civil,
+.partners__logo--cucs { height: var(--h-shield); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .partners {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .partners__track { animation: partners-scroll 50s linear infinite; will-change: transform; }
+  .partners:hover .partners__track { animation-play-state: paused; }
+}
+@keyframes partners-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-25%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .partners__track { width: auto; justify-content: center; }
+  .partners__group { flex: 0 1 auto; flex-wrap: wrap; justify-content: center; row-gap: 1.25rem; padding-right: 0; }
+  .partners__group[aria-hidden="true"] { display: none; }
+}
+
+/* Phones: the strip takes the full width and the © goes below it. */
+@media (max-width: 767.98px) {
+  /* nowrap: in a wrapping column the line would be as wide as the strip's whole track instead of the footer. */
+  .footer__bottom { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+  .partners { --partners-gap: 40px; --h-udg: 38px; --h-cucei: 30px; --h-shield: 44px; max-width: none; }
+}
 
 @media (min-width: 1024px) {
   .footer__id { grid-column: 1 / span 7; }
