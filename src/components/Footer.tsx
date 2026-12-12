@@ -53,7 +53,8 @@ export default function Footer() {
             <p className="footer__name">Laboratory for Applied Mathematics, Biomedicine, Dynamics and Analytics</p>
             <p className="footer__name-es">Laboratorio de Matemática Aplicada, Biomedicina, Dinámica y Analítica</p>
             <p className="footer__address">
-              Departamento de Matemáticas · CUCEI · Universidad de Guadalajara · Guadalajara, Jalisco
+              Departamento de Matemáticas · CUCEI · <span className="footer__keep">Universidad de Guadalajara</span> ·
+              Guadalajara, Jalisco
             </p>
           </div>
           <nav className="footer__nav" aria-label="Pie de página">
