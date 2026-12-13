@@ -6,7 +6,7 @@ export type Person = {
   role?: string
   /** Display position: 1 = first card of the first screen. */
   order: number
-  /** Specialty / expertise. Shown when present; the members on the page no longer carry it (kept in `history`). */
+  /** Specialty / expertise. Shown when present; the members on the page no longer carry it (kept in people-notes.ts). */
   specialty?: string
   /** Excel column «Institución», verbatim; shown in full to assistive tech and on hover. */
   affiliation?: string
@@ -20,28 +20,9 @@ export type Person = {
   initials: string
   /** ORCID iD (Excel column «ORCID», verbatim). When present, the photo (or the initials) links to orcid.org. */
   orcid?: string
-  /** Open items before publishing (missing photo, data to confirm…). Never shown on the page. */
-  pending?: string
-  /** Data the page used before the update from «Directorio de Colaboradores.xlsx». Never shown on the page. */
-  history?: {
-    name?: string
-    degree?: string
-    role?: string
-    specialty?: string
-    affiliation?: string
-    affiliationShort?: string
-  }
 }
 
-const PHOTO_IDENTITY = "Retrato anterior sin identidad confirmada: no se usa (ver REDESIGN_NOTES.md)."
-const NO_PHOTO = "Falta retrato."
-const NO_ROLE = "Cargo sin confirmar."
-const NO_SPECIALTY = "Especialidad no registrada en el Excel."
-const NO_INSTITUTION = "Institución no registrada en el Excel."
-const NO_PHOTO_IN_EXCEL = "Sin fotografía en el Excel; se mantiene por indicación expresa."
-
 const portrait = (slug: string) => ({ src: `/images/people/${slug}` })
-const todo = (...items: string[]) => `PENDIENTE: ${items.join(" ")}`
 
 const H_CIVIL = "Hospital Civil de Guadalajara"
 
@@ -71,11 +52,6 @@ const MEMBERS: Person[] = [
     orcid: "0000-0002-1824-2070",
     photoConfirmed: true,
     photo: { src: "/images/people/ernesto-urenda", position: "50% 0%" },
-    pending: todo(NO_PHOTO_IN_EXCEL, "Conserva su retrato oficial anterior."),
-    history: {
-      role: "Jefe del Laboratorio · Profesor e Investigador",
-      specialty: "Matemáticas, Física Matemática, Matemáticas Aplicadas, Modelación Matemática, Análisis Numérico, Sistemas Dinámicos",
-    },
   },
   {
     order: 2,
@@ -88,9 +64,6 @@ const MEMBERS: Person[] = [
     orcid: "0009-0003-0683-9288",
     photoConfirmed: true,
     photo: portrait("israel-alvarado"),
-    history: {
-      specialty: "Matemáticas Aplicadas, Sistemas Dinámicos, Cálculo Fraccionario, Modelación Estocástica, Análisis Numérico, Modelación Matemática",
-    },
   },
   {
     order: 3,
@@ -103,7 +76,6 @@ const MEMBERS: Person[] = [
     orcid: "0000-0001-9490-9765",
     photoConfirmed: true,
     photo: portrait("miriam-bocardo"),
-    history: { role: "Profesora e Investigadora" },
   },
   {
     // Excel row 19, photo jose-antonio-velarde. NOT the same person as Dr. José Antonio Velarde Chávez (15).
@@ -117,11 +89,6 @@ const MEMBERS: Person[] = [
     orcid: "0000-0002-6568-7048",
     photoConfirmed: true,
     photo: portrait("jose-antonio-velarde"),
-    history: {
-      role: "Comité Académico",
-      affiliation: "Servicio de Gastroenterología, Antiguo Hospital Civil de Guadalajara Fray Antonio Alcalde",
-      affiliationShort: "Gastroenterología · Antiguo Hospital Civil de Guadalajara",
-    },
   },
   {
     order: 5,
@@ -134,12 +101,6 @@ const MEMBERS: Person[] = [
     orcid: "0009-0001-9680-7858",
     photoConfirmed: true,
     photo: portrait("roberto-barrientos"),
-    history: {
-      role: "Comité Académico",
-      affiliation:
-        "Departamento de Clínicas Médicas, CUCS, Universidad de Guadalajara; Servicio de Endocrinología, Antiguo Hospital Civil de Guadalajara Fray Antonio Alcalde",
-      affiliationShort: "Clínicas Médicas (CUCS) · Endocrinología (Hospital Civil)",
-    },
   },
   {
     order: 6,
@@ -152,7 +113,6 @@ const MEMBERS: Person[] = [
     orcid: "0009-0004-8352-2935",
     photoConfirmed: true,
     photo: portrait("ricardo-aguila"),
-    history: { role: "Profesor de Asignatura" },
   },
   {
     order: 7,
@@ -164,13 +124,6 @@ const MEMBERS: Person[] = [
     initials: "JJB",
     orcid: "0000-0002-1982-0178",
     photoConfirmed: false,
-    pending: todo(NO_PHOTO_IN_EXCEL, "Se muestran iniciales; jose-barba-franco.jpg sigue en disco, sin usar."),
-    history: {
-      role: "Colaborador externo",
-      affiliation:
-        "Departamento de Ciencias Básicas, Tecnológico Nacional de México, Instituto Tecnológico José Mario Molina Pasquel y Henríquez, Arandas, Jalisco",
-      affiliationShort: "Ciencias Básicas · TecNM, IT José Mario Molina Pasquel y Henríquez",
-    },
   },
   {
     order: 8,
@@ -183,7 +136,6 @@ const MEMBERS: Person[] = [
     orcid: "0009-0005-4383-7980",
     photoConfirmed: true,
     photo: portrait("felipe-carmona"),
-    history: { specialty: "Matemáticas Aplicadas, Modelación Matemática, Sistemas Dinámicos, Biología Matemática" },
   },
   {
     order: 9,
@@ -196,7 +148,6 @@ const MEMBERS: Person[] = [
     orcid: "0000-0002-0755-0289",
     photoConfirmed: true,
     photo: portrait("sergio-cerpa"),
-    history: { name: "Sergio Cerpa", affiliation: "H. Civil/CUCS" },
   },
   {
     order: 10,
@@ -208,7 +159,6 @@ const MEMBERS: Person[] = [
     initials: "INA",
     orcid: "0000-0001-6573-2825",
     photoConfirmed: false,
-    pending: todo(NO_PHOTO_IN_EXCEL, "Se muestran iniciales."),
   },
   // ---------- Without role: photo, name and institution only ----------
   {
@@ -222,7 +172,6 @@ const MEMBERS: Person[] = [
     orcid: "0009-0002-8693-5802",
     photoConfirmed: true,
     photo: portrait("azul-mata"),
-    history: { name: "Azul Mata", affiliation: "H. Civil" },
   },
   {
     order: 12,
@@ -234,7 +183,6 @@ const MEMBERS: Person[] = [
     orcid: "0009-0001-2792-1585",
     photoConfirmed: true,
     photo: portrait("bryant-perez"),
-    history: { name: "Bryant Pérez", affiliation: "H. Civil" },
   },
   {
     order: 13,
@@ -246,7 +194,6 @@ const MEMBERS: Person[] = [
     orcid: "0000-0002-0720-5485",
     photoConfirmed: true,
     photo: portrait("diana-maldonado"),
-    history: { name: "Diana Laura Maldonado Suarez", degree: "Dr.", affiliation: "H. Civil" },
   },
   {
     order: 14,
@@ -258,7 +205,6 @@ const MEMBERS: Person[] = [
     orcid: "0009-0009-2205-4695",
     photoConfirmed: true,
     photo: portrait("diana-tapia"),
-    history: { name: "Diana Karen Tapia Calderon", affiliation: "H. Civil" },
   },
   {
     // Excel row 28, photo jose-velarde (the former card «José Velarde»). NOT the same person as
@@ -272,7 +218,6 @@ const MEMBERS: Person[] = [
     orcid: "0009-0004-7716-1408",
     photoConfirmed: true,
     photo: portrait("jose-velarde"),
-    history: { name: "José Velarde / Jose Antonio Velarde Chavez", affiliation: "H. Civil" },
   },
   {
     order: 16,
@@ -283,133 +228,8 @@ const MEMBERS: Person[] = [
     initials: "SF",
     photoConfirmed: true,
     photo: portrait("samuel-flores"),
-    history: { name: "Samuel Flores", specialty: "Sistemas Dinámicos, Biología Matemática" },
   },
 ]
-
-/**
- * People who were on the page before the update from «Directorio de Colaboradores.xlsx» and no longer are.
- * Data kept as it was (their `order` is the old position, not used). NOT published: not part of PEOPLE.
- * Their photos, if any, stay on disk.
- */
-export const NOT_SHOWN: Person[] = [
-  {
-    order: 9,
-    degree: "Dra.",
-    name: "Emilia Fregoso Becerra",
-    role: "Profesora e Investigadora",
-    specialty: "Problemas Inversos, Física Matemática, Matemáticas Aplicadas, Optimización",
-    affiliation: "CUCEI",
-    alt: "Retrato de la Dra. Emilia Fregoso Becerra",
-    initials: "EF",
-    photoConfirmed: false,
-    pending: todo(PHOTO_IDENTITY),
-  },
-  {
-    order: 10,
-    degree: "Dr.",
-    name: "Marco Pérez Cisneros",
-    role: "Colaborador interno",
-    affiliation: "Departamento de Electrofotónica, Centro Universitario de Ciencias Exactas e Ingenierías (CUCEI), Universidad de Guadalajara",
-    affiliationShort: "Departamento de Electrofotónica, CUCEI",
-    alt: "",
-    initials: "MP",
-    photoConfirmed: false,
-    pending: todo(NO_PHOTO, NO_SPECIALTY),
-  },
-  {
-    order: 18,
-    degree: "Dr.",
-    name: "Juan Antonio Licea Salazar",
-    // The Excel cell ends with an incomplete term ("Numerical "); it is not shown until it is completed.
-    specialty: "Matemáticas Aplicadas, Modelación Matemática, Sistemas Dinámicos",
-    affiliation: "CUCEI",
-    alt: "",
-    initials: "JL",
-    photoConfirmed: false,
-    pending: todo(NO_PHOTO, NO_ROLE, "Especialidad incompleta en el Excel: el último término dice solo «Numerical»."),
-  },
-  {
-    order: 19,
-    degree: "Dr.",
-    name: "Néstor García Chan",
-    specialty: "Matemáticas, Física Matemática, Matemáticas Aplicadas, Modelación Matemática, Análisis Numérico, Sistemas Dinámicos",
-    affiliation: "CUCEI",
-    alt: "",
-    initials: "NG",
-    photoConfirmed: false,
-    pending: todo(NO_PHOTO, NO_ROLE),
-  },
-  {
-    order: 20,
-    degree: "Dr.",
-    name: "Arturo Valdivia González",
-    affiliation: "CUCEI",
-    alt: "",
-    initials: "AV",
-    photoConfirmed: false,
-    pending: todo(NO_PHOTO, NO_ROLE, NO_SPECIALTY),
-  },
-  {
-    order: 22,
-    degree: "Dr.",
-    name: "Oscar Didier Sánchez Sánchez",
-    affiliation: "CUCEI",
-    alt: "",
-    initials: "OS",
-    photoConfirmed: false,
-    pending: todo(NO_PHOTO, NO_ROLE, NO_SPECIALTY),
-  },
-  {
-    order: 23,
-    degree: "M.",
-    name: "Luis Diego Rendon Aguilar",
-    affiliation: "CUCEI",
-    alt: "",
-    initials: "LR",
-    photoConfirmed: false,
-    pending: todo(NO_PHOTO, NO_ROLE, NO_SPECIALTY, "Apellido «Rendon» sin acento, tal cual del Excel: confirmar."),
-  },
-  {
-    order: 24,
-    degree: "Ing.",
-    name: "Ian Daniel López Ríos",
-    affiliation: "CUCEI",
-    alt: "",
-    initials: "IL",
-    photoConfirmed: false,
-    pending: todo(NO_PHOTO, NO_ROLE, NO_SPECIALTY),
-  },
-  {
-    order: 25,
-    degree: "C.",
-    name: "Edgar",
-    affiliation: "CUCEI",
-    alt: "",
-    initials: "Ed",
-    photoConfirmed: false,
-    pending: todo("Apellidos.", NO_PHOTO, NO_ROLE, NO_SPECIALTY),
-  },
-  {
-    order: 26,
-    degree: "C.",
-    name: "Elizabeth",
-    alt: "",
-    initials: "El",
-    photoConfirmed: false,
-    pending: todo("Apellidos.", NO_PHOTO, NO_ROLE, NO_SPECIALTY, NO_INSTITUTION),
-  },
-  {
-    order: 27,
-    degree: "C.",
-    name: "Ramses",
-    alt: "",
-    initials: "Ra",
-    photoConfirmed: false,
-    pending: todo("Apellidos.", NO_PHOTO, NO_ROLE, NO_SPECIALTY, NO_INSTITUTION),
-  },
-]
-
 export const PEOPLE: Person[] = [...MEMBERS].sort((a, b) => a.order - b.order)
 
 /**
