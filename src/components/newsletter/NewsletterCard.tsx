@@ -1,4 +1,5 @@
 import { Link } from "react-router"
+import { ProperNames } from "@/components/Markdown"
 import { formatFecha } from "@/lib/format"
 import type { Entrega } from "@/lib/newsletter"
 import { entregaPath } from "@/lib/useNewsletter"
@@ -14,14 +15,16 @@ export default function NewsletterCard({ entrega, level = 3, compact = false }: 
       <div className="nl-card__body">
         <p className="nl-card__date">
           <time dateTime={entrega.fecha}>{formatFecha(entrega.fecha)}</time>
-          {entrega.fuente && <span className="nl-card__source"> · {entrega.fuente}</span>}
+          {entrega.fuente && <span className="nl-card__source nohyph"> · {entrega.fuente}</span>}
         </p>
         <Heading className="nl-card__title">
           <Link className="nl-card__link" to={entregaPath(entrega.slug)}>
             {entrega.titulo}
           </Link>
         </Heading>
-        <p className="nl-card__summary">{entrega.resumen}</p>
+        <p className="nl-card__summary">
+          <ProperNames text={entrega.resumen} />
+        </p>
       </div>
     </article>
   )

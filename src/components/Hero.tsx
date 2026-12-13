@@ -33,7 +33,7 @@ export default function Hero() {
         </div>
 
         <div className="hero__copy">
-          <p className="label hero__eyebrow" data-reveal="block" style={{ "--delay": "1350ms" } as CSSProperties}>
+          <p className="label hero__eyebrow nohyph" lang="en" data-reveal="block" style={{ "--delay": "1350ms" } as CSSProperties}>
             Laboratory for Applied Mathematics, Biomedicine, Dynamics and Analytics · LAMBDA
           </p>
           <MaskLines
