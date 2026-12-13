@@ -16,6 +16,7 @@ var REASONS = [
   'Planteo un caso o problema clínico',
   'Solicito una base de datos específica',
   'Solicito un artículo o información sobre el laboratorio',
+  'Solicito información sobre nuevas líneas de investigación',
   'Otro',
 ];
 var LIMITS = { name: 120, email: 200, institution: 200, message: 4000 };

@@ -74,11 +74,12 @@
   grid-row: 3;
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
+  /* Institutional signature: UdeG | CUCEI lockup in the bottom-right corner of the hero. */
+  justify-content: flex-end;
   gap: 2rem;
   margin-top: clamp(2.5rem, 6vh, 5rem);
 }
-.hero__udg { width: clamp(150px, 16vw, 220px); height: auto; opacity: 0.7; }
+.hero__udg { width: clamp(200px, 30vw, 300px); height: auto; opacity: 0.7; }
 
 
 /* Sequence (≈2.4 s); hidden states only exist with .motion-ready */
@@ -122,5 +123,5 @@
   .hero__lead { margin-top: clamp(0.75rem, 2.4svh, 2.25rem); }
   .hero__actions { margin-top: clamp(1rem, 3svh, 2.5rem); }
   .hero__foot { grid-row: 2; margin-top: clamp(0.25rem, 1.2svh, 1rem); }
-  .hero__udg { width: clamp(130px, min(16vw, 24svh), 220px); }
+  .hero__udg { width: clamp(180px, min(21vw, 32svh), 300px); }
 }
