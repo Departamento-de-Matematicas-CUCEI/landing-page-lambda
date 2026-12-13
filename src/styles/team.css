@@ -20,8 +20,9 @@
   justify-content: center;
   gap: 0.25rem 1.25rem;
   margin-bottom: clamp(1.25rem, 3.5svh, 2.5rem);
-  text-align: justify;
-  text-align-last: center;
+  /* Titles are left-aligned (approved); the one-line heading block itself stays centred over the grid by the flex row. */
+  text-align: left;
+  text-align-last: auto;
 }
 .team-screen__title { font-size: var(--fs-h4); font-weight: var(--fw-medium); color: var(--text-muted); }
 
@@ -40,7 +41,7 @@
 }
 .team__grid > .person { flex: 0 0 var(--card-w); width: var(--card-w); }
 
-.person { margin: 0; min-width: 0; text-align: justify; text-align-last: center; container: person / inline-size; }
+.person { margin: 0; min-width: 0; text-align: left; text-align-last: auto; container: person / inline-size; }
 
 /* Molab-like vertical card (≈5:8). Without a photo it keeps the same size: a quiet palette gradient + initials. */
 .person__frame {
@@ -75,9 +76,13 @@
   transition: filter 450ms var(--ease-out), transform 450ms var(--ease-out);
 }
 .person:hover img,
-.person:focus-visible img,
-.person:focus-within img,
 .person.is-centered img {
+  filter: grayscale(0);
+  transform: scale(1.04);
+}
+/* Keyboard focus only (the ORCID link inside the card): a mouse click must not leave the photo in colour. Kept in its
+   own rule so a browser without :has() drops only this one, not the hover state above. */
+.person:has(:focus-visible) img {
   filter: grayscale(0);
   transform: scale(1.04);
 }
@@ -85,8 +90,9 @@
 /* Caption hierarchy: name (largest, heaviest loaded weight) › role (intermediate, medium) › institution (smallest,
    quietest). Spacing comes from sibling margins, so it only exists between lines that are rendered: cards without a
    role get no empty slot. Names wrap freely (never clamped). */
-/* Caption text is centred (not justified): short lines no longer get wide gaps between words. Cards only. */
-.person__caption { display: grid; gap: 0; padding-top: 0.85rem; text-align: center; }
+/* Caption text is left-aligned (approved: member names on the left; role and institution follow the name so the card
+   keeps one alignment). Never justified: short lines would get wide gaps between words. Cards only. */
+.person__caption { display: grid; gap: 0; padding-top: 0.85rem; text-align: left; }
 /* Name → next line (role, or institution when there is no role): 13px. */
 .person__name + * { margin-top: 0.8125rem; }
 /* Role → institution: 9px. */
@@ -109,6 +115,9 @@
   color: var(--text-muted);
   line-height: var(--lh);
   min-height: calc(2em * var(--lh));
+  /* Roles are labels, not running text: never hyphenated ("Vincu-lación"); overflow-wrap (body) still prevents overflow. */
+  hyphens: manual;
+  -webkit-hyphens: manual;
 }
 /* Narrow cards (real card width, via the `person` container): reserve three lines. Thresholds measured on the current
    names and roles: the longest name needs a third line below 174.5px, the longest role below 198.5px. */

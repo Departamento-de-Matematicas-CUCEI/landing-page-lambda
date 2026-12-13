@@ -97,6 +97,12 @@
 .motion-ready .hero__foot { opacity: 0; transition: opacity var(--dur-3) var(--ease-out) 2200ms; }
 .motion-ready .hero.is-in .hero__foot { opacity: 1; }
 
+/* Portrait phones up to 900px tall: the λ is also bounded by the height (22svh), so the title and the CTA fit the first
+   screen (390×844: CTA ended at 884px). Taller phones (430×932) keep the width-based size. */
+@media (max-width: 767.98px) and (orientation: portrait) and (max-height: 899.98px) {
+  .hero__logo { width: min(68vw, 360px, 22svh); }
+}
+
 @media (min-width: 768px) {
   .hero__logo { width: min(48vw, 420px); }
 }
@@ -124,4 +130,32 @@
   .hero__actions { margin-top: clamp(1rem, 3svh, 2.5rem); }
   .hero__foot { grid-row: 2; margin-top: clamp(0.25rem, 1.2svh, 1rem); }
   .hero__udg { width: clamp(180px, min(21vw, 32svh), 300px); }
+}
+
+/* Landscape phones (low height, < 1024px wide): the λ sits beside the copy as on desktop, bounded by the height, and the
+   title scales with the height so it starts on the first screen (it began 530–575px down). The CTA follows when the
+   height allows it (844×390, 932×430). */
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 1023.98px) {
+  .hero__inner {
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-content: stretch;
+    padding-top: calc(var(--header-h) + 0.5rem);
+    padding-bottom: 0.75rem;
+    row-gap: 0;
+  }
+  .hero__logo {
+    grid-column: 9 / -1;
+    grid-row: 1;
+    align-self: start;
+    justify-self: center;
+    width: min(100%, 56svh);
+  }
+  /* Both start at the top: when the copy is taller than the screen, a centred λ would drop below the first screen. */
+  .hero__copy { grid-column: 1 / span 8; grid-row: 1; align-self: start; z-index: 1; }
+  .hero-title { font-size: clamp(1.625rem, 7.8svh, 2.5rem); }
+  .hero__eyebrow { margin-bottom: 0.625rem; }
+  .hero__lead { margin-top: 0.75rem; font-size: 1rem; }
+  .hero__actions { margin-top: 1rem; }
+  .hero__foot { grid-row: 2; margin-top: 0.5rem; }
+  .hero__udg { width: clamp(150px, 24vw, 220px); }
 }

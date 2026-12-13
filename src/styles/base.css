@@ -317,8 +317,9 @@ main:focus { outline: none; box-shadow: none; }
   max-width: 64ch;
   text-wrap: pretty;
 }
-/* All text is justified (titles, statements, names, cards, notices, footer). The last line of every block is not
-   stretched. Hyphenation relies on <html lang="es-MX">. Only controls and navigation are excluded (below). */
+/* Running text is justified (paragraphs, summaries, notices, footer). The last line of every block is not stretched.
+   Hyphenation relies on <html lang="es-MX">. Controls and navigation, and titles, statements, labels and names, are
+   excluded (below). */
 body {
   text-align: justify;
   text-align-last: left;
@@ -343,6 +344,17 @@ button, .btn, input, select, option, textarea, label,
 
 /* Animated headings draw each line as its own block: justify every line but the last, like the real text. */
 .split-lines, h1, h2, h3, h4, .display, .hero-title, .statement { hyphens: manual; -webkit-hyphens: manual; }
+
+/* Approved alignment: titles, highlighted statements, labels and card/metadata lines are left-aligned, never justified
+   (short lines got wide gaps between words). Running text (.prose, .lead, summaries, article body, notices) keeps the
+   justification set on body. Member captions are aligned in team.css; animated title lines in anim.css. */
+h1, h2, h3, h4, h5, h6, .display, .hero-title, .statement, .label,
+.nl-card__date, .nl-detail__byline, .nl-detail__credit {
+  text-align: left;
+  text-align-last: auto;
+}
+/* Labels and metadata lines are not running text: no automatic hyphenation (overflow-wrap still prevents overflow). */
+.label, .nl-card__date, .nl-detail__byline, .nl-detail__credit { hyphens: manual; -webkit-hyphens: manual; }
 .prose + .prose { margin-top: 1.1em; }
 .prose strong { color: var(--text); font-weight: var(--fw-semibold); }
 
