@@ -32,60 +32,32 @@ export const MEMBER_NOTES: Record<string, PersonNotes> = {
   "Ernesto Urenda Cázares": {
     pending: todo(NO_PHOTO_IN_EXCEL, "Conserva su retrato oficial anterior."),
     history: {
-  },
-        role: "Jefe del Laboratorio · Profesor e Investigador",: {
-
-  },
-        specialty: "Matemáticas, Física Matemática, Matemáticas Aplicadas, Modelación Matemática, Análisis Numérico, Sistemas Dinámicos",: {
-
-  },
-      },: {
-
+      role: "Jefe del Laboratorio · Profesor e Investigador",
+      specialty: "Matemáticas, Física Matemática, Matemáticas Aplicadas, Modelación Matemática, Análisis Numérico, Sistemas Dinámicos",
+    },
   },
   "Israel Alonso Alvarado López": {
     history: {
-  },
-        specialty: "Matemáticas Aplicadas, Sistemas Dinámicos, Cálculo Fraccionario, Modelación Estocástica, Análisis Numérico, Modelación Matemática",: {
-
-  },
-      },: {
-
+      specialty: "Matemáticas Aplicadas, Sistemas Dinámicos, Cálculo Fraccionario, Modelación Estocástica, Análisis Numérico, Modelación Matemática",
+    },
   },
   "Miriam Bocardo Gaspar": {
     history: { role: "Profesora e Investigadora" },
   },
   "José Antonio Velarde Ruiz Velasco": {
     history: {
-  },
-        role: "Comité Académico",: {
-
-  },
-        affiliation: "Servicio de Gastroenterología, Antiguo Hospital Civil de Guadalajara Fray Antonio Alcalde",: {
-
-  },
-        affiliationShort: "Gastroenterología · Antiguo Hospital Civil de Guadalajara",: {
-
-  },
-      },: {
-
+      role: "Comité Académico",
+      affiliation: "Servicio de Gastroenterología, Antiguo Hospital Civil de Guadalajara Fray Antonio Alcalde",
+      affiliationShort: "Gastroenterología · Antiguo Hospital Civil de Guadalajara",
+    },
   },
   "José Roberto Barrientos Ávalos": {
     history: {
-  },
-        role: "Comité Académico",: {
-
-  },
-        affiliation:: {
-
-  },
-          "Departamento de Clínicas Médicas, CUCS, Universidad de Guadalajara; Servicio de Endocrinología, Antiguo Hospital Civil de Guadalajara Fray Antonio Alcalde",: {
-
-  },
-        affiliationShort: "Clínicas Médicas (CUCS) · Endocrinología (Hospital Civil)",: {
-
-  },
-      },: {
-
+      role: "Comité Académico",
+      affiliation:
+        "Departamento de Clínicas Médicas, CUCS, Universidad de Guadalajara; Servicio de Endocrinología, Antiguo Hospital Civil de Guadalajara Fray Antonio Alcalde",
+      affiliationShort: "Clínicas Médicas (CUCS) · Endocrinología (Hospital Civil)",
+    },
   },
   "Ricardo Águila Gómez": {
     history: { role: "Profesor de Asignatura" },
@@ -93,21 +65,11 @@ export const MEMBER_NOTES: Record<string, PersonNotes> = {
   "José de Jesús Barba Franco": {
     pending: todo(NO_PHOTO_IN_EXCEL, "Se muestran iniciales; jose-barba-franco.jpg sigue en disco, sin usar."),
     history: {
-  },
-        role: "Colaborador externo",: {
-
-  },
-        affiliation:: {
-
-  },
-          "Departamento de Ciencias Básicas, Tecnológico Nacional de México, Instituto Tecnológico José Mario Molina Pasquel y Henríquez, Arandas, Jalisco",: {
-
-  },
-        affiliationShort: "Ciencias Básicas · TecNM, IT José Mario Molina Pasquel y Henríquez",: {
-
-  },
-      },: {
-
+      role: "Colaborador externo",
+      affiliation:
+        "Departamento de Ciencias Básicas, Tecnológico Nacional de México, Instituto Tecnológico José Mario Molina Pasquel y Henríquez, Arandas, Jalisco",
+      affiliationShort: "Ciencias Básicas · TecNM, IT José Mario Molina Pasquel y Henríquez",
+    },
   },
   "Felipe de Jesús Carmona Moreno": {
     history: { specialty: "Matemáticas Aplicadas, Modelación Matemática, Sistemas Dinámicos, Biología Matemática" },
