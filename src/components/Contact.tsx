@@ -252,6 +252,13 @@ export default function Contact({ media }: { media?: ReactNode }) {
             colaboración con profesionales de la salud. También puedes solicitar publicaciones o información sobre su
             trabajo.
           </p>
+          <div className="contact__topic" data-anim={ANIM.fadeIn} style={animStyle({ delay: 600 })}>
+            <h3 className="contact__topic-title">¿Te interesa una nueva línea de investigación?</h3>
+            <p className="prose contact__topic-text">
+              Si deseas proponer una línea de investigación o recibir información sobre alguna, puedes indicarlo a través
+              de nuestro formulario de contacto.
+            </p>
+          </div>
           <ul id="form-notice" className="contact__notice" data-anim={ANIM.fadeIn} style={animStyle({ delay: 700 })}>
             <li>El laboratorio no brinda atención médica. Si eres paciente, acude a tu servicio de salud.</li>
             <li>

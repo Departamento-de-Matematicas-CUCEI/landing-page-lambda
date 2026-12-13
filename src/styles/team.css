@@ -25,14 +25,22 @@
 }
 .team-screen__title { font-size: var(--fs-h4); font-weight: var(--fw-medium); color: var(--text-muted); }
 
+/* Same columns and gaps as a fixed grid of --cols × --card-w, but rows that are not full are centred
+   (screens of 4 in a 5-column layout). The max-width forces the wrap at --cols cards per row
+   (+1px so sub-pixel rounding never pushes the last card of a full row onto a new one). */
 .team__grid {
-  display: grid;
-  grid-template-columns: repeat(2, var(--card-w));
+  --cols: 2;
+  --col-gap: clamp(12px, 1.4vw, 24px);
+  display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: clamp(1.5rem, 3svh, 2.25rem) clamp(12px, 1.4vw, 24px);
+  gap: clamp(1.5rem, 3svh, 2.25rem) var(--col-gap);
+  max-width: calc(var(--cols) * var(--card-w) + (var(--cols) - 1) * var(--col-gap) + 1px);
+  margin-inline: auto;
 }
+.team__grid > .person { flex: 0 0 var(--card-w); width: var(--card-w); }
 
-.person { margin: 0; min-width: 0; text-align: justify; text-align-last: center; }
+.person { margin: 0; min-width: 0; text-align: justify; text-align-last: center; container: person / inline-size; }
 
 /* Molab-like vertical card (≈5:8). Without a photo it keeps the same size: a quiet palette gradient + initials. */
 .person__frame {
@@ -74,9 +82,48 @@
   transform: scale(1.04);
 }
 
-.person__caption { display: grid; gap: 0.15rem; padding-top: 0.85rem; }
-.person__name { font-weight: var(--fw-semibold); color: var(--text); line-height: 1.3; font-size: 0.9375rem; }
-.person__role { font-size: 0.875rem; font-weight: var(--fw-regular); color: var(--text-muted); line-height: 1.35; }
+/* Caption hierarchy: name (largest, heaviest loaded weight) › role (intermediate, medium) › institution (smallest,
+   quietest). Spacing comes from sibling margins, so it only exists between lines that are rendered: cards without a
+   role get no empty slot. Names wrap freely (never clamped). */
+/* Caption text is centred (not justified): short lines no longer get wide gaps between words. Cards only. */
+.person__caption { display: grid; gap: 0; padding-top: 0.85rem; text-align: center; }
+/* Name → next line (role, or institution when there is no role): 13px. */
+.person__name + * { margin-top: 0.8125rem; }
+/* Role → institution: 9px. */
+.person__role + * { margin-top: 0.5625rem; }
+/* Name and role each reserve two lines (min-height = 2 × their own line-height), so every role starts at the same
+   height and every institution lines up, whatever the length of the name or role. Longer text still grows. */
+.person__name {
+  --lh: 1.25;
+  font-weight: var(--fw-semibold);
+  color: var(--text);
+  line-height: var(--lh);
+  font-size: 1rem;
+  min-height: calc(2em * var(--lh));
+  overflow-wrap: break-word;
+}
+.person__role {
+  --lh: 1.35;
+  font-size: 0.875rem;
+  font-weight: var(--fw-medium);
+  color: var(--text-muted);
+  line-height: var(--lh);
+  min-height: calc(2em * var(--lh));
+}
+/* Narrow cards (real card width, via the `person` container): reserve three lines. Thresholds measured on the current
+   names and roles: the longest name needs a third line below 174.5px, the longest role below 198.5px. */
+@container person (max-width: 179.98px) {
+  .person__name { min-height: calc(3em * var(--lh)); }
+}
+@container person (max-width: 199.98px) {
+  .person__role { min-height: calc(3em * var(--lh)); }
+}
+/* Very narrow cards (< 160px, e.g. 360px phones): the longest name needs a fourth line below 156.5px. */
+@container person (max-width: 159.98px) {
+  .person__name { min-height: calc(4em * var(--lh)); }
+}
+/* Specialty and institution share the same quiet style (two lines max; full text on hover and for screen readers). */
+.person__spec,
 .person__aff {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -91,17 +138,17 @@
 /* Very narrow phones: one column. */
 @media (max-width: 359.98px) {
   .team-screen { --card-w: min(64vw, 260px); }
-  .team__grid { grid-template-columns: var(--card-w); }
+  .team__grid { --cols: 1; }
 }
 
 /* Tablet: three columns. */
 @media (min-width: 768px) {
   .team-screen { --card-w: min(220px, 28vw); }
-  .team__grid { grid-template-columns: repeat(3, var(--card-w)); }
+  .team__grid { --cols: 3; }
 }
 
 @media (min-width: 1024px) {
   /* Five columns; card width is bounded by the viewport height so each screen fits in 1366×768. */
   .team-screen { --card-w: min(240px, 17vw, calc((100svh - 390px) * 0.625)); }
-  .team__grid { grid-template-columns: repeat(5, var(--card-w)); }
+  .team__grid { --cols: 5; }
 }
