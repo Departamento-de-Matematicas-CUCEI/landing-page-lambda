@@ -171,7 +171,16 @@
   transition: color var(--dur-1);
 }
 .footer__nav a:hover { color: var(--text); }
-.footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; padding-top: 2rem; }
+.footer__bottom { display: flex; justify-content: flex-end; padding-top: 2rem; }
+
+/* Level 1 of the footer: the institutional strip in a band of its own, across the full width of the shell, set
+   apart from the lab's identity and navigation below by space and a hairline rule (the rule sits on this wrapper,
+   not on .partners, whose edge mask would fade it out). */
+.footer__partners {
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--line);
+}
 
 /* Institutional strip (UdeG · CUCEI · Hospital Civil · CUCS), four independent logos with the same gap between all of
    them (also between the last one and the next group). Four identical groups, each followed by that gap,
@@ -183,9 +192,7 @@
   --h-udg: 52px;
   --h-cucei: 42px;
   --h-shield: 60px;
-  flex: 1 1 auto;
   min-width: 0;
-  max-width: 720px;
 }
 .partners__track { display: flex; width: max-content; }
 .partners__group {
@@ -224,11 +231,10 @@
   .partners__group[aria-hidden="true"] { display: none; }
 }
 
-/* Phones: the strip takes the full width and the © goes below it. */
+/* Phones: smaller logos and gap in the strip; the © sits on the left, under the navigation. */
 @media (max-width: 767.98px) {
-  /* nowrap: in a wrapping column the line would be as wide as the strip's whole track instead of the footer. */
-  .footer__bottom { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
-  .partners { --partners-gap: 40px; --h-udg: 38px; --h-cucei: 30px; --h-shield: 44px; max-width: none; }
+  .footer__bottom { justify-content: flex-start; }
+  .partners { --partners-gap: 40px; --h-udg: 38px; --h-cucei: 30px; --h-shield: 44px; }
   /* Unhyphenated long words in a phone-width column would leave wide gaps if justified: these three align left. */
   .footer__name, .footer__name-es, .footer__address { text-align: left; }
 }

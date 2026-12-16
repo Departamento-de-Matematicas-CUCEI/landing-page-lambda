@@ -44,6 +44,17 @@ export default function Footer() {
   return (
     <footer className="tone-block footer" data-tone="dark" data-bg="950">
       <div className="shell">
+        {/* Level 1: institutional strip, a band of its own across the top of the footer. */}
+        <div className="footer__partners">
+          <div className="partners">
+            <div className="partners__track">
+              {Array.from({ length: GROUPS }, (_, i) => (
+                <PartnerGroup key={i} copy={i > 0} />
+              ))}
+            </div>
+          </div>
+        </div>
+        {/* Level 2: the lab's identity and navigation. */}
         <div className="grid-12 footer__top">
           <div className="footer__id">
             <p className="footer__lockup">
@@ -70,13 +81,6 @@ export default function Footer() {
           </nav>
         </div>
         <div className="footer__bottom">
-          <div className="partners">
-            <div className="partners__track">
-              {Array.from({ length: GROUPS }, (_, i) => (
-                <PartnerGroup key={i} copy={i > 0} />
-              ))}
-            </div>
-          </div>
           <p className="label footer__copy">© 2026 LAMBDA</p>
         </div>
       </div>
