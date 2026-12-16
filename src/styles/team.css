@@ -41,7 +41,7 @@
 }
 .team__grid > .person { flex: 0 0 var(--card-w); width: var(--card-w); }
 
-.person { margin: 0; min-width: 0; text-align: left; text-align-last: auto; container: person / inline-size; }
+.person { margin: 0; min-width: 0; text-align: center; text-align-last: auto; container: person / inline-size; }
 
 /* Molab-like vertical card (≈5:8). Without a photo it keeps the same size: a quiet palette gradient + initials. */
 .person__frame {
@@ -90,9 +90,9 @@
 /* Caption hierarchy: name (largest, heaviest loaded weight) › role (intermediate, medium) › institution (smallest,
    quietest). Spacing comes from sibling margins, so it only exists between lines that are rendered: cards without a
    role get no empty slot. Names wrap freely (never clamped). */
-/* Caption text is left-aligned (approved: member names on the left; role and institution follow the name so the card
-   keeps one alignment). Never justified: short lines would get wide gaps between words. Cards only. */
-.person__caption { display: grid; gap: 0; padding-top: 0.85rem; text-align: left; }
+/* Caption text is centred (approved: name, role and institution centred in the card). Never justified: short lines
+   would get wide gaps between words. Cards only. */
+.person__caption { display: grid; gap: 0; padding-top: 0.85rem; text-align: center; text-align-last: auto; }
 /* Name → next line (role, or institution when there is no role): 13px. */
 .person__name + * { margin-top: 0.8125rem; }
 /* Role → institution: 9px. */
