@@ -126,6 +126,8 @@
 .page__empty { color: var(--text-muted); }
 .page__notfound { display: grid; justify-items: start; gap: 1.25rem; padding-top: clamp(2rem, 8vw, 6rem); }
 .page__notfound .lead { color: var(--text-muted); }
+/* One short sentence: justified it gets wide gaps on phones. */
+.page__notfound .lead { text-align: left; text-align-last: auto; }
 
 .nl-list--full { gap: clamp(1.25rem, 2.4vw, 2rem); }
 @media (min-width: 700px) {
