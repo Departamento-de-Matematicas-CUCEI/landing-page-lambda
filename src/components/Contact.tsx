@@ -17,7 +17,7 @@ const reasonLabel = (key: string | null) => CONTACT_REASONS.find((r) => r.key ==
 const DATASET_LABEL = reasonLabel("datos")
 const DATASET_HINT = "Describe qué datos necesitas, para qué proyecto y tu institución."
 
-type Status = "idle" | "invalid" | "sending" | "success" | "error" | "unconfigured"
+type Status = "idle" | "invalid" | "sending" | "success" | "error"
 
 const EMPTY: ContactFields = { name: "", email: "", institution: "", reason: "", message: "", website: "" }
 const ORDER: (keyof ContactFields)[] = ["name", "email", "reason", "message"]
@@ -125,7 +125,8 @@ function ContactForm() {
       return
     }
     if (!configured) {
-      setStatus("unconfigured")
+      console.warn("Formulario de contacto sin configurar: define VITE_CONTACT_ENDPOINT (ver .env.example).")
+      setStatus("error")
       setFormMessage("")
       return
     }
@@ -146,7 +147,7 @@ function ContactForm() {
         <h3 ref={resultRef} tabIndex={-1} className="h3">
           Gracias por escribir a LAMBDA.
         </h3>
-        <p className="prose">Recibimos tu mensaje. Te responderemos al correo que indicaste.</p>
+        <p className="prose">Recibimos tu mensaje y te enviamos una confirmación a tu correo; si no la ves, revisa también la carpeta de spam. Te responderemos a ese mismo correo.</p>
         <button
           type="button"
           className="btn btn--ghost"
@@ -224,7 +225,7 @@ function ContactForm() {
 
       {status === "error" && (
         <div ref={errorRef} tabIndex={-1} className="form-error" role="alert">
-          <p>No pudimos enviar tu mensaje. Revisa tu conexión; tus datos siguen en el formulario.</p>
+          <p>No pudimos enviar tu mensaje, intenta más tarde. Tus datos siguen en el formulario.</p>
           <button type="submit" className="btn btn--ghost">
             Reintentar
           </button>
