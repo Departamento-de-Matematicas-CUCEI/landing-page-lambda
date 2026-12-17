@@ -1,5 +1,5 @@
 import { Link, useParams } from "react-router"
-import Markdown from "@/components/Markdown"
+import Markdown, { ProperNames } from "@/components/Markdown"
 import NotFound from "./NotFound"
 import { formatFecha } from "@/lib/format"
 import { entregaMeta, NEWSLETTER_META, useDocumentMeta } from "@/lib/meta"
@@ -36,7 +36,11 @@ export default function NewsletterDetail() {
         <figure className="nl-detail__cover">
           <img src={entrega.imagen} alt={entrega.alt} width={1280} height={720} decoding="async" />
         </figure>
-        {entrega.credito && <p className="nl-detail__credit">{entrega.credito}</p>}
+        {entrega.credito && (
+          <p className="nl-detail__credit">
+            <ProperNames text={entrega.credito} />
+          </p>
+        )}
 
         <header className="nl-detail__head">
           <time className="label" dateTime={entrega.fecha}>
@@ -44,7 +48,9 @@ export default function NewsletterDetail() {
           </time>
           {(entrega.fuente || entrega.autoria) && (
             <p className="nl-detail__byline">
-              {[entrega.fuente && `Publicado originalmente en ${entrega.fuente}`, entrega.autoria].filter(Boolean).join(" · ")}
+              <ProperNames
+                text={[entrega.fuente && `Publicado originalmente en ${entrega.fuente}`, entrega.autoria].filter(Boolean).join(" · ")}
+              />
             </p>
           )}
           <h1 className="nl-detail__title">{entrega.titulo}</h1>
@@ -86,16 +92,16 @@ export default function NewsletterDetail() {
                 <li key={l.url}>
                   {isExternal(l.url) ? (
                     <a className="text-link" href={l.url} target="_blank" rel="noopener noreferrer">
-                      {l.texto}
+                      <ProperNames text={l.texto} />
                       <span className="sr-only"> (se abre en una pestaña nueva)</span>
                     </a>
                   ) : l.url.startsWith("/") ? (
                     <Link className="text-link" to={l.url}>
-                      {l.texto}
+                      <ProperNames text={l.texto} />
                     </Link>
                   ) : (
                     <a className="text-link" href={l.url}>
-                      {l.texto}
+                      <ProperNames text={l.texto} />
                     </a>
                   )}
                 </li>

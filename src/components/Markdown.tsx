@@ -47,16 +47,32 @@ function renderImage(alt: string, src: string, title: string | undefined, key: s
   return <img key={key} src={src} alt={alt} title={title} loading="lazy" decoding="async" />
 }
 
-// "Dr. Ernesto Urenda Cázares", "Fray Antonio Alcalde": proper names are never hyphenated.
-const NAME = /(?:Dr\.|Dra\.|Lic\.|Mtro\.|Mtra\.|Fray)(?:\s+(?:(?:de|del|la|los)\s+)?[A-ZÁÉÍÓÚÑ][\p{L}]+)+/gu
+// Names of people are never hyphenated. Two kinds of proper name are detected in running text:
+// - a person with a title, "Dr. Ernesto Urenda Cázares", "Fray Antonio Alcalde" (also kept untranslated);
+// - two or more capitalised words joined by spaces, commas or particles: "Daniela Maldonado", "Gaceta UdeG",
+//   "Antiguo Hospital Civil de Guadalajara", "Centro Universitario de Ciencias Exactas e Ingenierías".
+// Long institutional names (see INSTITUTION) are NOT protected: in narrow justified columns a 6–9-word unbreakable
+// block left wide gaps between words (up to 12× a space at 320px). They hyphenate like the rest of the text; a titled
+// person inside one ("… Hospital Civil de Guadalajara Fray Antonio Alcalde") stays protected.
+// A capitalised first word of a sentence may be included ("El Centro…"): it only loses hyphenation.
+const TITLED = /(?:Dr\.|Dra\.|Lic\.|Mtro\.|Mtra\.|Fray)(?:\s+(?:(?:de|del|la|los)\s+)?[A-ZÁÉÍÓÚÑ][\p{L}]+)+/gu
+const NAME = new RegExp(
+  String.raw`(${TITLED.source})|\p{Lu}[\p{L}\p{M}]*(?:(?:,\s+|\s+(?:(?:de|del|la|las|los|y|e)\s+)*)\p{Lu}[\p{L}\p{M}]*)+`,
+  "gu",
+)
 
-function plain(text: string, key: string): Inline {
+// An institution: the first word (after an optional article or "Antiguo/Nuevo") names a kind of body.
+const INSTITUTION =
+  /^(?:(?:El|La|Los|Las|Antiguo|Antigua|Nuevo|Nueva)\s+)?(?:Centro|Departamento|Laboratorio|Hospital|Universidad|Instituto|Facultad|Escuela|Colegio|Academia|Coordinación|Secretaría|Dirección|División|Unidad|Consejo|Comité|Programa|Sistema|Red|Asociación|Sociedad|Fundación|Clínica)(?![\p{L}\p{M}])/u
+
+/** Titled names inside a longer name stay untranslated, as they do on their own (and unhyphenated when `protect`). */
+function titled(text: string, key: string, protect = false): Inline {
   const out: Inline = []
   let last = 0
-  for (const m of text.matchAll(NAME)) {
+  for (const m of text.matchAll(TITLED)) {
     if (m.index > last) out.push(text.slice(last, m.index))
     out.push(
-      <span key={`${key}-n${m.index}`} className="nohyph" translate="no">
+      <span key={`${key}-t${m.index}`} className={protect ? "nohyph" : undefined} translate="no">
         {m[0]}
       </span>,
     )
@@ -64,6 +80,40 @@ function plain(text: string, key: string): Inline {
   }
   out.push(text.slice(last))
   return out
+}
+
+function plain(text: string, key: string): Inline {
+  const out: Inline = []
+  let last = 0
+  for (const m of text.matchAll(NAME)) {
+    if (m.index > last) out.push(text.slice(last, m.index))
+    const k = `${key}-n${m.index}`
+    if (!m[1] && INSTITUTION.test(m[0])) {
+      // Institution: hyphenates normally; only a titled person inside it stays protected.
+      out.push(<Fragment key={k}>{titled(m[0], k, true)}</Fragment>)
+      last = m.index + m[0].length
+      continue
+    }
+    out.push(
+      m[1] ? (
+        <span key={k} className="nohyph" translate="no">
+          {m[0]}
+        </span>
+      ) : (
+        <span key={k} className="nohyph">
+          {titled(m[0], k)}
+        </span>
+      ),
+    )
+    last = m.index + m[0].length
+  }
+  out.push(text.slice(last))
+  return out
+}
+
+/** Plain text (no Markdown) with its proper names protected from hyphenation, as in the Markdown body. */
+export function ProperNames({ text }: { text: string }) {
+  return <>{plain(text, "pn")}</>
 }
 
 function inline(text: string, keyPrefix: string): Inline {

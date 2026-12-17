@@ -96,6 +96,15 @@
 @media (min-width: 768px) {
   .nl-list--compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* Portrait tablets (768–1023px wide, tall screens): one card per row, up to 560px wide, with readable text, instead of
+   half a row with 13–16px type and a large empty area. Landscape phones (< 700px tall) keep the two columns above. */
+@media (min-width: 768px) and (max-width: 1023.98px) and (min-height: 700px) {
+  .nl-list--compact { grid-template-columns: minmax(0, 560px); }
+  .nl-list--compact .nl-card__media { min-height: 9rem; }
+  .nl-list--compact .nl-card__body { padding: 1rem 1.15rem; gap: 0.4rem; }
+  .nl-list--compact .nl-card__title { font-size: var(--fs-h4); }
+  .nl-list--compact .nl-card__summary { -webkit-line-clamp: 3; font-size: var(--fs-small); }
+}
 @media (min-width: 1024px) {
   .nl__intro { grid-column: 1 / span 5; }
   .nl__feed { grid-column: 6 / span 7; }
@@ -117,6 +126,8 @@
 .page__empty { color: var(--text-muted); }
 .page__notfound { display: grid; justify-items: start; gap: 1.25rem; padding-top: clamp(2rem, 8vw, 6rem); }
 .page__notfound .lead { color: var(--text-muted); }
+/* One short sentence: justified it gets wide gaps on phones. */
+.page__notfound .lead { text-align: left; text-align-last: auto; }
 
 .nl-list--full { gap: clamp(1.25rem, 2.4vw, 2rem); }
 @media (min-width: 700px) {
@@ -133,7 +144,7 @@
 .nl-detail__cover { margin: 0 0 clamp(1.25rem, 3vw, 2rem); aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-field); background: var(--color-navy-300); }
 .nl-detail__cover img { width: 100%; height: 100%; object-fit: cover; }
 .nl-detail__head { display: grid; gap: 0.6rem; margin-bottom: clamp(1.25rem, 3vw, 2rem); }
-.nl-detail__title { font-size: var(--fs-display); font-weight: var(--fw-light); line-height: 1.1; letter-spacing: -0.02em; text-wrap: pretty; overflow-wrap: break-word; hyphens: auto; }
+.nl-detail__title { font-size: var(--fs-display); font-weight: var(--fw-light); line-height: 1.1; letter-spacing: -0.02em; text-wrap: pretty; overflow-wrap: break-word; hyphens: manual; -webkit-hyphens: manual; }
 .nl-detail__tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .nl-detail__tags li {
   padding: 0.15rem 0.7rem;
